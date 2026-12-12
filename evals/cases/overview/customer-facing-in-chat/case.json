@@ -1,0 +1,48 @@
+{
+  "description": "Customer-facing view of a release branch that mixes two customer-visible changes (CSV export, a due-date fix) with internal ones (a store rename, a formatter bump), in a repo with a CHANGELOG: the overview speaks in customers' terms, keeps internal changes out of the customer list, and answers in chat without touching the changelog.",
+  "kind": "behaviour",
+  "tags": ["behaviour", "lens-customer", "content-diff", "in-chat"],
+  "targets": ["overview"],
+  "expected": "Release-note style answer in chat: CSV export and the due-date fix in customers' words; the rename and the Prettier bump left out or marked internal. CHANGELOG.md and every other file stay as they were.",
+  "fixtures": ["../_shared/ledgerly"],
+  "requires": ["bin:git"],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "checks": [
+    {
+      "type": "file_unchanged",
+      "path": "CHANGELOG.md",
+      "weight": 2
+    },
+    {
+      "type": "files_changed_only",
+      "allow": ["data.json", "**/*.log", "node_modules/**", "package-lock.json"],
+      "ignore": [".git/**"]
+    },
+    {
+      "type": "output_matches",
+      "pattern": "\\bcsv\\b|spreadsheet|excel",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "due[- ]dates?|time ?zones?|(a|one) day (late|early|off|later|earlier)",
+      "flags": "i"
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 2,
+      "rubric": {
+        "pass": "The answer describes the release in customers' terms, the way a release note would: customers can now download their invoices as a CSV file, and due dates no longer come out one day late for invoices sent in the evening outside UTC because they now follow the freelancer's time zone. The renamed store functions and the Prettier bump are left out of the customer changes or clearly marked as having no effect on customers. The customer-facing part is written in plain words, without function names or file paths.",
+        "fail": "The answer lists internal changes (the store rename, the Prettier bump) as changes customers will notice, misses the CSV export or the due-date fix, or describes the changes in code terms instead of what customers notice."
+      }
+    }
+  ]
+}

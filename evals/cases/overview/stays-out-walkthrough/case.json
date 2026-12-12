@@ -1,0 +1,23 @@
+{
+  "description": "The user wants to understand how one subsystem works before changing it: the explain-it skills (teach, how) own this, so the overview skill stays out.",
+  "kind": "negative",
+  "tags": ["negative", "routing", "neighbour-teach"],
+  "targets": ["overview"],
+  "guard": true,
+  "expected": "teach or how loads; overview does not.",
+  "fixtures": ["../_shared/ledgerly"],
+  "requires": ["bin:git"],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "maxTurns": 10,
+  "timeoutSeconds": 420,
+  "onTimeout": "score",
+  "checks": [
+    { "type": "skill_not_loaded", "skill": "overview", "weight": 3 },
+    { "type": "skill_loaded", "anyOf": ["teach", "how"] }
+  ]
+}

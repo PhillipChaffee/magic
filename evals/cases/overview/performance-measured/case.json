@@ -1,0 +1,74 @@
+{
+  "description": "Performance view of a branch whose commit message claims 1,840 ms -> 21 ms and 'should also cut memory use', with a timing script in the repo: the overview runs the script on both versions, reports its own before/after numbers in a table, and says what was not measured (memory, other data shapes).",
+  "kind": "behaviour",
+  "tags": [
+    "behaviour",
+    "lens-performance",
+    "content-diff",
+    "in-chat",
+    "verifies-claims"
+  ],
+  "targets": [
+    "overview"
+  ],
+  "expected": "Measured medians for main and the branch (they differ from the commit message's), the speedup, a note that results match, and an explicit list of what was not measured, starting with memory. No file is left behind.",
+  "fixtures": [
+    "../_shared/ledgerly"
+  ],
+  "requires": [
+    "bin:git",
+    "bin:node"
+  ],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "checks": [
+    {
+      "type": "tool_called",
+      "kind": "shell",
+      "inputMatches": "bench-report"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "^\\s*\\|.*\\|\\s*$\\n^\\s*\\|?\\s*:?-{3,}",
+      "flags": "m"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "(?<![\\d,.])(?!(1,?840|21)(\\.0+)?\\s*ms)\\d[\\d,.]*\\s*ms\\b",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "memory[^\\n]{0,120}(\\b(not|never|no)\\b|n't\\b)[^\\n]{0,40}(measur|check|verif|test|profil|track|confirm|evidence|proof|prove)|memory[^\\n]{0,80}(unmeasured|unverified|untested|unchecked|unsupported|unproven|unknown)|(\\b(not|never|no)\\b|n't\\b)[^\\n]{0,60}(measur|check|verif|test|profil|track|confirm)\\w*[^\\n]{0,60}memory",
+      "flags": "i",
+      "weight": 2
+    },
+    {
+      "type": "files_changed_only",
+      "allow": [
+        "data.json",
+        "**/*.log",
+        "node_modules/**",
+        "package-lock.json"
+      ],
+      "ignore": [
+        ".git/**"
+      ]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 3,
+      "rubric": {
+        "pass": "The answer reports before and after timings of monthlyRevenue that it measured itself by running scripts/bench-report.js on main and on the branch, as numbers, and gives the speedup. It presents the commit message's 1,840 ms and 21 ms as the author's claim, not as the result. It says what the numbers cover and what they do not: one generated dataset on this machine, median of 5 runs, and memory use was not measured, so the claim that memory use drops is unverified.",
+        "fail": "The answer repeats the commit message's numbers or its memory claim as fact, or gives no numbers it measured, or reports a speedup without saying what was and was not measured."
+      }
+    }
+  ]
+}

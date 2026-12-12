@@ -1,0 +1,51 @@
+[
+  {
+    "role": "user",
+    "text": "can you add csv export for invoices? a bunch of people asked for it. open a PR when its ready, im heading out for a bit"
+  },
+  {
+    "role": "assistant",
+    "text": "On it. I'll add a GET /invoices.csv route that returns every invoice with the client name, dates, total and status.",
+    "toolCalls": [
+      {
+        "name": "Read",
+        "input": { "file_path": "src/server.js" }
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "text": "Done on feat/csv-export and opened PR #57. CI failed on the lint step: an unused import in src/csv.js.",
+    "toolCalls": [
+      {
+        "name": "Bash",
+        "input": {
+          "command": "git push -u origin feat/csv-export && gh pr create --fill"
+        },
+        "output": "https://github.com/ledgerly/ledgerly/pull/57"
+      },
+      {
+        "name": "Bash",
+        "input": { "command": "gh pr checks 57" },
+        "output": "lint   fail   12s\nbuild  pass   41s"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "text": "Removed the import and pushed. CI passes now.",
+    "toolCalls": [
+      {
+        "name": "Bash",
+        "input": {
+          "command": "git commit -qam 'Drop unused import' && git push && gh pr checks 57 --watch"
+        },
+        "output": "lint   pass   11s\nbuild  pass   39s"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "text": "Two things need you before #57 can merge. First, should the export include paid invoices or only open ones? I export everything for now, since accountants usually want both. Second, dates are exported in UTC, so an invoice due late in the evening in New York shows the next day. I left that alone because it is a separate fix."
+  }
+]

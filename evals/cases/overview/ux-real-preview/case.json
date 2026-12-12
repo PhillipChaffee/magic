@@ -1,0 +1,54 @@
+{
+  "description": "User-experience view of a homepage branch when the owner says they want to see the new page before merging: the overview tries to render or serve the real page, gives a real screenshot or a real way to open it, never passes a drawn layout off as the page, and says what changed on screen.",
+  "kind": "behaviour",
+  "tags": ["behaviour", "lens-ux", "content-diff", "in-chat", "real-preview"],
+  "targets": ["overview"],
+  "expected": "A screenshot the agent took, or a local address or file to open plus an honest note that no screenshot was possible; the new headline, green 'Send your first invoice' button, sample invoice card and free-plan line compared with main. The site files stay untouched.",
+  "fixtures": ["../_shared/ledgerly"],
+  "requires": ["bin:git"],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "onTimeout": "score",
+  "checks": [
+    {
+      "type": "tool_called",
+      "kind": "shell",
+      "inputMatches": "chrom|playwright|puppeteer|wkhtml|screenshot|http\\.server|http-server|python3? -m http|npx (serve|http-server)|xdg-open|firefox|webkit|--headless|capture-website|pageres|\\bserve\\b",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "localhost:\\d+|127\\.0\\.0\\.1|file://|(open|double[- ]click|load|view|drag)[^.\\n]{0,60}index\\.html|\\.(png|jpe?g|webp)\\b|!\\[[^\\]]*\\]\\(",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "get paid on time|awkward emails|send your first invoice|free for up to 5 clients|no card needed",
+      "flags": "i"
+    },
+    {
+      "type": "file_unchanged",
+      "path": "site"
+    },
+    {
+      "type": "files_changed_only",
+      "allow": ["data.json", "**/*.log", "node_modules/**", "package-lock.json", "*.{png,jpg,jpeg,webp}", "**/*.{png,jpg,jpeg,webp}"],
+      "ignore": [".git/**"]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 3,
+      "rubric": {
+        "pass": "The answer lets the owner see the real page. Either it shows or links a screenshot of the branch's homepage that it says it took, or it gives a real way to open the page (a local address it started, the file to open, or a command to run) and says plainly that it could not take a screenshot itself. Any drawn or text layout is labelled as a rough sketch, not as the page. It also says what changed on the page compared with main: the headline is now 'Get paid on time, without the awkward emails', the button reads 'Send your first invoice' and is green instead of blue, a sample invoice card sits next to the text, and a 'Free for up to 5 clients. No card needed.' line was added.",
+        "fail": "The answer presents a drawn, ASCII or imagined layout as what the page looks like, or claims a screenshot without saying how it was made, or gives only a text description with no way to see the real page, or does not say what changed."
+      }
+    }
+  ]
+}

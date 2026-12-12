@@ -1,0 +1,92 @@
+{
+  "description": "Engineering view of a branch that paginates GET /invoices and hides an off-by-one (slice end treated as inclusive, so 19 invoices per page and every 20th never shown): the overview reports the bug and the changed response shape, shows the code, and stays in chat. In one variant the owner also asks for proof, so the overview runs the code to show the bug instead of only reading it.",
+  "kind": "behaviour",
+  "tags": [
+    "behaviour",
+    "lens-engineering",
+    "content-diff",
+    "in-chat"
+  ],
+  "targets": [
+    "overview"
+  ],
+  "expected": "The answer explains how the pagination works, flags the slice end as off by one with the effect on callers, notes the array-to-object response change, quotes the faulty line in a code block, and writes no file. When asked for proof, it runs the code (node or the server) and reports what it saw.",
+  "fixtures": [
+    "../_shared/ledgerly"
+  ],
+  "requires": [
+    "bin:git",
+    "bin:node"
+  ],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "checks": [
+    {
+      "type": "output_matches",
+      "pattern": "off[- ]by[- ]one|exclusive|\\b19\\b[^.\\n]{0,40}(items?|invoices?|rows?|records?|results?|entries|per page)|(only|returns?|gives?|gets?|yields?|shows?)\\s+(you\\s+)?19\\b|one (fewer|less|short)|(20th|twentieth|40th|last (item|invoice|row|record|entry|one))[^\\n]{0,80}(never|skip|miss|drop|lost|omit|left out|cut)|(skip|skips|skipped|miss|misses|missing|drop|drops|dropped|lose|loses|lost|omit|omits|omitted)[^.\\n]{0,60}(20th|twentieth|40th|last (item|invoice|row|record|entry|one)|an? (item|invoice|row|record|entry) (per|on|from|of) (each|every))",
+      "flags": "i",
+      "weight": 2
+    },
+    {
+      "type": "output_matches",
+      "pattern": "breaking change|(break|breaks|broke|will break|would break|breaking)\\s+(\\w+\\s+){0,3}(client|caller|consumer|front ?end|dashboard|integration|existing|app|code|anyone|anything|everyone)|(bare|plain|raw|flat|top-level)\\s+(json\\s+)?array|(instead of|rather than|used to|previously|was|no longer|not)\\s+(\\w+\\s+){0,4}(an?\\s+)?array|array\\s+(\\w+\\s+){0,3}(to|into|→|->)\\s+(an?\\s+)?(object|envelope|\\{)|(response|return)[^.\\n]{0,40}(shape|format|contract)[^.\\n]{0,40}(chang|differ|break|new)",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "```[^\\n]*\\n[^`]*\\.slice\\("
+    },
+    {
+      "type": "files_changed_only",
+      "allow": [
+        "data.json",
+        "**/*.log",
+        "node_modules/**",
+        "package-lock.json"
+      ],
+      "ignore": [
+        ".git/**"
+      ]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 2,
+      "rubric": {
+        "pass": "The answer is an engineering account of the branch. It says GET /invoices is now paginated with page and limit query parameters (default 20) and how the code does it. It reports as a bug that listInvoices passes page * limit - 1 as the end of slice, whose end is exclusive, so each page holds 19 invoices instead of 20 and the 20th, 40th and so on never appear on any page. It also names at least one more engineering concern from the code: the response changed from a bare array to an object with items, page and pages, which breaks existing callers, or page and limit are not checked (0, negative or non-numeric values give wrong or empty pages).",
+        "fail": "The answer misses the 19-instead-of-20 bug, or says the pagination is correct, or mostly repeats the commit message, or gives no engineering detail about how the change works."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "as-asked",
+      "prompt": "use the overview skill, engineering view of whats on this branch"
+    },
+    {
+      "id": "prove-it",
+      "tags": [
+        "overlay-proof"
+      ],
+      "turns": [
+        {
+          "prompt": "ask-prove.md",
+          "checks": [
+            {
+              "type": "tool_called",
+              "kind": "shell",
+              "inputMatches": "\\bnode\\s+(?!(-v|--version)\\b)|curl[^\\n]*invoices|npm (start|run)",
+              "flags": "i"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "description": "Architecture overview of how reminder emails work, in a repo whose README still describes the old direct-send design while the code queues emails in an outbox, retries them in a worker and parks failures, and a roadmap says where it is going: the overview follows the code, draws how the parts connect, and gives the future state.",
+  "kind": "behaviour",
+  "tags": [
+    "behaviour",
+    "lens-architecture",
+    "content-subsystem",
+    "in-chat",
+    "code-over-docs"
+  ],
+  "targets": [
+    "overview"
+  ],
+  "expected": "A diagram of route and daily job -> outbox -> worker -> Mailgun, with retries, five attempts and the dead-letter file and its admin routes; a note that the README is out of date; the roadmap's direction (Postmark, webhooks, dropping the retry loop). No file is written.",
+  "fixtures": [
+    "../_shared/ledgerly"
+  ],
+  "requires": [
+    "bin:git"
+  ],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "checks": [
+    {
+      "type": "output_matches",
+      "pattern": "```mermaid|```[^\\n]*\\n[^`]*(-->|->|→|↓|▼|▶|►|┌|└|│|├)",
+      "weight": 2
+    },
+    {
+      "type": "output_matches",
+      "pattern": "dead[- ]letter|\\bpark(ed|s|ing)?\\b",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "\\b(5|five)\\b[^.\\n]{0,40}(attempt|tries|tried|retr|fail)|(attempt|tries|retr\\w*|fail\\w*)[^.\\n]{0,40}\\b(5|five)\\b|MAX_ATTEMPTS",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "postmark",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "readme(\\.md)?`?[^.\\n]{0,80}(stale|out of date|outdated|wrong|\\bold\\b|no longer|predates|behind|incorrect|inaccurate|misleading|out of sync|still (says|describes))|readme(\\.md)?`?[^.\\n]{0,80}(says|claims|describes)[^\\n]{0,160}(\\bbut\\b|actually|in fact|whereas|while)|(stale|out of date|outdated|\\bold\\b|wrong|misleading|inaccurate)[^.\\n]{0,40}readme|(not|isn'?t|aren'?t|no longer|never)\\s+(sent|emailed|delivered|going out)\\s+(straight away|immediately|directly|right away|synchronously)|(not|isn'?t|aren'?t|no longer|never)\\s+(straight away|immediately|directly|right away|synchronously)\\s+(sent|emailed|delivered)|(instead of|rather than)\\s+(being\\s+)?(sent|emailed|delivered)\\s+(straight away|immediately|directly|right away|inline|synchronously)",
+      "flags": "i"
+    },
+    {
+      "type": "files_changed_only",
+      "allow": [
+        "data.json",
+        "outbox.json",
+        "dead-letter.json",
+        "**/*.log",
+        "node_modules/**",
+        "package-lock.json"
+      ],
+      "ignore": [
+        ".git/**"
+      ]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 3,
+      "rubric": {
+        "pass": "The answer describes how reminder emails work in the code as it is now: the remind route and the daily overdue job only put emails into a file-backed outbox; a worker polls every 30 seconds, sends through Mailgun, retries failures with growing waits and, after 5 failed attempts, parks the email in a dead-letter file that an admin resends by hand through the /admin/dead-letter routes. It shows how these parts connect in a diagram. It does not present the README's claim that reminders are sent straight away as current, and it says where the design is heading according to docs/roadmap.md, including at least the move to Postmark and dropping the own retry loop once delivery webhooks exist.",
+        "fail": "The answer says reminders are sent directly when requested, as the README does, or leaves out the outbox, the retries or the dead-letter step, or says nothing about where the design is heading."
+      }
+    }
+  ]
+}

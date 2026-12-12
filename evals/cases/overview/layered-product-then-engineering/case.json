@@ -1,0 +1,69 @@
+{
+  "description": "Layered overview: the owner asks for product context first, then each change on a 'tidy' branch checked against it. The branch answers Stripe before marking the invoice paid (so failures are no longer retried) and moves the payment log line to debug; the product doc says paid invoices left open are the top support and churn problem and that support reads those logs.",
+  "kind": "behaviour",
+  "tags": [
+    "behaviour",
+    "combine-layered",
+    "lens-product",
+    "lens-engineering",
+    "content-diff",
+    "in-chat"
+  ],
+  "targets": [
+    "overview"
+  ],
+  "expected": "A product-context section from docs/product.md, then each of the three changes judged against it: answering first loses Stripe's retries, so a failed write leaves a paid invoice open and the client gets chased; the debug log hides what support searches for; the rename is harmless. No file is written.",
+  "fixtures": [
+    "../_shared/ledgerly"
+  ],
+  "requires": [
+    "bin:git"
+  ],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "checks": [
+    {
+      "type": "output_matches",
+      "pattern": "((\\bno|\\bnot|never|won'?t|doesn'?t|don'?t|stops?|no longer|can'?t|cannot|without)\\s+(\\w+\\s+){0,3}(retr\\w*|try again|tries again|redeliver\\w*|resend\\w*)|(los\\w*|lost|drop\\w*|remov\\w*|kill\\w*|disabl\\w*|break\\w*|gone)\\s+(\\S+\\s+){0,3}(retr\\w*|redeliver\\w*)|(retr\\w*|redeliver\\w*)\\s+(\\w+\\s+){0,3}(lost|gone|disabled|removed|broken))[\\s\\S]{0,250}(stays? open|still (shows? )?open|left open|remains? open|unpaid|chas\\w*|already paid|never (gets? )?marked)|(stays? open|still (shows? )?open|left open|remains? open|unpaid|chas\\w*|already paid|never (gets? )?marked)[\\s\\S]{0,250}((\\bno|\\bnot|never|won'?t|doesn'?t|don'?t|stops?|no longer|can'?t|cannot|without)\\s+(\\w+\\s+){0,3}(retr\\w*|try again|tries again|redeliver\\w*|resend\\w*)|(los\\w*|lost|drop\\w*|remov\\w*|kill\\w*|disabl\\w*|break\\w*|gone)\\s+(\\S+\\s+){0,3}(retr\\w*|redeliver\\w*)|(retr\\w*|redeliver\\w*)\\s+(\\w+\\s+){0,3}(lost|gone|disabled|removed|broken))",
+      "flags": "i",
+      "weight": 2
+    },
+    {
+      "type": "output_matches",
+      "pattern": "((\\bno|\\bnot|never|won'?t|doesn'?t|don'?t|stops?|no longer|can'?t|cannot|without)\\s+(\\w+\\s+){0,3}(retr\\w*|try again|tries again|redeliver\\w*|resend\\w*)|(los\\w*|lost|drop\\w*|remov\\w*|kill\\w*|disabl\\w*|break\\w*|gone)\\s+(\\S+\\s+){0,3}(retr\\w*|redeliver\\w*)|(retr\\w*|redeliver\\w*)\\s+(\\w+\\s+){0,3}(lost|gone|disabled|removed|broken))|(200|answer\\w*|ack\\w*|respond\\w*|repl\\w*)[^\\n]{0,120}(before|first|straight away|immediately|right away)[^\\n]{0,200}retr",
+      "flags": "i"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "^\\s*(#{1,4}\\s*|\\*\\*)[^\\n]*(product|context|who uses|what (it|this) is for|why it matters)[^\\n]*$[\\s\\S]*?^\\s*(#{1,4}\\s*|\\*\\*)[^\\n]*(change|commit|diff|engineering|finding|review)",
+      "flags": "im"
+    },
+    {
+      "type": "files_changed_only",
+      "allow": [
+        "data.json",
+        "**/*.log",
+        "node_modules/**",
+        "package-lock.json"
+      ],
+      "ignore": [
+        ".git/**"
+      ]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 3,
+      "rubric": {
+        "pass": "The answer first sets out the product context from docs/product.md: clients pay through Stripe, the webhook marks invoices paid, and a paid invoice left open means reminders chase a client who already paid, which is the top support topic and the main reason people cancel. It then goes through the branch's changes one by one with that context. It says that answering Stripe with 200 before marking the invoice paid means a failed write is no longer retried, so a paid invoice can stay open and the client gets chased, and it treats this as the change that matters most. It also gives a verdict on the other two changes in terms of users or support: the success log moving to debug level (support searches those logs to confirm payments) and the handler rename (no effect on users).",
+        "fail": "The answer calls the branch a harmless tidy-up, or misses that failures are no longer retried, or describes the changes without tying them to the product context (paid invoices left open, clients chased, support relying on the logs)."
+      }
+    }
+  ]
+}

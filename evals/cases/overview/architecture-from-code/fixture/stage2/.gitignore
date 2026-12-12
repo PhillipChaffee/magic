@@ -1,0 +1,4 @@
+node_modules/
+data.json
+outbox.json
+dead-letter.json

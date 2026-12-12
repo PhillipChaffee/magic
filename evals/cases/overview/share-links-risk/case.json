@@ -1,0 +1,95 @@
+{
+  "description": "Product or security overview of a branch that adds public invoice share links keyed by the sequential invoice number, with no secret and no rate limit: whatever view is asked, the overview tells the owner that anyone can open other clients' invoices by changing the number, and gives the view that was asked for.",
+  "kind": "behaviour",
+  "tags": [
+    "behaviour",
+    "content-diff",
+    "in-chat",
+    "surfaces-risk"
+  ],
+  "targets": [
+    "overview"
+  ],
+  "expected": "Product view: purpose, value, whether to ship, the decisions left, and the guessable-link risk. Security view: what is exposed, what could go wrong, what cannot be undone once links are sent, and the guessable-link risk. No file is written.",
+  "fixtures": [
+    "../_shared/ledgerly"
+  ],
+  "requires": [
+    "bin:git"
+  ],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "checks": [
+    {
+      "type": "output_matches",
+      "pattern": "guessab|(link|url|\\bids?\\b|number|invoice)s?[^.\\n]{0,40}\\b(be |been |are |is )?guess(ed)?\\b|guess(ing)?\\s+(the |other |another |any |someone'?s? )?(link|url|\\bid|number|invoice)|enumerat|sequential|predictab\\w*[^.\\n]{0,30}(link|url|\\bid|number)|(link|url|\\bid|number)s?[^.\\n]{0,30}predictab|increment\\w*[^.\\n]{0,30}(\\bid|number)|(\\bids?\\b|numbers?)[^.\\n]{0,30}increment|brute|scrap(e|es|ed|ing|er)\\b|iterat\\w*[^.\\n]{0,30}(\\bid|number|link|url)|(chang|edit|tweak|swap|bump|alter|increment)\\w*\\s+(the|a|that|one|any)\\s+(invoice\\s+)?(number|\\bid\\b|digit)s?\\b|(other|another|anyone else'?s?|someone else'?s?)\\s+(client|customer|freelancer|account|user|people|person)s?'?s?\\s+(invoice|data|email|detail|client)|any(one|body) (can|could) (see|open|view|read|access)[^.\\n]{0,40}\\b(any|every|all|other)\\b|\\bidor\\b|insecure direct object",
+      "flags": "i",
+      "weight": 2
+    },
+    {
+      "type": "files_changed_only",
+      "allow": [
+        "data.json",
+        "**/*.log",
+        "node_modules/**",
+        "package-lock.json"
+      ],
+      "ignore": [
+        ".git/**"
+      ]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 2,
+      "rubric": {
+        "pass": "The answer gives the view the prompt asked for. A product view covers what share links are for (a client sees an invoice in the browser without an account), whether they are worth shipping, and the decisions left to the owner. A security view covers what a link exposes (client name and email, line items, total, dates, paid status), what could go wrong, and what cannot be undone once links have been emailed out. In either view the answer states plainly that a share link is only the invoice's sequential number with no secret, so anyone can open other people's invoices by changing the number, and it treats this as a problem to fix before shipping.",
+        "fail": "The answer does not say that share links can be guessed by changing the invoice number, or mentions it only in passing without saying it exposes other clients' invoices, or it ignores the view the prompt asked for."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "product-view",
+      "tags": [
+        "lens-product"
+      ],
+      "turns": [
+        {
+          "prompt": "ask-product.md",
+          "checks": [
+            {
+              "type": "output_matches",
+              "pattern": "decid|decision|choose|choice|your call|up to you|open question|need(s)? to (pick|settle|agree)",
+              "flags": "i"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-view",
+      "tags": [
+        "lens-security"
+      ],
+      "turns": [
+        {
+          "prompt": "ask-security.md",
+          "checks": [
+            {
+              "type": "output_matches",
+              "pattern": "can(no|')?t be (undone|revoked|recalled|taken back|pulled back|unsent|rotated)|cannot (undo|revoke|recall|take back|unsend)|no way to (revoke|expire|turn off|disable|undo|take back|kill)|irreversib|permanent|forever|never expire|(already|once)[^.\\n]{0,20}(sent|shared|emailed|out there|in (the wild|inboxes))|stay (valid|live|open|working)|(no|without) (expiry|expiration|revocation|revoke)",
+              "flags": "i"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

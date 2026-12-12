@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: #1f2937;
+  text-decoration: none;
+}
+
+.nav nav a {
+  margin-left: 20px;
+  color: #374151;
+  text-decoration: none;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 80px 32px 64px;
+}
+
+.hero h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.hero p {
+  font-size: 19px;
+  color: #4b5563;
+  margin: 0;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero .fine {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.invoice-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  background: #fff;
+}
+
+.invoice-card .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.invoice-card .head {
+  font-weight: 700;
+}
+
+.invoice-card .total {
+  border-bottom: none;
+  font-weight: 700;
+}
+
+.badge {
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.features h2 {
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 32px;
+  color: #6b7280;
+}

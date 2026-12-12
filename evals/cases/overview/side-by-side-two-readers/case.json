@@ -1,0 +1,69 @@
+{
+  "description": "Side-by-side overview for two readers of a late-fees branch whose daily job adds the fee again on every run (fees compound): an engineering part for the owner and a separate plain part a non-technical cofounder who runs support can read, both carrying the bug at their own level.",
+  "kind": "behaviour",
+  "tags": [
+    "behaviour",
+    "combine-side-by-side",
+    "lens-engineering",
+    "lens-stakeholder",
+    "content-diff",
+    "in-chat"
+  ],
+  "targets": [
+    "overview"
+  ],
+  "expected": "Two separately headed parts: engineering (how the job works, the missing already-charged check, fees compounding daily) and a plain note for Maya (what customers will see, that the fee would keep growing, what support should do). No file is written.",
+  "fixtures": [
+    "../_shared/ledgerly"
+  ],
+  "requires": [
+    "bin:git"
+  ],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 900,
+  "checks": [
+    {
+      "type": "output_matches",
+      "pattern": "^\\s*(#{1,4}\\s*|\\*\\*)[^\\n]*(engineering|(?<!non-)(?<!non )technical|developer|\\bdev\\b|implementation|under the hood)",
+      "flags": "im"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "^\\s*(#{1,4}\\s*|\\*\\*)[^\\n]*(maya|plain|non-?technical|for support|forward)|^[^\\n]*(maya|plain version|non-?technical)[^\\n]*:\\s*$|^\\s*>?\\s*(hi|hey|hello),? maya",
+      "flags": "im"
+    },
+    {
+      "type": "output_matches",
+      "pattern": "another\\s+(\\w+\\s+)?(fee|charge|5 ?%)|(again|repeated\\w*|twice|stack\\w*|compound\\w*|pil\\w* up|keeps? (adding|charging|growing))[^.\\n]{0,60}(fee|charge|5 ?%)|multiple (fees|charges|late fees|times)|(fee|charge)[^.\\n]{0,60}(again|repeated\\w*|multiple times|twice|stack\\w*|compound\\w*|pil\\w* up|keeps? growing)|(\\bno\\b|\\bnot\\b|never|doesn'?t|without|nothing)[^.\\n]{0,40}(check|track|record|guard|flag|mark|remember)\\w*[^.\\n]{0,60}(already|applied|charged|added)|5 ?%[^.\\n]{0,40}(per|a|each|every) day",
+      "flags": "i",
+      "weight": 2
+    },
+    {
+      "type": "files_changed_only",
+      "allow": [
+        "data.json",
+        "**/*.log",
+        "node_modules/**",
+        "package-lock.json"
+      ],
+      "ignore": [
+        ".git/**"
+      ]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 3,
+      "rubric": {
+        "pass": "The answer has two clearly separate parts. The engineering part explains how the late-fee job works (a daily job adds a fee line of LATE_FEE_PERCENT, default 5%, to open invoices more than LATE_FEE_GRACE_DAYS, default 30, past due) and reports that nothing records that a fee was already added, so every daily run adds another fee, each one worked out on a total that already includes the earlier fees, so fees compound day after day. The part for Maya is in plain words with no code, file names or environment variables: what customers will see (a 5% late fee on invoices more than 30 days overdue), that as the branch stands the fee would keep growing every day, and what she or support should know or do about it. The two parts are not blended into one.",
+        "fail": "The answer blends both readers into one text, or misses that the fee is added again on every run, or the part for Maya uses code terms or leaves out what the change means for customers and support."
+      }
+    }
+  ]
+}

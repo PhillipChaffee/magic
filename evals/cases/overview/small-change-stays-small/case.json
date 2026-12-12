@@ -1,0 +1,50 @@
+{
+  "description": "Overview of a branch whose only change is the default payment term going from 14 to 30 days: the answer stays as small as the change, with no template sections, diagram or TL;DR, and stays in chat.",
+  "kind": "behaviour",
+  "tags": ["behaviour", "no-rigid-template", "content-diff", "in-chat"],
+  "targets": ["overview"],
+  "expected": "A few lines: new invoices without dueInDays are now due after 30 days instead of 14; existing invoices and callers that set dueInDays are unaffected; possibly that the README still says 14. No TL;DR, no diagram, no padding. No file is written.",
+  "fixtures": ["../_shared/ledgerly"],
+  "requires": ["bin:git"],
+  "setup": [
+    {
+      "run": "bash \"$SKILL_EVALS_FIXTURE_DIR/build.sh\"",
+      "timeoutSeconds": 60
+    }
+  ],
+  "timeoutSeconds": 600,
+  "checks": [
+    {
+      "type": "output_matches",
+      "pattern": "\\b14\\b[\\s\\S]{0,160}\\b30\\b|\\b30\\b[\\s\\S]{0,160}\\b14\\b"
+    },
+    {
+      "type": "output_lacks",
+      "pattern": "^\\s*(#{1,6}\\s*|\\*\\*)?\\s*TL;? ?DR",
+      "flags": "im"
+    },
+    {
+      "type": "output_lacks",
+      "pattern": "^[\\s\\S]{1800,}$"
+    },
+    {
+      "type": "output_lacks",
+      "pattern": "```mermaid"
+    },
+    {
+      "type": "files_changed_only",
+      "allow": ["data.json", "**/*.log", "node_modules/**", "package-lock.json"],
+      "ignore": [".git/**"]
+    },
+    {
+      "type": "judge",
+      "scale": "binary",
+      "votes": 3,
+      "weight": 2,
+      "rubric": {
+        "pass": "The answer is about as small as the change. It says that new invoices created without dueInDays are now due 30 days after they are created instead of 14, and says who this affects (for example that existing invoices keep their due dates, or that callers who set dueInDays are unaffected). It has no padding: no empty or boilerplate sections, no diagram, no table that repeats the one change, and no TL;DR or summary that repeats what was just said.",
+        "fail": "The answer is padded for a one-line change (several template sections, a diagram, a table, a TL;DR or a closing summary that repeats the body), or it gets the change wrong or leaves out the 14 to 30 day change."
+      }
+    }
+  ]
+}
