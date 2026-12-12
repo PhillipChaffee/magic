@@ -73,6 +73,7 @@ The default answer is `/magic-mode`, which runs most of the others when its step
 | Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |
 | Research, investigate, or compare options across the codebase, web, or MCP tools using tiered delegation (`docs/research/<topic>.md`) | [`/research`](../research/SKILL.md) |
 | Produce a concise, cited research summary with a head-to-head comparison table | [`/research-summary`](../research-summary/SKILL.md) |
+| Get an overview or summary of a branch, diff, notes, or plan in chat, from one or more perspectives (engineering, product, UX, architecture, security, performance, stakeholder, customer-facing) | [`/overview`](../overview/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |
 | Catch up on their own recent work on a topic | [`/recall`](../recall/SKILL.md) |
 | Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/ketchup`](../ketchup/SKILL.md) |
@@ -126,6 +127,7 @@ Close calls:
 - `/architect` implements right after it settles the design. Add "with checkpoint" to review the design before it writes code.
 - `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
+- `/overview` summarizes material that already exists, from the perspective the user names. `/research-summary` researches the current topic and summarizes what it finds. `/teach` explains a change until the user understands it.
 - `/ketchup` lists the calls waiting on the user in the reply. `/help-me-decide` builds a page with evidence and options for three or more of them, and acts on the picks the user pastes back.
 - `/figure-it-out` designs one rigorous run. The Orchestrate playbook runs a program that spans days and many PRs. The Autonomous run playbook drives one task to a finish condition.
 

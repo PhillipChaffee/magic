@@ -29,6 +29,7 @@ Invoke the matching entry-point skill BEFORE any tool call, file read, codebase 
 | Opening, creating, updating, or preparing a pull request or merge request for review | [`/clean-code`](../clean-code/SKILL.md) (on code diffs before opening or updating) and [`/make-pr-easy-to-review`](../make-pr-easy-to-review/SKILL.md) (on PR/MR structure and description) |
 | Investigating a codebase, comparing options, or answering how, why, or where questions across files, web, or MCP | [`/research`](../research/SKILL.md) |
 | Producing a brief, cited research summary with a head-to-head comparison table | [`/research-summary`](../research-summary/SKILL.md) |
+| An overview, summary, recap, or write-up of material that already exists (a branch, diff, PR, notes, a plan), plain or from a perspective or for an audience | [`/overview`](../overview/SKILL.md) |
 | Writing or auditing formal proofs, loop invariants, state machines, or model-checked specifications | [`/proof-driven-development`](../proof-driven-development/SKILL.md) |
 | Unsure which skill, playbook, or principle fits the request | [`/magic-help`](../magic-help/SKILL.md) |
 

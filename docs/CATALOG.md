@@ -1,6 +1,6 @@
 # Catalog Reference
 
-Complete reference of the **23 execution playbooks**, **77 active skills** (**52 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **5 operational rules** shipped in `magic`.
+Complete reference of the **23 execution playbooks**, **78 active skills** (**53 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **5 operational rules** shipped in `magic`.
 
 ---
 
@@ -34,7 +34,7 @@ Complete reference of the **23 execution playbooks**, **77 active skills** (**52
 
 ---
 
-## 52 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
+## 53 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
 
 | Group | Skill | Use It When |
 | --- | --- | --- |
@@ -49,6 +49,7 @@ Complete reference of the **23 execution playbooks**, **77 active skills** (**52
 | **Alignment & Prompting** | [`/sharpen`](../skills/sharpen/SKILL.md) | Rewriting a prompt deeper (not longer) before sending it |
 | **Research, Code & History** | [`/research`](../skills/research/SKILL.md) | Running tiered (direct, parallel, or scoped pipeline) research across codebase, web, and MCP tools into `docs/research/<topic>.md` |
 | **Research, Code & History** | [`/research-summary`](../skills/research-summary/SKILL.md) | Producing a concise, cited research summary with head-to-head option comparison tables |
+| **Research, Code & History** | [`/overview`](../skills/overview/SKILL.md) | Getting an in-chat overview of a branch, diff, notes, or plan from one or more perspectives: engineering, product, UX, architecture, security, performance, stakeholder, or customer-facing |
 | **Research, Code & History** | [`/how`](../skills/how/SKILL.md) | Getting a cited walkthrough of how a subsystem works |
 | **Research, Code & History** | [`/why`](../skills/why/SKILL.md) | Investigating why something was built this way across code, PRs, issues, and docs |
 | **Research, Code & History** | [`/teach`](../skills/teach/SKILL.md) | Learning a change or subsystem explained from first principles |
