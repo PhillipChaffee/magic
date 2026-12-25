@@ -1,6 +1,6 @@
 # Catalog Reference
 
-Complete reference of the **23 execution playbooks**, **78 active skills** (**53 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **4 operational rules** shipped in `magic`.
+Complete reference of the **23 execution playbooks**, **79 active skills** (**54 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **4 operational rules** shipped in `magic`.
 
 ---
 
@@ -34,7 +34,7 @@ Complete reference of the **23 execution playbooks**, **78 active skills** (**53
 
 ---
 
-## 53 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
+## 54 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
 
 | Group | Skill | Use It When |
 | --- | --- | --- |

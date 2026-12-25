@@ -6,6 +6,7 @@ description: >-
   or wants a topic, lesson or script turned into a finished video file,
   including when LaTeX or dvisvgm is missing or someone wants a check
   overridden.
+disable-model-invocation: true
 enabled: true
 id: manim-teaching-video
 name: manim-teaching-video

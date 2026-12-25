@@ -154,7 +154,7 @@ Full upstream commit hashes, provenance notes, and MIT license notices are prese
 
 ## Catalog Reference
 
-Browse the full inventory of **23 playbooks**, **78 active skills** (**53 workflow/domain skills** + **25 engineering principles**), **7 sub-agents**, and **4 operational rules** in **[`docs/CATALOG.md`](docs/CATALOG.md)**.
+Browse the full inventory of **23 playbooks**, **79 active skills** (**54 workflow/domain skills** + **25 engineering principles**), **7 sub-agents**, and **4 operational rules** in **[`docs/CATALOG.md`](docs/CATALOG.md)**.
 
 ---
 
