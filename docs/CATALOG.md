@@ -1,6 +1,6 @@
 # Catalog Reference
 
-Complete reference of the **23 execution playbooks**, **78 active skills** (**53 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **4 operational rules** shipped in `magic`.
+Complete reference of the **23 execution playbooks**, **78 active skills** (**53 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **6 operational rules** shipped in `magic`.
 
 ---
 
@@ -144,12 +144,16 @@ No skill runs on its own. The principles and the two PR skills, `/clean-code` an
 
 ---
 
-## 4 Operational Rules (`rules/` & `agents.kit.md`)
+## 6 Operational Rules (`rules/` & `agents.kit.md`)
+
+A plugin install loads every rule file in every session: Cursor reads `rules/` as native rules, and the other harnesses inject the rule text at session start and into subagents. The [README](../README.md#installation) says what each harness needs. `agents.kit.md` is the index that a bare `.agents` install copies to `~/.agents/agents.md`.
 
 | File | Scope | Rule Summary |
 | --- | --- | --- |
-| [`agents.kit.md`](../agents.kit.md) | Installed as `~/.agents/agents.md` | Distilled root instruction layer (single-bullet rules: use `rg`, separate test files, GitHub user commit attribution, `/clean-code` and `/make-pr-easy-to-review` on PR/MR open or update, chunked large-file creation, new-repo bootstrap) |
+| [`agents.kit.md`](../agents.kit.md) | Installed as `~/.agents/agents.md` | Root instruction index: one bullet per rule file, plus `/clean-code` and `/make-pr-easy-to-review` on PR/MR open or update |
 | [`rules/look-it-up.md`](../rules/look-it-up.md) | Always applied | Never answer factual tool/API questions from memory; check official docs and primary sources first |
 | [`rules/new-repo-setup.md`](../rules/new-repo-setup.md) | New repo creation | Bootstrap greenfield repos from `full-lint` (`>= 95%` coverage + full hygiene gates) and set up `magic` |
 | [`rules/sleeps-and-polling.md`](../rules/sleeps-and-polling.md) | CI & background waits | Cap single-call sleeps at `<= 30s` and return control between polls |
 | [`rules/large-file-creation.md`](../rules/large-file-creation.md) | Files `> 1000` lines | Write the header/first section, append `<= 1000`-line sections with Edit or `cat >>` heredocs, and verify with `wc -l` |
+| [`rules/conventions.md`](../rules/conventions.md) | Search, tests, commits | Search with `rg`, keep tests in their own files, and commit in the GitHub user's name and email |
+| [`rules/suggest-skills.md`](../rules/suggest-skills.md) | Always applied | End a reply with one line for each magic skill that fits the request, without running it, and run a skill the user names in words |

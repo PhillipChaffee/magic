@@ -41,7 +41,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 2. Run [`/setup-magic`](../setup-magic/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/magic-mode`, a goal, and a check that can pass or fail.
 
-Installing loads no skill on its own except the principles, and `/clean-code` and `/make-pr-easy-to-review` on a PR. The agent loads **magic-suggest** to name the skills that fit, and leaves running them to the user. The [README](../../README.md) and [guide page 1](../../docs/magic-guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+A plugin install adds the kit's rules to every session. It loads no skill on its own except the principles, and `/clean-code` and `/make-pr-easy-to-review` on a PR. The kit's `suggest-skills` rule has the agent name the skills that fit, **magic-suggest** holds the full table, and running them is left to the user. The [README](../../README.md) and [guide page 1](../../docs/magic-guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
 If cost is the worry, say where the tokens go and how to spend fewer. magic spends extra tokens on subagents and review panels. Rerun `/setup-magic` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/magic-mode` for work that needs rigor.
 
@@ -162,6 +162,7 @@ Principles are one-rule skills that `/magic-mode` reads and cites in its replies
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
 | A new model choice had no effect | The rule from `/setup-magic` applies to new chats. Start one. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
+| A rule from the kit was not followed | Ask the agent whether the rule is in its context. If it is not, the rules did not load: the [README](../../README.md) install section for the harness names what it needs. Codex needs the plugin's hooks trusted in its hook review, and a bare `.agents` install loads no rules until they are wired by hand. |
 | A skill didn't load on its own | Only the principles, the two PR skills, and **magic-suggest** load on their own. The others load when the user types them, or when a workflow the user started runs them, which the **magic-suggest** table lists. |
 | Parallel agents overwrote each other | Give each agent its own worktree, or run them as isolated-worktree subagents, which each get their own checkout. |
 | An overnight run moved but finished nothing | The loop command needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/magic-guide/07-overnight.md). |

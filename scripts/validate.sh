@@ -146,6 +146,19 @@ for p in rule_files:
     if order != sorted(order):
         warn(f"{rel}: frontmatter keys not sorted")
 
+# 2c. agents.kit.md indexes every rule with one bullet, and stays small:
+# it is the home instruction file of a bare install.
+KIT_LIMIT = 2000
+kit_file = Path("agents.kit.md")
+if kit_file.exists():
+    kit_text = kit_file.read_text()
+    for p in rule_files:
+        if not re.search(r"^- .*\]\(rules/" + re.escape(p.name) + r"\)", kit_text, re.M):
+            fail(f"rules/{p.name}: no bullet in agents.kit.md links to it")
+    kit_size = len(kit_text.encode())
+    if kit_size > KIT_LIMIT:
+        fail(f"agents.kit.md: {kit_size} bytes, the limit is {KIT_LIMIT}")
+
 if not agents:
     warn("agents/ tree absent — agent-reference checks skipped")
 

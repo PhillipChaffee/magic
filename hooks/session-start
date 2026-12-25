@@ -17,15 +17,14 @@ emit_json() {
   printf "$@" 2>/dev/null || true
 }
 
-# Routing is opt-in. The hook injects the using-magic skill only when the
-# user set MAGIC_ROUTING=always. Otherwise it adds nothing to the session:
-# Cursor reads the hook's stdout as JSON, so it gets an empty object, and the
-# other harnesses accept no output.
-if [ "${MAGIC_ROUTING:-}" != "always" ]; then
-  if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
-    emit_json '{}\n'
-  fi
-  exit 0
+# The hook serves two events. "session-start" (the default) may carry the
+# rules and the routing text. "subagent-start" carries the rules alone: a
+# subagent runs one scoped subtask and must not start routing it.
+EVENT="${1:-session-start}"
+if [ "$EVENT" = "subagent-start" ]; then
+  HOOK_EVENT_NAME="SubagentStart"
+else
+  HOOK_EVENT_NAME="SessionStart"
 fi
 
 # Determine plugin root directory.
@@ -46,18 +45,6 @@ PLUGIN_ROOT="${SCRIPT_DIR}/.."
 # The routing text names this root, so make it absolute. `cd` and $PWD do not fork.
 if cd "$PLUGIN_ROOT" 2>/dev/null; then PLUGIN_ROOT="$PWD"; fi
 
-# Read using-magic content with the read builtin (no cat, for the same
-# PATH-independence reason, and no $(< file) subshell). read returns 1 at end
-# of file, hence || true; the loop drops trailing newlines as $(< file) did.
-skill_md="${PLUGIN_ROOT}/skills/using-magic/SKILL.md"
-using_magic_content="Error reading using-magic skill"
-if [ -r "$skill_md" ]; then
-  IFS= read -r -d '' using_magic_content < "$skill_md" || true
-  while [[ $using_magic_content == *$'\n' ]]; do
-    using_magic_content="${using_magic_content%$'\n'}"
-  done
-fi
-
 # Escape string for JSON embedding using bash parameter substitution.
 # Each ${s//old/new} is a single C-level pass - orders of magnitude
 # faster than the character-by-character loop this replaces. The result
@@ -69,19 +56,84 @@ escape_for_json() {
     s="${s//$'\n'/\\n}"
     s="${s//$'\r'/\\r}"
     s="${s//$'\t'/\\t}"
-    using_magic_escaped="$s"
+    escaped="$s"
 }
 
-# Most skills load only when the user asks, so the harness's skill tool
-# refuses them. The routing text names the skills directory, and the agent
-# reads a skill's file from there. The harness sets the plugin root as an
-# absolute path; PLUGIN_ROOT is the fallback.
-skills_dir="${CLAUDE_PLUGIN_ROOT:-${CURSOR_PLUGIN_ROOT:-$PLUGIN_ROOT}}/skills"
-escape_for_json "$skills_dir"
-skills_dir_escaped="$using_magic_escaped"
+# The rules are always on. No harness but Cursor lets a plugin ship a rule it
+# loads itself, so the hook injects the body of every rules/*.md file, in
+# name order and without frontmatter. Cursor loads the rules/ folder as
+# native rules, so it gets no rules block here and none is added twice.
+#
+# Files are read with the read builtin (no cat, for the same
+# PATH-independence reason, and no $(< file) subshell). read returns 1 at end
+# of file, hence || true. Parameter expansion drops the frontmatter and the
+# blank lines around the body.
+rules_context=""
+if [ -z "${CURSOR_PLUGIN_ROOT:-}" ]; then
+  rules_text=""
+  # The C locale sorts the glob by byte, the order lib/bootstrap-core.js uses.
+  LC_ALL=C
+  for rule_md in "${PLUGIN_ROOT}"/rules/*.md; do
+    [ -r "$rule_md" ] || continue
+    rule_body=""
+    IFS= read -r -d '' rule_body < "$rule_md" || true
+    rule_body="${rule_body#---$'\n'*$'\n'---$'\n'}"
+    while [[ $rule_body == $'\n'* ]]; do
+      rule_body="${rule_body#$'\n'}"
+    done
+    while [[ $rule_body == *$'\n' ]]; do
+      rule_body="${rule_body%$'\n'}"
+    done
+    [ -n "$rule_body" ] || continue
+    rules_text="${rules_text:+${rules_text}$'\n\n'}${rule_body}"
+  done
+  if [ -n "$rules_text" ]; then
+    escape_for_json "$rules_text"
+    rules_context="<magic-rules>\nThese rules apply in every session.\n\n${escaped}\n</magic-rules>"
+  fi
+fi
 
-escape_for_json "$using_magic_content"
-session_context="<magic-routing>\nThe user turned on magic routing for every session with MAGIC_ROUTING=always. The 'magic:using-magic' skill follows and is already loaded. Magic's skills are in ${skills_dir_escaped}. Most load only when the user asks, so to run one, read ${skills_dir_escaped}/<name>/SKILL.md and follow it.\n\n${using_magic_escaped}\n</magic-routing>"
+# Routing is opt-in. The hook injects the using-magic skill only when the
+# user set MAGIC_ROUTING=always, and never into a subagent.
+routing_context=""
+if [ "$EVENT" != "subagent-start" ] && [ "${MAGIC_ROUTING:-}" = "always" ]; then
+  # read returns 1 at end of file, hence || true; the loop drops trailing
+  # newlines as $(< file) did.
+  skill_md="${PLUGIN_ROOT}/skills/using-magic/SKILL.md"
+  using_magic_content="Error reading using-magic skill"
+  if [ -r "$skill_md" ]; then
+    IFS= read -r -d '' using_magic_content < "$skill_md" || true
+    while [[ $using_magic_content == *$'\n' ]]; do
+      using_magic_content="${using_magic_content%$'\n'}"
+    done
+  fi
+  # Most skills load only when the user asks, so the harness's skill tool
+  # refuses them. The routing text names the skills directory, and the agent
+  # reads a skill's file from there. The harness sets the plugin root as an
+  # absolute path; PLUGIN_ROOT is the fallback.
+  skills_dir="${CLAUDE_PLUGIN_ROOT:-${CURSOR_PLUGIN_ROOT:-$PLUGIN_ROOT}}/skills"
+  escape_for_json "$skills_dir"
+  skills_dir_escaped="$escaped"
+
+  escape_for_json "$using_magic_content"
+  routing_context="<magic-routing>\nThe user turned on magic routing for every session with MAGIC_ROUTING=always. The 'magic:using-magic' skill follows and is already loaded. Magic's skills are in ${skills_dir_escaped}. Most load only when the user asks, so to run one, read ${skills_dir_escaped}/<name>/SKILL.md and follow it.\n\n${escaped}\n</magic-routing>"
+fi
+
+# With nothing to add, the hook adds nothing to the session: Cursor reads the
+# hook's stdout as JSON, so it gets an empty object, and the other harnesses
+# accept no output.
+if [ -z "$rules_context" ] && [ -z "$routing_context" ]; then
+  if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+    emit_json '{}\n'
+  fi
+  exit 0
+fi
+
+if [ -n "$rules_context" ] && [ -n "$routing_context" ]; then
+  session_context="${rules_context}\n\n${routing_context}"
+else
+  session_context="${rules_context}${routing_context}"
+fi
 
 # Output context injection as JSON.
 # Cursor hooks expect additional_context (snake_case).
@@ -97,11 +149,12 @@ if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
   # Cursor sets CURSOR_PLUGIN_ROOT (may also set CLAUDE_PLUGIN_ROOT)
   emit_json '{\n  "additional_context": "%s"\n}\n' "$session_context"
 elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ] && [ -z "${MUSE_PLUGIN_ROOT:-}" ]; then
-  # Claude Code sets CLAUDE_PLUGIN_ROOT without COPILOT_CLI/MUSE_PLUGIN_ROOT
-  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+  # Claude Code sets CLAUDE_PLUGIN_ROOT without COPILOT_CLI/MUSE_PLUGIN_ROOT.
+  # Codex sets it too and reads the same nested shape.
+  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "%s",\n    "additionalContext": "%s"\n  }\n}\n' "$HOOK_EVENT_NAME" "$session_context"
 elif [ -n "${MUSE_PLUGIN_ROOT:-}" ]; then
   # Muse sets MUSE_PLUGIN_ROOT — try Claude-style nested output for Muse Spark
-  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "%s",\n    "additionalContext": "%s"\n  }\n}\n' "$HOOK_EVENT_NAME" "$session_context"
 else
   # Copilot CLI (sets COPILOT_CLI=1) or unknown platform — SDK standard format
   emit_json '{\n  "additionalContext": "%s"\n}\n' "$session_context"
