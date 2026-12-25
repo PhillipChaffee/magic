@@ -12,3 +12,6 @@ node_modules/
 !/scripts/validate.sh
 # Research output is a local working artifact, never committed.
 /docs/research/
+# manim-teaching-video run output and ManimCE media, when the skill runs in this checkout.
+/mtv-runs/
+/media/

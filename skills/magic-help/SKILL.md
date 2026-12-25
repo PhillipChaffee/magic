@@ -76,6 +76,7 @@ The default answer is `/magic-mode`, which runs or offers the others when its st
 | Research, investigate, or compare options across the codebase, web, or MCP tools using tiered delegation (`docs/research/<topic>.md`) | [`/research`](../research/SKILL.md) |
 | Produce a concise, cited research summary with a head-to-head comparison table | [`/research-summary`](../research-summary/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |
+| Turn a topic, lesson, or script into a narrated teaching video with ManimCE animation | [`/manim-teaching-video`](../manim-teaching-video/SKILL.md) |
 | Catch up on their own recent work on a topic | [`/recall`](../recall/SKILL.md) |
 | Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/ketchup`](../ketchup/SKILL.md) |
 | Catch up like `/ketchup`, in a short subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |
