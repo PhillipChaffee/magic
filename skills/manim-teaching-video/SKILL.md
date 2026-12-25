@@ -74,7 +74,7 @@ otherwise it is none.
    `duration_s` and `marks_s`. Bound: `narrate.py` retries the provider 3 times itself
    (`attempts.provider_retries`), then falls back to Kokoro, named in the report; exit 2 is
    a stop. A job that times out is a failed step: rerun it.
-6. Scenes: scene coders in two rounds, at most four Agent calls per message until each round is
+6. Scenes: scene coders in two rounds, at most four subagents per message until each round is
    done. Round 1: one coder per scene, a `continue` scene's coder rebuilding the previous
    scene's `closing_state`.
    Round 2, once every class is back: one coder per `continue` scene, sent once the previous
@@ -127,9 +127,9 @@ otherwise it is none.
 
 Mark means the mark helper (`lesson.mark_done`): you mark `brief`, `script`, `storyboard`
 and `scenes`; the scripts mark their own stages. Bump `attempts.dispatches` before every
-dispatch; at 48, stop with a resumable `lesson.json`. Every dispatch is an Agent call with
-`run_in_background: false`. Stop means: write `report.md` with the failing gate, keep every
-artifact and say how to resume.
+dispatch; at 48, stop with a resumable `lesson.json`. Every dispatch spawns a subagent and
+waits for its result, never in the background. Stop means: write `report.md` with the failing
+gate, keep every artifact and say how to resume.
 
 ## A valid run
 

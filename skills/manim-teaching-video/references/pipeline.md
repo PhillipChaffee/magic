@@ -216,8 +216,8 @@ camera frame (the center and width its last `zoom_to` or camera move leaves, rea
 code), not the class; the parent passes that frame on to the next scene's coder. Before the
 next coder or the check, a file that `cmp` finds equal to its round-1 copy, or a return whose
 dry run failed, is malformed (one re-dispatch, `attempts.redispatches`). Each
-round goes out at most four Agent calls per message, every one with
-`run_in_background: false`. The parent writes `<run>/lesson.py` as this header followed by
+round goes out at most four subagents per message, the parent waiting for every result,
+never in the background. The parent writes `<run>/lesson.py` as this header followed by
 the classes in scene order, two blank lines between them:
 
 ```python
