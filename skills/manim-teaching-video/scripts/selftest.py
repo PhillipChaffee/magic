@@ -579,7 +579,9 @@ class TestVocabularies(unittest.TestCase):
         text = (SCRIPTS_DIR / "requirements.txt").read_text()
         for pin in ("manim==0.22.0", "soundfile==0.14.0", "elevenlabs==2.74.1", "num2words==0.5.14", "Pillow==13.0.0"):
             self.assertIn(pin, text)
-        self.assertEqual((SCRIPTS_DIR / "requirements-kokoro.txt").read_text().strip(), "kokoro==0.9.4")
+        kokoro_text = (SCRIPTS_DIR / "requirements-kokoro.txt").read_text()
+        for pin in ("kokoro==0.9.4", "torch==2.15.0"):
+            self.assertIn(pin, kokoro_text)
 
     def test_float_tolerances_live_in_common_only(self):
         # One definition each, so narrated.py and patterns.py cannot drift apart.
