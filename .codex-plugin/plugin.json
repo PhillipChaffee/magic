@@ -20,7 +20,7 @@
     "workflow"
   ],
   "skills": "./skills/",
-  "hooks": {},
+  "hooks": "./hooks/hooks-codex.json",
   "interface": {
     "displayName": "magic",
     "shortDescription": "Execution playbooks, formal verification, and engineering principles for coding agents",

@@ -11,7 +11,7 @@
 
 ## Installation
 
-Install `magic` as a native plugin for your coding harness, or sync it as a `.agents` directory (`~/.agents` globally or `.agents/` in a project). **Installing runs no skill on its own, apart from the principles and the two PR skills.** One more skill, `/magic-suggest`, loads so the agent can name the skills that fit. Running them is left to you. Routing is opt-in: start a task with `/magic-mode`, or see [Opt In to Routing](#opt-in-to-routing) to turn it on for every session.
+Install `magic` as a native plugin for your coding harness, or sync it as a `.agents` directory (`~/.agents` globally or `.agents/` in a project). **A plugin install adds the kit's six [rules](rules/) to every session, and runs no skill on its own, apart from the principles and the two PR skills.** The `suggest-skills` rule has the agent name the skills that fit at the end of a reply, and `/magic-suggest` holds the full table. Running them is left to you. Each section below says how the rules load on that harness and what you must do. Routing is opt-in: start a task with `/magic-mode`, or see [Opt In to Routing](#opt-in-to-routing) to turn it on for every session.
 
 ### Claude Code
 
@@ -21,6 +21,8 @@ Register the marketplace and install the plugin:
 /plugin marketplace add PhillipChaffee/magic
 /plugin install magic@magic-dev
 ```
+
+**Rules:** no setup step. The plugin's hooks add the rules to every session (at startup, and after a resume, a clear, or a compaction) and to every subagent. A cloud session gets them when the plugin is enabled for it, through your account or the repository's settings. Checked in a real session and a real subagent.
 
 ### Cursor
 
@@ -36,13 +38,23 @@ Register the marketplace and install the plugin:
   git clone https://github.com/PhillipChaffee/magic.git ~/.cursor/plugins/local/magic
   ```
 
+**Rules:** no setup step. Cursor loads the kit's `rules/` folder as its own always-applied rules, in local agents and in cloud agents. Checked in one local and one cloud session. Not yet checked: whether a Cursor subagent gets the rules. If one does not follow a rule, name the rule in the task you give it.
+
 ### Codex
 
-Register the repository marketplace and install from **Plugins** (`/plugins` in the Codex CLI or **Plugins Directory** in the Codex App):
+1. Register the repository marketplace:
 
-```bash
-codex plugin marketplace add PhillipChaffee/magic
-```
+   ```bash
+   codex plugin marketplace add PhillipChaffee/magic
+   ```
+
+2. Install `magic` from **Plugins** (`/plugins` in the Codex CLI or **Plugins Directory** in the Codex App).
+3. Run `/hooks` and trust the plugin's two hooks. Codex does not run a plugin's hooks until you review them, and it asks again when the hook script changes.
+
+**Rules:** they load only after step 3. The two hooks then add the rules to every session and every subagent. If you skip step 3, the skills work and the rules do not load. Not yet run in a real Codex session. Two limits come from the Codex documentation:
+
+- It names plugin hooks as supported "for plugins installed manually in Codex desktop", and does not say whether they run for a plugin the CLI installs from a marketplace. If `/hooks` does not list the two hooks, copy the text of the files in [`rules/`](rules/) into `~/.codex/AGENTS.md`.
+- Codex on the web does not deploy a plugin's hook scripts, so a cloud task does not get the rules. Copy the rule text into the repository's `AGENTS.md`.
 
 ### OpenCode
 
@@ -54,6 +66,8 @@ Add `magic` to your `opencode.json` (use `"plugins"` on OpenCode V2 or `"plugin"
 }
 ```
 
+**Rules:** no setup step. The plugin adds the rules to the first message of every session and every child session. OpenCode has no hosted cloud agent. Covered by tests against a stand-in host; not yet run in a real OpenCode session.
+
 ### Pi
 
 Install `magic` as a Pi package (or run `pi -e /path/to/magic` for a local checkout):
@@ -61,6 +75,8 @@ Install `magic` as a Pi package (or run `pi -e /path/to/magic` for a local check
 ```bash
 pi install git:github.com/PhillipChaffee/magic
 ```
+
+**Rules:** no setup step. The extension adds the rules at session start and after a compaction. Pi has no built-in subagents and no hosted cloud agent. Covered by tests against a stand-in host; not yet run in a real Pi session.
 
 ### `.agents` Directory (`~/.agents` or `.agents/`)
 
@@ -70,7 +86,7 @@ Sync `magic` non-destructively into `~/.agents` (or clone directly to `~/.agents
 git clone https://github.com/PhillipChaffee/magic.git && cd magic && ./scripts/install.sh --target agents
 ```
 
-**What works vs. what doesn't without a plugin:** `Cursor`, `Codex`, and `OpenCode` auto-discover `~/.agents/skills/` (and `.agents/skills/`), whereas `Claude Code` and `Pi` do not scan `~/.agents/` by default. Without native plugin installation or manual bridging, no harness runs `SessionStart` hooks, plugin injectors, or `~/.agents/rules/*.md`, so `MAGIC_ROUTING=always` does nothing there. Start each task with `/magic-mode` instead.
+**What works vs. what doesn't without a plugin:** `Cursor`, `Codex`, and `OpenCode` auto-discover `~/.agents/skills/` (and `.agents/skills/`), whereas `Claude Code` and `Pi` do not scan `~/.agents/` by default. Without native plugin installation or manual bridging, no harness runs `SessionStart` hooks, plugin injectors, or `~/.agents/rules/*.md`, so `MAGIC_ROUTING=always` does nothing there and the kit's rules do not load. Start each task with `/magic-mode`, and wire the rules by hand as the table below shows for your harness. The plugin install is the route that needs no wiring.
 
 <details>
 <summary><strong><code>.agents</code> directory CLI flags &amp; per-harness behavior</strong></summary>
@@ -104,7 +120,7 @@ Routing sends each task to its entry-point skill (`/magic-mode`, `/research`, `/
 | How you opt in | Lasts | Works on |
 | --- | --- | --- |
 | Start a task with `/magic-mode` | The session, until you tell it to stop | Every harness |
-| Set `MAGIC_ROUTING=always` in the environment your harness runs in | Every session. The plugin loads [`using-magic`](skills/using-magic/SKILL.md) at session start. | Plugin installs on Claude Code, OpenCode, and Pi |
+| Set `MAGIC_ROUTING=always` in the environment your harness runs in | Every session. The plugin loads [`using-magic`](skills/using-magic/SKILL.md) at session start. | Plugin installs on Claude Code, OpenCode, and Pi, and on Codex after you trust its hooks |
 | Add a line such as "For every task, read `~/.agents/skills/using-magic/SKILL.md` and follow it" to your instruction file (`CLAUDE.md`, `AGENTS.md`). Use the path where the kit is installed. The skill is user-invoked, so the agent cannot load it by name. | Every session | Every harness, including Cursor, Codex, and bare `.agents` installs. On Cursor, put the line in an always-applied rule. |
 
 On Claude Code, set the variable in the `env` block of `settings.json`:
@@ -154,7 +170,7 @@ Full upstream commit hashes, provenance notes, and MIT license notices are prese
 
 ## Catalog Reference
 
-Browse the full inventory of **23 playbooks**, **79 active skills** (**54 workflow/domain skills** + **25 engineering principles**), **7 sub-agents**, and **4 operational rules** in **[`docs/CATALOG.md`](docs/CATALOG.md)**.
+Browse the full inventory of **23 playbooks**, **79 active skills** (**54 workflow/domain skills** + **25 engineering principles**), **7 sub-agents**, and **6 operational rules** in **[`docs/CATALOG.md`](docs/CATALOG.md)**.
 
 ---
 

@@ -1,6 +1,12 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BOOTSTRAP_MARKER, loadBootstrapContent, routingEnabled } from "../../lib/bootstrap-core.js";
+import {
+	isInjectedContext,
+	joinSessionContext,
+	loadBootstrapContent,
+	loadRulesContent,
+	routingEnabled,
+} from "../../lib/bootstrap-core.js";
 
 type ExtensionAPI = {
 	on(event: string, handler: (event: any, ctx?: any) => unknown): void;
@@ -10,7 +16,8 @@ const PI_PREAMBLE =
 	"The using-magic skill follows and is already loaded for this Pi session. Loading it again would be redundant.";
 
 const extensionDir = dirname(fileURLToPath(import.meta.url));
-const skillsDir = resolve(extensionDir, "../../skills");
+const pluginRoot = resolve(extensionDir, "../..");
+const skillsDir = resolve(pluginRoot, "skills");
 
 export default function magicPiExtension(pi: ExtensionAPI) {
 	let injectBootstrap = true;
@@ -24,15 +31,18 @@ export default function magicPiExtension(pi: ExtensionAPI) {
 	});
 
 	pi.on("context", async (event) => {
-		if (!injectBootstrap || !routingEnabled()) return;
-		if (event.messages.some(messageContainsBootstrap)) return;
+		if (!injectBootstrap) return;
+		if (event.messages.some(messageIsInjectedContext)) return;
 
-		const bootstrap = loadBootstrapContent(skillsDir, piToolMapping(), PI_PREAMBLE);
-		if (!bootstrap) return;
+		// Every session gets the rules. The routing text follows only when the
+		// user turned routing on.
+		const bootstrap = routingEnabled() ? loadBootstrapContent(skillsDir, piToolMapping(), PI_PREAMBLE) : null;
+		const text = joinSessionContext(loadRulesContent(pluginRoot), bootstrap);
+		if (!text) return;
 
 		const bootstrapMessage = {
 			role: "user" as const,
-			content: [{ type: "text" as const, text: bootstrap }],
+			content: [{ type: "text" as const, text }],
 			timestamp: Date.now(),
 		};
 
@@ -59,17 +69,16 @@ Pi does not ship a standard subagent tool. If a subagent tool such as \`subagent
 Pi does not ship a standard task-list tool. If an installed todo/task tool is available, use it. Otherwise track work in plan files or a repo-local \`TODO.md\` when task tracking is needed. Treat older \`TodoWrite\` references as this task-tracking action.`;
 }
 
-function messageContainsBootstrap(message: unknown): boolean {
+function messageIsInjectedContext(message: unknown): boolean {
 	const content = (message as { content?: unknown }).content;
-	if (typeof content === "string") return content.includes(BOOTSTRAP_MARKER);
+	if (typeof content === "string") return isInjectedContext(content);
 	if (!Array.isArray(content)) return false;
 	return content.some((part) => {
 		return (
 			part &&
 			typeof part === "object" &&
 			(part as { type?: unknown }).type === "text" &&
-			typeof (part as { text?: unknown }).text === "string" &&
-			(part as { text: string }).text.includes(BOOTSTRAP_MARKER)
+			isInjectedContext((part as { text?: unknown }).text)
 		);
 	});
 }

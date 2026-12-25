@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+The kit's rules now load in every session of a plugin install.
+
+- The session-start hook injects the body of every `rules/*.md` file in a
+  `<magic-rules>` block on Claude Code, with routing on or off, and re-runs
+  after a resume. A new subagent-start hook gives subagents the same block and
+  never the routing text
+- Codex gets its own hook map (`hooks/hooks-codex.json`) with both hooks. The
+  user must trust them once with `/hooks`
+- The OpenCode plugin and the Pi extension inject the same block, built by
+  `lib/bootstrap-core.js`. OpenCode child sessions get the rules without the
+  routing text
+- Cursor is unchanged: it loads `rules/` as native rules
+- New rule `rules/suggest-skills.md` lists the eight most common fits and
+  tells the agent to name them at the end of a reply; rules 5 → 6. In real
+  sessions the `magic-suggest` description alone never produced a suggestion
+- New rule `rules/conventions.md` holds the three conventions that lived only
+  in `agents.kit.md`; rules 4 → 5. `agents.kit.md` has one bullet per rule, and
+  the validator fails a rule with no bullet or an index past 2,000 bytes
+- The README install section for each harness says how the rules load and what
+  the user must do
+
 Ported pstack 0.15.32 into the kit as harness-, model-, and forge-neutral skills (ADR-0008).
 
 - 55 skills from [pstack](https://github.com/cursor/plugins/tree/main/pstack)
