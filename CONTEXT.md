@@ -11,7 +11,7 @@ The published artifact of this repo — skills, rules, and sub-agents, installab
 The agent platform that loads the kit. Harnesses configure their own models; imported rules can describe the owner's specific setup. _Avoid_: editor, toolchain
 
 **Skill**:
-A workflow in a `skills/<name>/SKILL.md` directory, invoked by the model or user. _Avoid_: slash command, plugin
+A workflow in a `skills/<name>/SKILL.md` directory, invoked by the user or by a workflow the user started. Only the principles, the two PR skills, and `magic-suggest` load on their own. _Avoid_: slash command, plugin
 
 **Rule**:
 A convention under `rules/`, loaded according to the consumer's harness. The home instruction file is published separately as `agents.kit.md`. _Avoid_: lint, policy
@@ -23,7 +23,7 @@ A named specialist the harness dispatches into an isolated context; defined in `
 A code host with issues and PRs/MRs. Repository issue tracking is recorded in `docs/agents/issue-tracker.md`; imported upstream examples can name specific hosts. _Avoid_: code host, remote
 
 **Main flow**:
-The workflow selected by the consumer's installed skills; the disabled archive does not supply active commands. _Avoid_: pipeline, shipping flow
+The workflow selected by the consumer's installed skills. _Avoid_: pipeline, shipping flow
 
 **Worktree**:
 A linked checkout of a repo created with `git worktree add`, where every mutating session happens. _Avoid_: branch folder, scratch clone

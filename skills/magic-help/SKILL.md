@@ -1,5 +1,6 @@
 ---
 description: Guides users through magic setup, /magic-mode, and picking the skill, playbook, or principle for a task. Type /magic-help with a question.
+disable-model-invocation: true
 enabled: true
 id: magic-help
 name: magic-help
@@ -40,7 +41,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 2. Run [`/setup-magic`](../setup-magic/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/magic-mode`, a goal, and a check that can pass or fail.
 
-Installing changes nothing until the user invokes a skill. Only `/setup-magic` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/magic-guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+Installing loads no skill on its own except the principles, and `/clean-code` and `/make-pr-easy-to-review` on a PR. The agent loads **magic-suggest** to name the skills that fit, and leaves running them to the user. The [README](../../README.md) and [guide page 1](../../docs/magic-guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
 If cost is the worry, say where the tokens go and how to spend fewer. magic spends extra tokens on subagents and review panels. Rerun `/setup-magic` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/magic-mode` for work that needs rigor.
 
@@ -50,19 +51,20 @@ Other tools can read the skills, because they use the Agent Skills format. But m
 
 ## Start a task with `/magic-mode`
 
-`/magic-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A step it skips stays in the list as `skip: <reason>`. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/magic-guide/02-magic-mode.md) has examples.
+`/magic-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs or offers the other skills as the steps need them. The **magic-suggest** table says which it runs without asking. A step it skips stays in the list as `skip: <reason>`. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/magic-guide/02-magic-mode.md) has examples.
 
 Whether `/magic-mode` stays on depends on how the user starts it:
 
 - Enter on `/magic-mode` attaches the skill to one message. It fades as the chat moves on.
 - Keeping the skill attached for the whole session (the harness adapter names how) keeps it on. It stays in context every turn until the user exits the mode, and it stays out of casual turns.
 - Elsewhere, start each new task with `/magic-mode`.
+- Turning routing on for every session (the harness adapter names how) loads `/using-magic` at session start.
 
 Link the [harness adapter](../magic-mode/references/harness-adapter.md) when this comes up. Mid-chat, "new task" makes the mode match a fresh playbook. `/magic-mode` already uses `magic-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it as a `magic-agent` subagent (defined in [`agents/magic-agent/agent.md`](../../agents/magic-agent/agent.md); when the harness has no named agent types, a general-purpose subagent with that definition inlined).
 
 ## Pick a skill
 
-The default answer is `/magic-mode`, which runs most of the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.
+The default answer is `/magic-mode`, which runs or offers the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.
 
 | The user wants to | Skill |
 | --- | --- |
@@ -160,7 +162,7 @@ Principles are one-rule skills that `/magic-mode` reads and cites in its replies
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
 | A new model choice had no effect | The rule from `/setup-magic` applies to new chats. Start one. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
-| A skill didn't load on its own | Only `/setup-magic` loads from the user's words. The others load when the user types them or when `/magic-mode` runs them, and it doesn't run every skill. |
+| A skill didn't load on its own | Only the principles, the two PR skills, and **magic-suggest** load on their own. The others load when the user types them, or when a workflow the user started runs them, which the **magic-suggest** table lists. |
 | Parallel agents overwrote each other | Give each agent its own worktree, or run them as isolated-worktree subagents, which each get their own checkout. |
 | An overnight run moved but finished nothing | The loop command needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/magic-guide/07-overnight.md). |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |

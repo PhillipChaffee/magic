@@ -12,6 +12,7 @@ description: >-
   "layman's terms", "explain it simply", "no jargon", "de-slop", "make this
   readable", "write for non-native readers", or asks for docs that translate
   well. The same rules govern the reply: answer first, prose by default.
+disable-model-invocation: true
 enabled: true
 id: simple-english
 name: simple-english

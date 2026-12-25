@@ -82,7 +82,6 @@ test("README.md and .gitignore document magic quote, SVG workflow diagram, secti
 		"### Pi",
 		"### `.agents` Directory (`~/.agents` or `.agents/`)",
 		"<summary><strong><code>.agents</code> directory CLI flags &amp; per-harness behavior</strong></summary>",
-		"You never need to invoke `/using-magic` yourself",
 		"## The Basic Workflow",
 		"## Acknowledgments",
 		"docs/CATALOG.md",
@@ -95,7 +94,6 @@ test("README.md and .gitignore document magic quote, SVG workflow diagram, secti
 		"pi install git:github.com/PhillipChaffee/magic",
 		"./scripts/install.sh --target agents",
 		"skills/using-magic/SKILL.md",
-		"rules/workflow-routing.md",
 		"https://github.com/AminBlg/SimpleEnglish",
 		"Amin Boulouma (`@AminBlg`)",
 	]) {
@@ -149,13 +147,13 @@ test("README.md and .gitignore document magic quote, SVG workflow diagram, secti
 	assert.ok(!gitignoreLines.includes("package.json"), ".gitignore must not ignore root package.json");
 });
 
-test("README.md and docs/CATALOG.md report 77 active skills (52 workflow/domain + 25 principles) and list /simple-english", () => {
+test("README.md and docs/CATALOG.md report 78 active skills (53 workflow/domain + 25 principles) and list /simple-english", () => {
 	const readme = fs.readFileSync(path.join(repoDir, "README.md"), "utf8");
 	const catalog = fs.readFileSync(path.join(repoDir, "docs/CATALOG.md"), "utf8");
 
-	assert.match(readme, /\*\*77 active skills\*\* \(\*\*52 workflow\/domain skills\*\* \+ \*\*25 engineering principles\*\*\)/);
-	assert.match(catalog, /\*\*77 active skills\*\* \(\*\*52 workflow\/domain skills\*\* \+ \*\*25 engineering principles\*\*\)/);
-	assert.match(catalog, /^## 52 Situational, PR, Research, Formal Verification, Planning & Authoring Skills$/m);
+	assert.match(readme, /\*\*78 active skills\*\* \(\*\*53 workflow\/domain skills\*\* \+ \*\*25 engineering principles\*\*\)/);
+	assert.match(catalog, /\*\*78 active skills\*\* \(\*\*53 workflow\/domain skills\*\* \+ \*\*25 engineering principles\*\*\)/);
+	assert.match(catalog, /^## 53 Situational, PR, Research, Formal Verification, Planning & Authoring Skills$/m);
 	assert.ok(
 		catalog.includes(
 			"| **Prose & Code Hygiene** | [`/simple-english`](../skills/simple-english/SKILL.md) | Writing and rewriting docs, runbooks, and replies in plain, layman-readable English in the spirit of ASD-STE100 |",

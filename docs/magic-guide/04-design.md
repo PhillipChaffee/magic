@@ -126,6 +126,6 @@ You might be wondering whether every change needs this. No. Most changes need no
 - A contested design that's expensive to reverse gets `/architect`, then `/interrogate` before shipping.
 - Work that spans several PRs gets a plan, written after the design settles.
 
-`/magic-mode` already applies this ladder. Boundary-crossing work triggers `/architect` on its own, so you reach for these directly mainly when you want more or less scrutiny than the default.
+`/magic-mode` already applies this ladder. On boundary-crossing work it asks before it runs `/architect`. Name a design skill in your prompt to run it without that question, or when you want more or less scrutiny than the default.
 
 Next: [Build and clean the change](./05-build-and-clean.md).

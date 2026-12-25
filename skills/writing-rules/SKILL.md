@@ -1,5 +1,6 @@
 ---
 description: "Use when creating new agent rules, editing existing rules in rules/ or root instruction files (agents.md, agents.kit.md, CLAUDE.md), deciding whether a convention belongs in a linter, a skill, or an always-applied rule, or verifying rules work before deployment."
+disable-model-invocation: true
 enabled: true
 id: writing-rules
 name: writing-rules

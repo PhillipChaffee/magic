@@ -38,8 +38,7 @@ Synced the approved home setup, including deletions.
 
 - Removed eleven review agents, six rules, and the `code-review` and `research`
   skills absent from the home tree; retained five research agents.
-- Imported `writing-skills`, four current rules, the home instruction file,
-  public provenance lockfiles, and the 37-skill disabled archive.
+- Imported `writing-skills`, four current rules, and the home instruction file.
 - Excluded home scripts and the generated installation stamp from publication.
 - Retained repository support and added upstream license notices. Byte-preserved
   upstream copies are excluded from cosmetic lint, not secret scanning.

@@ -34,7 +34,7 @@ A panel role's value is a list. One subagent runs per entry, alias entries inclu
 
 ## Upstream model names
 
-Upstream skills restored to verbatim wording may write Cursor model slugs. If a skill you restored to upstream wording names one, read it as a tier: `claude-opus-5-5-xhigh` is the `deep` tier, `grok-4.7-xhigh-fast` is the `main` tier, and the `magic-models.mdc` rule is the role file below.
+A skill ported from upstream may still write a Cursor model slug. If a skill names one, read it as a tier: `claude-opus-5-5-xhigh` is the `deep` tier, `grok-4.7-xhigh-fast` is the `main` tier, and the `magic-models.mdc` rule is the role file below.
 
 ## Reasoning level and speed
 

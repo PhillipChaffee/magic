@@ -1,5 +1,6 @@
 ---
 description: "Use when proving deep mathematical theorems, functional equivalence, compiler passes, cryptographic primitives, or authorization policies using dependent types and interactive proof assistants such as Lean 4, Rocq, Isabelle/HOL, or F*, or when encoding state-machine impossibility via Curry-Howard uninhabited types."
+disable-model-invocation: true
 enabled: true
 id: proving-with-dependent-types
 name: proving-with-dependent-types

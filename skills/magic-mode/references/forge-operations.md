@@ -41,7 +41,7 @@ A stack is a base-branch chain. The root PR targets trunk; each child branch is 
 
 ## Upstream commands
 
-Upstream skills restored to verbatim wording may write these operations as `gh` commands, `origin pr` commands (Cursor's Origin forge), or calls to a GitHub-only `scripts/watch-pr/watch-pr` tool. If a skill you restored to upstream wording names one, perform the operation it stands for on the resolved forge. A watcher verdict of `READY` means merge-ready as defined below.
+A skill ported from upstream may still write these operations as `gh` commands, `origin pr` commands (Cursor's Origin forge), or calls to a GitHub-only `scripts/watch-pr/watch-pr` tool. If a skill names one, perform the operation it stands for on the resolved forge. A watcher verdict of `READY` means merge-ready as defined below.
 
 ## Merge-ready
 

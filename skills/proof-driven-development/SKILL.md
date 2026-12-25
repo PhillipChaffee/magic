@@ -1,5 +1,6 @@
 ---
 description: "Use when deciding how to formally verify code or system designs, choosing between mathematical proof techniques, asking what the proof-driven development skills are for, or recommending and routing tasks across Hoare logic, dependent types, model checking, abstract interpretation, and specification auditing."
+disable-model-invocation: true
 enabled: true
 id: proof-driven-development
 name: proof-driven-development
@@ -9,7 +10,7 @@ name: proof-driven-development
 
 ## Overview
 
-Unit tests and fuzzers only check the specific inputs executed. Even a function of two 64-bit integers has $2^{128}$ input pairs. **Proof-driven development** pairs AI coding agents with deterministic formal verifiers to prove theorems over *every* valid input, state transition, or execution schedule within a stated scope.
+Unit tests and fuzzers only check the specific inputs executed. Even a function of two 64-bit integers has $2^{128}$ input pairs. **Proof-driven development** pairs AI coding agents with deterministic formal verifiers to prove theorems over *every* valid input, state transition, or execution schedule within a stated scope. A step here that names another skill runs it only when the **magic-suggest** table lists this skill in that skill's `Runs unasked inside` cell. For any other skill, follow the **magic-suggest** rules for a suggestion.
 
 Because writing a formal proof is hard while checking one is mechanical, AI agents excel at synthesizing loop invariants, proof tactics, and symbolic harnesses—**except at the specification boundary**, where an unmonitored agent will state the wrong theorem (~90% failure rate when inferring specs from code alone) or game the spec (`sorry`, `admit`, `assume`, `external_body`, `trusted`, weakened `ensures`, strengthened `requires`). This orchestrator routes each engineering problem to the right mathematical mechanism, sequences the 4-Phase Proof-Driven Development lifecycle, and enforces specification auditing across every flow.
 

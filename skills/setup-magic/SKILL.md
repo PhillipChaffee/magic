@@ -1,5 +1,6 @@
 ---
 description: Configure which models magic uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-magic, "configure magic models", "magic budget", or changing magic's model choices.
+disable-model-invocation: true
 enabled: true
 id: setup-magic
 name: setup-magic
