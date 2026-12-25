@@ -1,3 +1,4 @@
 kokoro==0.9.4
-# torch 2.16.0 has no torch.jit.script, which kokoro 0.9.4 needs to import.
+# torch 2.16.0 has no torch.jit.script, which curated-transformers 0.1.1 calls when it is
+# imported, as kokoro 0.9.4 builds its English pipeline.
 torch==2.15.0
