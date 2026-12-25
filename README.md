@@ -1,136 +1,166 @@
-# .agents
+# magic
 
-[![validate](https://github.com/PhillipChaffee/.agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PhillipChaffee/.agents/actions/workflows/validate.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <img src="assets/magic-banner.png" alt="magic — an open grimoire with a luminous geometric astrolabe diagram on an artisan drafting desk" width="100%" />
+</p>
 
-My personal agent kit — add-ons for my everyday coding workflow. The main
-flow is [Matt Pocock's skills](https://github.com/mattpocock/skills),
-installed separately; this kit layers on top of it: a combined two-tier code
-review, tiered research, worktree discipline, and always-applied rules. Published as
-an [.agents Protocol](https://dotagentsprotocol.com) repo: the layout is
-vendor-neutral, version-controllable, and installable into any conformant
-consumer.
+> *"Any sufficiently advanced technology is indistinguishable from magic."*
+> — **Arthur C. Clarke**, Clarke's Third Law (*Science*, January 19, 1968; *Profiles of the Future*, rev. ed. 1973)
 
-## The workflow
+---
 
-My main flow is Matt Pocock's skills, not part of this kit:
+## Installation
 
-1. **Grill the idea** (`/grill-with-docs`) — interview it sharp, record decisions in `CONTEXT.md`
-2. **Spec it** (`/to-spec`), **split tickets** (`/to-tickets`) with blocking edges
-3. **Implement** each ticket (`/implement` driving `/tdd`), fresh context per ticket
-4. **Close with `/code-review`** — served by this kit's combined two-tier review (see below)
+Install `magic` as a native plugin for your coding harness, or sync it as a `.agents` directory (`~/.agents` globally or `.agents/` in a project). When installed as a plugin, `using-magic` loads automatically at session start. **You never need to invoke `/using-magic` yourself**—just state your task in plain language or invoke a skill like `/magic-mode` directly.
 
-`/triage` is the on-ramp for incoming issues; `/wayfinder` charts efforts too large
-for one session.
+### Claude Code
 
-### Install the main flow first
+Register the marketplace and install the plugin:
 
-```sh
-npx skills@latest add mattpocock/skills
+```bash
+/plugin marketplace add PhillipChaffee/magic
+/plugin install magic@magic-dev
 ```
 
-Pick the skills you want; run `/setup-matt-pocock-skills` once per repo to
-record the issue tracker, triage labels, and domain-doc layout in
-`docs/agents/`. Two names overlap deliberately: this kit's `code-review`
-(combined two-tier) and `research` (tiered, repo-file output) replace his
-two-axis `code-review` and `research` — skip those two when picking, or
-uninstall his copies after, so the kit's versions own the names.
+### Cursor
 
-## What this kit adds
+- **From GitHub:** Import the repository in **Customize → Plugins → From GitHub Repository** (or in **Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo**), then install `magic`:
 
-The pieces his set doesn't ship, by what they get you in the flow:
+  ```text
+  https://github.com/PhillipChaffee/magic
+  ```
 
-- **Worktree discipline** — every mutating agent session works in a git
-  worktree under `~/worktrees/`, never in the main checkout
-- **A more in-depth code review** — the combined two-tier review: a standard
-  two-axis pass, then when warranted a deep tier with a specialist subagent
-  panel, an adversarial verifier, a walkthrough, and fixes applied in place
-- **A better research skill** — tiered research from a direct answer up to a
-  full research→synthesis pipeline, writing a cited
-  `docs/research/<topic>.md` for the main flow to consume
-- **Specific subagent behavior** — delegation rules: when to work inline
-  versus dispatch, self-contained prompts, curated-not-pasted output, model
-  tiers pinned by the harness rather than the kit
-- **A look-it-up policy** — no answers from memory when a source exists;
-  official docs first, citations included
-- **New projects set up with full linting** — the `full-lint` reference
-  repo's `init-<lang>-repo` skills bootstrap a new project with the
-  strictest workable lint, type-check, docstring, formatter, and coverage
-  gates
+- **Local install:** Clone directly into `~/.cursor/plugins/local/magic` and reload Cursor:
 
-### What's inside
+  ```bash
+  git clone https://github.com/PhillipChaffee/magic.git ~/.cursor/plugins/local/magic
+  ```
 
-#### Skills (2)
+### Codex
 
-| Skill | What it does |
-| --- | --- |
-| `code-review` | Two-tier review: standard = two-axis (Standards + Spec); deep = specialist panel + verifier + walkthrough + applied fixes |
-| `research` | Tiered research: direct answers, background research, or a full research→synthesis pipeline; Tier 2/3 write a cited file to `docs/research/` for the main flow to consume |
+Register the repository marketplace and install from **Plugins** (`/plugins` in the Codex CLI or **Plugins Directory** in the Codex App):
 
-#### Sub-agents (16)
-
-| Group | Agents |
-| --- | --- |
-| Code review | `cr-planner`, `cr-security`, `cr-correctness`, `cr-performance`, `cr-architecture`, `cr-organization`, `cr-test-quality`, `cr-deployment-safety`, `cr-simplification`, `cr-verifier`, `cr-implementer` |
-| Research | `researcher-lite`, `researcher-mid`, `researcher-deep`, `research-planner`, `research-synthesizer` |
-
-#### Rules (7)
-
-| Rule | What it covers |
-| --- | --- |
-| `code-organization` | Every symbol goes where a reader would look; moves carry tests, imports, and patch targets along |
-| `comment-style` | Comments carry why, not what; present state only, host-docstring density |
-| `git-worktrees` | Mutating agent sessions work in a worktree under `~/worktrees/`; the main checkout stays unedited |
-| `look-it-up` | Look up what can be looked up — official docs first, then primary sources, cited |
-| `minimal-changes` | Smallest change that works; delete over work around |
-| `subagents` | Inline only for narrow checks; delegate the rest in parallel; self-contained prompts, curated output |
-| `writing-voice` | Opt-in: fill-in template for your own writing voice |
-
-Distilled into `agents.kit.md`, installed as `~/.agents/agents.md` (the
-auto-loaded instruction layer); full
-text in [rules/](rules/). The kit carries **no language rules** — per-language lint,
-type, docstring, and coverage enforcement lives in the
-[full-lint](https://github.com/PhillipChaffee/full-lint) reference
-repo, applied per project by its `init-<lang>` skills; the kit's own repo-wide
-hygiene gates are copied from that repo.
-
-#### Domain docs
-
-`CONTEXT.md` (glossary) + `docs/agents/` (tracker, triage labels,
-domain-doc consumer rules).
-
-## Install
-
-```sh
-git clone https://github.com/PhillipChaffee/.agents.git && cd .agents && ./scripts/install.sh --target agents
+```bash
+codex plugin marketplace add PhillipChaffee/magic
 ```
 
-Installs into `~/.agents/` (protocol layout, lowercase `skill.md`), read by
-protocol consumers such as OpenCode. The installer is non-destructive by
-default: it manages only the paths in its own stamp manifest, skips unstamped
-files that differ (use `--force`), and supports `--dry-run`, `--prune`,
-`--uninstall`, and `--pull` (reverse-sync edits from the target back into the
-repo).
+### OpenCode
 
-On install you choose your harness's fast/main/deep models and the installer
-writes a consumer-local `models.json` beside the kit — the kit itself pins no
-models. MCP setup is printed as guidance, never written.
+Add `magic` to your `opencode.json` (use `"plugins"` on OpenCode V2 or `"plugin"` on V1):
 
-## Prerequisites and notes
+```json
+{
+  "plugins": ["magic@git+https://github.com/PhillipChaffee/magic.git"]
+}
+```
 
-- The Matt Pocock skills listed above are the assumed workflow environment;
-  install them separately (see [the workflow](#the-workflow)).
-- The kit is forge-agnostic: its skills, rules, and agents reference no
-  specific code host. Issue tracking is per-repo configuration, recorded by
-  `/setup-matt-pocock-skills` in `docs/agents/issue-tracker.md` — GitHub,
-  GitLab, or Linear all work.
-- Sub-agents run on whatever subagent model your harness configures; swap in
-  your own tiers — nothing here references a vendor model.
-- Never commit provider keys or tokens anywhere in this kit.
+### Pi
 
-## Credits
+Install `magic` as a Pi package (or run `pi -e /path/to/magic` for a local checkout):
 
-README presentation, the setup-skill pattern, and the installer UX are
-inspired by [Matt Pocock's skills repo](https://github.com/mattpocock/skills).
-This repo follows the [.agents Protocol](https://dotagentsprotocol.com),
-tracking the current draft. Kit content is my own, MIT-licensed — borrow
-freely.
+```bash
+pi install git:github.com/PhillipChaffee/magic
+```
+
+### `.agents` Directory (`~/.agents` or `.agents/`)
+
+Sync `magic` non-destructively into `~/.agents` (or clone directly to `~/.agents` / `.agents/`):
+
+```bash
+git clone https://github.com/PhillipChaffee/magic.git && cd magic && ./scripts/install.sh --target agents
+```
+
+**What works vs. what doesn't without a plugin:** `Cursor`, `Codex`, and `OpenCode` auto-discover `~/.agents/skills/` (and `.agents/skills/`), whereas `Claude Code` and `Pi` do not scan `~/.agents/` by default. Without native plugin installation or manual bridging, no harness runs `SessionStart` hooks, plugin injectors, or `~/.agents/rules/*.md` automatically, so you must invoke `/magic-mode` or `/using-magic` manually.
+
+<details>
+<summary><strong><code>.agents</code> directory CLI flags &amp; per-harness behavior</strong></summary>
+<br />
+
+| `./scripts/install.sh` Flag | Behavior | Touches Unmanaged Files in `~/.agents`? |
+| --- | --- | --- |
+| *(default)* | Copies managed skills (both `SKILL.md` and `skill.md`), assets, scripts, agents, rules, `agents.md`, and notices into `~/.agents`; records `.kit-stamp` | No (skips differing unstamped files) |
+| `--dry-run` | Prints every `ADD`, `UPDATE`, `SKIP`, or `PRUNE` action without writing to disk | No |
+| `--force` | Overwrites pre-existing unstamped files that differ from the kit source | Only colliding kit paths |
+| `--prune` | Removes previously stamped files whose source was deleted from the kit | No |
+| `--pull` | Reverse-syncs local edits on existing mapped files from `~/.agents` back into the repo working tree | No |
+| `--uninstall` | Removes all paths listed in `.kit-stamp` and deletes `.kit-stamp` | No |
+
+**Security boundary:** Never commit API keys, tokens, or private MCP configs. `models.json` and `.kit-stamp` stay local to `~/.agents/`.
+
+| Harness | What Works from `~/.agents` Alone | What Does **Not** Work Without the Plugin (and How to Bridge Manually) |
+| --- | --- | --- |
+| **Cursor** | Auto-discovers `~/.agents/skills/` and `.agents/skills/` in local sessions | **No `sessionStart` hook**, **no `~/.agents/rules/*.md` or `agents.md`** (Cursor requires `.mdc` files in `~/.cursor/rules/`), **no named `agents/` registration**, and local `~/.agents/` is not mounted in Cloud Agents. |
+| **Codex CLI / App** | Auto-discovers `~/.agents/skills/` and `.agents/skills/` (surfaces `using-magic` in the skill index) | **No `~/.agents/rules/*.md` or `agents.md`** (Codex reads `~/.codex/AGENTS.md` and uses `~/.codex/rules/*.rules` for Starlark command allowlists, not Markdown rules). |
+| **OpenCode (V1 & V2)** | Auto-discovers `~/.agents/skills/` and `.agents/skills/` | **No `.opencode/plugins/magic.js` bootstrap or V1/V2 tool-mapping injection**, and **no `~/.agents/rules/*.md` or `agents.md`** unless you add `"instructions": ["~/.agents/agents.md", "~/.agents/rules/*.md"]` to `opencode.json`. |
+| **Claude Code** | *None by default* (Claude Code only scans `~/.claude/` and `.claude/`) | **No `SessionStart` hook, skills, agents, or rules** unless you symlink `~/.claude/{skills,agents,rules}` to `~/.agents/` and `@`-import `~/.agents/agents.md` in `~/.claude/CLAUDE.md`. |
+| **Pi** | *None by default* (Pi does not scan `~/.agents/`) | **No `.pi/extensions/magic.ts` bootstrap, Pi tool mapping, or skills** unless installed as a Pi package (`pi install` or `pi -e`). |
+
+</details>
+
+---
+
+## The Basic Workflow
+
+`magic` intercepts every request at session start, routes it to the right workflow, and verifies the result before shipping.
+
+<p align="center">
+  <img src="assets/workflow-diagram.svg" alt="magic workflow: 1. Session Start to 2. Route Task to 3. Research and 4. Architect and Plan to 5. Execute and Prove to 6. Review and Clean to 7. Ship" width="100%" />
+</p>
+
+- **1. Route ([`using-magic`](skills/using-magic/SKILL.md), [`workflow-routing`](rules/workflow-routing.md))** — Auto-injected at session start on plugin installs (no manual invocation needed; invoke manually only on bare `.agents` directory installs) to load the matching entry-point skill before the first tool call.
+- **2. Understand ([`research`](skills/research/SKILL.md), [`how`](skills/how/SKILL.md), [`why`](skills/why/SKILL.md))** — Dispatches read-only sub-agents to investigate code, history, or options into `docs/research/<topic>.md`.
+- **3. Design ([`architect`](skills/architect/SKILL.md), [`writing-plans`](skills/writing-plans/SKILL.md))** — Settles types and module boundaries, then writes a bite-sized TDD implementation plan.
+- **4. Execute ([`magic-mode`](skills/magic-mode/SKILL.md), [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md))** — Runs one of 23 step-by-step playbooks or dispatches a fresh implementer + reviewer sub-agent per task.
+- **5. Prove ([`tdd`](skills/tdd/SKILL.md), [`proof-driven-development`](skills/proof-driven-development/SKILL.md))** — Enforces RED-GREEN-REFACTOR tests and routes subtle invariants to formal verification ([Hoare/SMT](skills/proving-with-hoare-logic/SKILL.md), [Lean 4](skills/proving-with-dependent-types/SKILL.md), [TLA+/Kani](skills/model-checking-protocols-and-code/SKILL.md), [abstract interpretation](skills/analyzing-with-abstract-interpretation/SKILL.md), [spec audit](skills/auditing-proof-specifications/SKILL.md)).
+- **6. Review ([`clean-code`](skills/clean-code/SKILL.md), [`interrogate`](skills/interrogate/SKILL.md), [`no-comments`](skills/no-comments/SKILL.md), [`unslop`](skills/unslop/SKILL.md))** — Cleans AI code slop from diffs by language, strips narration comments, pits adversarial models against the diff, and cleans AI prose tells.
+- **7. Ship ([`make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md), [`autopilot`](skills/autopilot/SKILL.md), [`shipping`](skills/magic-mode/playbooks/shipping.md))** — Structures clean commits, resolves CI and review threads, and verifies against the real artifact.
+- **First-time walkthrough:** [The magic guide (`docs/magic-guide/README.md`)](docs/magic-guide/README.md) · **Full catalog:** [Catalog reference (`docs/CATALOG.md`)](docs/CATALOG.md) · **Configure model roles:** [`/setup-magic`](skills/setup-magic/SKILL.md) · **Ask what to run:** [`/magic-help`](skills/magic-help/SKILL.md)
+
+---
+
+## Acknowledgments
+
+`magic` stands on the shoulders of several open-source agent frameworks whose ideas, skills, playbooks, and plugin infrastructure were borrowed, combined, and augmented here. Huge thanks to their creators and maintainers:
+
+- **[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (`@poteto`)** — The heart of the execution engine (adapted here as `/magic-mode`, `/magic-help`, `/setup-magic`, `magic-agent`, and `docs/magic-guide/`): all 23 execution playbooks, the 24 `principle-*` skills, the situational engineering and review skills (such as `/how`, `/why`, `/architect`, `/arena`, `/interrogate`, and `/statechart`), the `magic-agent` and `comment-sicko` sub-agents, and the walkthrough guide. Augmented here with vendor-neutral harness, model-role, and forge adapters so the entire stack runs outside Cursor too.
+- **[Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (`@obra`) and [Prime Radiant](https://primeradiant.com)** — The multi-harness plugin and zero-fork session-start bootstrap architecture (`hooks/run-hook.cmd`, `hooks/session-start`, `.opencode/plugins/magic.js`, `.pi/extensions/magic.ts`, and the Claude Code, Cursor, and Codex plugin manifests), plus the `/writing-skills`, `/writing-plans`, and `/subagent-driven-development` workflows.
+- **[cursor-team-kit](https://github.com/cursor/plugins) by Cursor** — The `/make-pr-easy-to-review` and `/thermo-nuclear-code-quality-review` PR review and maintainability audit skills.
+- **[SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) by Amin Boulouma (`@AminBlg`)** — The `/simple-english` plain-language writing, rewriting, and ASD-STE100 Issue 9 verification skill and reference tables.
+- **[mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock** — The preserved skill archive in `skills-disabled/` and inspiration for spec-first grilling and vertical-slice planning workflows.
+
+Full upstream commit hashes, provenance notes, and MIT license notices are preserved in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+---
+
+## Catalog Reference
+
+Browse the full inventory of **23 playbooks**, **77 active skills** (**52 workflow/domain skills** + **25 engineering principles**), **7 sub-agents**, and **5 operational rules** in **[`docs/CATALOG.md`](docs/CATALOG.md)**.
+
+---
+
+## Verification & CI Gates
+
+```sh
+./scripts/validate.sh
+python3 -m unittest discover -s tests
+node --test tests/*.test.mjs
+```
+
+| Gate | Command / Tool | What It Verifies |
+| --- | --- | --- |
+| **Kit Structure & Contract** | `./scripts/validate.sh` | Frontmatter keys, cross-skill/agent/rule links, and zero vendor model slugs, Cursor fields, or forge CLIs |
+| **Installer Sandbox Suite** | `python3 -m unittest discover -s tests` | Byte-identical install, executable bit preservation, `SKILL.md`/`skill.md` parity, `--dry-run`, `--prune`, `--uninstall` |
+| **CLI & Skill Safety Suite** | `node --test tests/*.test.mjs` | Worktree dirty/untracked/ignored hold gates, statechart path confinement, proof cheat scanner, plugin manifests/hooks, and flowchart rendering |
+| **Repo Hygiene CI (`validate.yml`)** | `typos` · `markdownlint-cli2` · `lychee` · `gitleaks` · `jscpd` · `shellcheck` · `shfmt` · `yamllint` · `actionlint` | Zero typos, clean Markdown, live links, zero secrets, `< 5%` code duplication, and clean shell/workflow scripts |
+
+### Run evals against the kit
+
+[`skill-evals`](https://github.com/PhillipChaffee/skill-evals) is installed as a dev dependency. It runs prompts in a real harness with the kit loaded and scores each run from 0 to 1. The kit has no eval cases yet; put them in `evals/cases/`, where `skill-evals` looks by default.
+
+```sh
+npm install
+npm run evals -- check   # which harnesses work on this machine
+npm run evals -- score   # score this checkout, once cases exist
+```
+
+Every run is unattended and has full permissions in its harness, so only run prompts you wrote or read. See the [`skill-evals` docs](https://phillipchaffee.github.io/skill-evals/docs/) for the case format and the flags.

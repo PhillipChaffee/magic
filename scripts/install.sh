@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Sync kit content from this repo (canonical) into ~/.agents (the .agents
 # protocol layout). Non-destructive by default; manages only paths listed in
-# its own stamp manifest.
+# its own stamp manifest. A skill ships every file under its directory
+# (playbooks, references, and the scripts some skills run), not only markdown.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 REPO_ROOT=$(pwd)
-KIT_REPO="PhillipChaffee/.agents"
+KIT_REPO="PhillipChaffee/magic"
 KIT_VERSION=$(git describe --tags --abbrev=0 2>/dev/null || git rev-parse --short HEAD 2>/dev/null || echo dev)
 
 FORCE=0
@@ -85,13 +86,15 @@ build_mapping() {
 	for skill_dir in skills/*/; do
 		id=$(basename "$skill_dir")
 		printf 'skills/%s/SKILL.md\tskills/%s/skill.md\n' "$id" "$id"
+		# Upstream tools also open SKILL.md on case-sensitive filesystems.
+		printf 'skills/%s/SKILL.md\tskills/%s/SKILL.md\n' "$id" "$id"
 		while IFS= read -r f; do
 			rel=${f#./}
 			case "$rel" in
 			skills/*/SKILL.md) continue ;;
 			esac
 			printf 'skills/%s/%s\tskills/%s/%s\n' "$id" "$rel" "$id" "$rel"
-		done < <(cd "$skill_dir" && find . -type f -name '*.md' ! -name 'SKILL.md' | sed 's|^\./||')
+		done < <(cd "$skill_dir" && find . -type f ! -name 'SKILL.md' ! -name '.DS_Store' ! -path '*/node_modules/*' | sed 's|^\./||' | LC_ALL=C sort)
 	done
 	for f in agents/*/; do
 		id=$(basename "$f")
@@ -105,6 +108,9 @@ build_mapping() {
 	# collision with a pre-existing unstamped ~/.agents/agents.md (SKIP
 	# unless byte-identical or --force).
 	printf 'agents.kit.md\tagents.md\n'
+	for f in LICENSE THIRD-PARTY-NOTICES.md; do
+		[ ! -f "$f" ] || printf '%s\t%s\n' "$f" "$f"
+	done
 }
 
 MAPPING=$(build_mapping)
@@ -183,6 +189,11 @@ copy_one() {
 	else
 		mkdir -p "$(dirname "$dest_abs")"
 		cp "$src_abs" "$dest_abs"
+		# cp keeps a pre-existing destination's mode, so a skill script that
+		# gained its executable bit after first install still runs.
+		if [ -x "$src_abs" ]; then
+			chmod +x "$dest_abs"
+		fi
 		echo "$action $dest"
 	fi
 	return 0
@@ -221,7 +232,7 @@ EOF
 		if grep -Fxq -- "$p" "$MANIFEST_TMP"; then
 			continue
 		fi
-		if [ -f "$STAMP_DIR/$p" ]; then
+		if [ "$PRUNE" -eq 0 ] && [ -f "$STAMP_DIR/$p" ]; then
 			printf '%s\n' "$p" >>"$MANIFEST_TMP"
 		fi
 	done <<EOF
@@ -252,7 +263,7 @@ MCP setup (configure in your harness's own config; the kit never writes MCP file
   GitHub   https://github.com/github/github-mcp-server
   GitLab   https://docs.gitlab.com/ee/user/gitlab_duo/mcp/
   Linear   https://mcp.linear.app/sse
-Models: the kit pins none; configure your harness's subagent model (see rules/subagents.md).
+Models: configure model choices in your harness; the kit does not select them.
 done: target=agents version=$KIT_VERSION wrote/updated=$wrote skipped=$skipped
 GUIDE
 }
