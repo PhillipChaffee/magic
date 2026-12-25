@@ -94,7 +94,7 @@ build_mapping() {
 			skills/*/SKILL.md) continue ;;
 			esac
 			printf 'skills/%s/%s\tskills/%s/%s\n' "$id" "$rel" "$id" "$rel"
-		done < <(cd "$skill_dir" && find . -type f ! -name 'SKILL.md' ! -name '.DS_Store' ! -path '*/node_modules/*' | sed 's|^\./||' | LC_ALL=C sort)
+		done < <(cd "$skill_dir" && find . -type f ! -name 'SKILL.md' ! -name '.DS_Store' ! -path '*/node_modules/*' ! -path '*/__pycache__/*' | sed 's|^\./||' | LC_ALL=C sort)
 	done
 	for f in agents/*/; do
 		id=$(basename "$f")

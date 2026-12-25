@@ -37,7 +37,7 @@ class InstallTests(unittest.TestCase):
             mapping = {"agents.md": "agents.kit.md"}
             for folder in ("skills", "agents", "rules"):
                 for source in (ROOT / folder).rglob("*"):
-                    if not source.is_file() or source.name == ".DS_Store" or "node_modules" in source.parts:
+                    if not source.is_file() or source.name == ".DS_Store" or {"node_modules", "__pycache__"} & set(source.parts):
                         continue
                     relative = source.relative_to(ROOT)
                     destination = relative.with_name("skill.md") if source.name == "SKILL.md" else relative
