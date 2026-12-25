@@ -30,7 +30,7 @@ MISSING = "missing"
 UNREADABLE = "unreadable"
 RUBRIC_MAX = 32  # sixteen items scored 0 to 2
 SAMPLE_EVERY_S = 10
-# 3b1b-style lessons sit on near-black backgrounds, so a frame mean under spec 6.12's 8 of 255 is
+# 3b1b-style lessons sit on near-black backgrounds, so a frame mean under 8 of 255 is
 # normal: not black detects absent content, not darkness. The cut of 32 also clears the up-to-3
 # that ffmpeg 6.1.1's bicubic scale reads for black. A narrated hold longer than SAMPLE_EVERY_S
 # yields identical samples, so not frozen fails only a video that never changes.
@@ -148,7 +148,7 @@ def streams(lesson: dict, run_dir: Path, tier: str) -> list[GateResult]:
 
 def _narrated_scene_s(scene: dict, fps: float) -> float | None:
     """How long the mixin's timing lets ``scene`` run: its summed narration and tails, plus what
-    the overruns the overrun gate allows add (spec 12.5 amendment 3); None when a beat has no
+    the overruns the overrun gate allows add; None when a beat has no
     narrated duration.
 
     An inner beat's overrun shows as where the next beat entered, so the mixin's beat ends are
@@ -354,7 +354,7 @@ def external(mp4: Path) -> list[GateResult]:
     ]
 
 
-# In the order of the spec's hard-gate table.
+# In the order references/pipeline.md lists the hard gates.
 GATES: tuple[Callable[[dict, Path, str], list[GateResult]], ...] = (
     streams,
     container_duration,
@@ -386,7 +386,7 @@ def _gate_table(gates: list[GateResult]) -> str:
 
 def _output_line(lesson: dict, run_dir: Path, tier: str) -> str:
     mp4 = output_path(lesson, run_dir, tier)
-    # The run directory as the repository root sees it: mtv-runs/<slug> in the spec's layout.
+    # The run directory as the repository root sees it: mtv-runs/<slug>.
     shown_path = Path(*run_dir.resolve().parts[-2:]) / mp4.relative_to(run_dir)
     duration_s = _container_s(mp4)
     width, height, fps = common.TIERS[tier]
@@ -452,7 +452,7 @@ def _warnings(lesson: dict) -> list[str]:
     exemplars = lesson.get("exemplars") or {}
     if exemplars.get("dir") and exemplars.get("index_sha256") is None:
         warning = f"exemplar check failed for {exemplars['dir']}; continuing without exemplars"
-        # The parent files exemplars.py check's findings here once it records them (M3).
+        # The parent files exemplars.py check's findings here when the check fails.
         if exemplars.get("check_findings"):
             warning += ": " + "; ".join(exemplars["check_findings"])
         warnings.append(warning)
@@ -469,7 +469,7 @@ def _warnings(lesson: dict) -> list[str]:
 
 
 def write_report(lesson: dict, run_dir: Path, tier: str, gates: list[GateResult]) -> None:
-    """report.md in the spec's template, one field per paragraph so that it renders as it reads."""
+    """report.md, one field per paragraph so that it renders as it reads."""
     warnings = _warnings(lesson)
 
     def wall(stage: str) -> str:

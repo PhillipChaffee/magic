@@ -466,8 +466,8 @@ def _text_findings(tree: ast.Module, source: str, filename: str) -> list[dict]:
     # is matched by its name across the file, so a call reaches it even where a lambda, an assignment, a
     # parameter or an import binds that name to something else. Scope-aware lookup was not added: it
     # would have to follow Python's scopes (nested functions, class bodies, rebinding, imports, a def
-    # inside an if), and in the GREEN lessons a wrapper's name bound again, as green-i3-T3's row,
-    # green-i3-T4's words and green-i4-T2's ro_line, holds a mobject or a string that is never called.
+    # inside an if), and in generated lessons a wrapper's name bound again holds a mobject or a string
+    # that is never called.
     symbols, operators, wrappers = _math_symbols(tree), _math_operators(tree), _wrappers(tree)
     findings = []
     for node in ast.walk(tree):

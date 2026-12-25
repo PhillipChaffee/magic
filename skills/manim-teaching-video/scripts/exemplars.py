@@ -19,7 +19,7 @@ from typing import Any
 from mtv import common
 from mtv import lesson as mtv_lesson
 
-# In priority order, ranked from the rules the RED baselines failed most often (spec 6.7):
+# In priority order, ranked from the rules that lessons made without the skill failed most often:
 # a smaller --max-images keeps the first tags.
 STORYBOARDER_TAGS = (
     "one-color-per-role",

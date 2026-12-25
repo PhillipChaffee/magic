@@ -202,7 +202,7 @@ class NarratedMixin:
         frame = getattr(getattr(self, "camera", None), "frame", None)
         if frame is not None:
             # A moving camera (zoom_to) shrinks and pans the view, so the boxes are judged against
-            # the frame it shows at exit, not the fixed 14.22 by 8 one (spec 12.5 amendment 3).
+            # the frame it shows at exit, not the fixed 14.22 by 8 one.
             cx, cy = (float(v) for v in frame.get_center()[:2])
             line["frame"] = {"cx": cx, "cy": cy, "w": float(frame.width), "h": float(frame.height)}
         line["boxes"] = self._boxes()

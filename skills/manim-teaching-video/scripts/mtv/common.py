@@ -152,19 +152,19 @@ OVERRUN_MAX_S = 1.0
 # ManimCE sums its clock frame by frame in floats (CE manim/renderer/cairo_renderer.py:210).
 # Seconds of clock difference that are float error, not time: a 3D scene's clock ends a beat
 # about 4e-15 s past its narrated end, which read as time would log an overrun and pad a whole
-# extra frame (spec 12.5 amendment 3). patterns.delayed uses it for a wait computed in floats.
+# extra frame. patterns.delayed uses it for a wait computed in floats.
 CLOCK_EPSILON_S = 1e-9
 # Of a frame: a time within this of a frame boundary counts as on it when converting seconds to
 # whole frames. The clock's float noise (5e-15 s in a real draft) stays far below it.
 FRAME_SLACK = 1e-6
-SYNC_BEAT_TOLERANCE_S = 2 / 15  # measured by M0 Task 9 on 2026-10-26
-SYNC_CONTAINER_TOLERANCE_S = 0.5  # measured by M0 Task 9 on 2026-10-26
-HANG_TIMEOUT_S = 600  # measured by M0 Task 9 on 2026-10-26
-STANDARD_TO_DRAFT_RATIO = 2.00  # measured by M0 Task 9 on 2026-10-26
-CONTINUITY_THRESHOLD = 0.15  # pre-M1 default; recalibrated by Task 22
+SYNC_BEAT_TOLERANCE_S = 2 / 15  # measured on 2026-10-26
+SYNC_CONTAINER_TOLERANCE_S = 0.5  # measured on 2026-10-26
+HANG_TIMEOUT_S = 600  # measured on 2026-10-26
+STANDARD_TO_DRAFT_RATIO = 2.00  # measured on 2026-10-26
+CONTINUITY_THRESHOLD = 0.15  # a default, where the four above are measured
 
 WORDS_PER_MINUTE = 150
-# Measured by M2 Task 30 from the corpus census, copied from the corpus framework/kit-constants.json
+# Measured from the corpus census, copied from the corpus framework/kit-constants.json
 # (sha256 5bdc1f50dc1b7dea45dad3733d29dbf3947607b99de422e61b41accca337df5d).
 R08_MAX_WORDS = 55
 R09_MINUTES_PER_QUESTION = 5.5
@@ -233,7 +233,7 @@ def config_file(tier: str) -> Path:
 LESSON_SCHEMA = "mtv-lesson/1"
 
 # Each speaking provider's voice when the lesson names none that suits it: Kokoro's af_heart
-# (spec 6.9) and an ElevenLabs premade voice id. The null provider speaks no voice.
+# and an ElevenLabs premade voice id. The null provider speaks no voice.
 DEFAULT_VOICES = {"kokoro": "af_heart", "elevenlabs": "21m00Tcm4TlvDq8ikWAM"}
 # Kokoro names its voices by language and gender, then a name (af_heart); ElevenLabs uses ids.
 KOKORO_VOICE = re.compile(r"^[a-z]{2}_")
@@ -254,7 +254,7 @@ _WORD_RUN = re.compile(r"[^\W_]+")
 
 def beat_end_s(cursor_s: float, enter_s: float, duration_s: float, tail_s: float, fps: float) -> float:
     """Where narrated.py ends a beat that entered at ``enter_s``, counted from its scene's start,
-    with ``cursor_s`` the end it set for the beat before (spec 12.5 amendment 3); verify.py
+    with ``cursor_s`` the end it set for the beat before; verify.py
     replays it from the run log to know how long the scene may run.
 
     The end is cumulative, so a pad rounded to whole frames in one beat is made up in the next,

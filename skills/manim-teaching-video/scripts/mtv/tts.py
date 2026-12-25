@@ -78,7 +78,7 @@ class KokoroProvider:
         # Built on first use, so a provider that only stands by as the fallback costs nothing.
         if self._pipeline is None:
             # Through hf-xet's Rust client the weight download bypasses Python logging, so
-            # the hosts it reaches could not be told apart from the ones M0 recorded.
+            # the hosts it reaches cannot be read from a log.
             os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
             try:
                 import kokoro

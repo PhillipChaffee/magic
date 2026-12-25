@@ -296,7 +296,7 @@ PACK_ENTRIES = (
 
 
 def make_pack(pack_dir: Path, broken: bool) -> None:
-    """A synthetic exemplar pack in the layout M2 builds: index.json, and one sheet and one
+    """A synthetic exemplar pack in the layout exemplars.py reads: index.json, and one sheet and one
     excerpt per entry under its tag. ``broken`` adds exactly three check findings: an entry
     under an unknown tag, a deleted sheet and a tiles count of 7."""
     rows = PACK_ENTRIES + ((("made-up-tag", "fffffffffff-s01-b01", 0.5),) if broken else ())
@@ -600,7 +600,7 @@ class TestVocabularies(unittest.TestCase):
         self.assertEqual(helpers, set(common.PATTERN_TAGS))
         index = SKILL_DIR / "references" / "patterns.md"
         if not index.exists():
-            print("SKIP patterns index: references/patterns.md not present (M2 writes it)")
+            print("SKIP patterns index: references/patterns.md not present")
             return
         text = index.read_text(encoding="utf-8")
         self.assertEqual([name for name in sorted(helpers) if name not in text], [])
@@ -608,7 +608,7 @@ class TestVocabularies(unittest.TestCase):
     def test_framework_tags_in_technique_tags(self):
         framework = SKILL_DIR / "references" / "framework.md"
         if not framework.exists():
-            print("SKIP framework tags: references/framework.md not present (M2 writes it)")
+            print("SKIP framework tags: references/framework.md not present")
             raise unittest.SkipTest("references/framework.md not present")
         tags = []
         for line in framework.read_text(encoding="utf-8").splitlines():
@@ -775,7 +775,7 @@ class TestErrorTable(unittest.TestCase):
     def test_error_table_matches_manimce_reference(self):
         ref = SKILL_DIR / "references" / "manimce.md"
         if not ref.exists():
-            print("SKIP error table: references/manimce.md not present (M2 writes it)")
+            print("SKIP error table: references/manimce.md not present")
             raise unittest.SkipTest("references absent")
         # The table sets code in backticks, which the rows' plain-text fields do not carry.
         text = ref.read_text().replace("`", "")
@@ -939,7 +939,7 @@ class TestLessonStages(unittest.TestCase):
         self.assertTrue(mtv_lesson.needs_rerun(lesson, "storyboard"))
 
     def test_scenes_file_edit_reruns_render_stages(self):
-        # The fix loop (spec 6.6 step 8) edits only the generated lesson.py, so a resume must see
+        # The fix loop edits only the generated lesson.py, so a resume must see
         # that edit in the render stages' hash, though the digest never reaches lesson.json.
         self.assertIsNone(mtv_lesson.load(ASSETS_DIR / "lesson.example.json")[mtv_lesson.SCENES_FILE_SHA256])
         scratch = Scratch()
@@ -1002,7 +1002,7 @@ class TestFramesFinal(unittest.TestCase):
     """checks.frames.final, the lesson's score from its frame critics' scene reviews."""
 
     def test_single_lapse_item_at_1_in_two_scenes_scores_0(self):
-        # GREEN iteration 1's T2: legible at 480p 1 in two of eight scenes, boundaries 1 in one,
+        # One lesson's reviews: legible at 480p 1 in two of eight scenes, boundaries 1 in one,
         # passed as the frame-critic helper passes them, the values of checks.frames.scenes.
         reviews = [scene_review(f"s{n:02d}") for n in range(1, 9)]
         reviews[2]["scores"]["legible at 480p"] = 1
@@ -1108,7 +1108,7 @@ class TestFramesFinal(unittest.TestCase):
         """references/rubric.md's text; the calling test skips while it is absent."""
         ref = SKILL_DIR / "references" / "rubric.md"
         if not ref.exists():
-            print("SKIP rubric items: references/rubric.md not present (M2 writes it)")
+            print("SKIP rubric items: references/rubric.md not present")
             raise unittest.SkipTest("references absent")
         return ref.read_text(encoding="utf-8")
 
@@ -1379,7 +1379,7 @@ class TestProviderErrors(unittest.TestCase):
 
     def test_lesson_without_voice_narrated_by_its_own_provider_is_done(self):
         # validate lets a lesson omit voice and provider; narrated as it stands, a resume must
-        # not restart at narrate (spec 6.6), with --provider naming that same provider or not.
+        # not restart at narrate, with --provider naming that same provider or not.
         lesson_path = self.run_dir / "lesson.json"
         for provider, args in (("null", ()), ("null", ("--provider", "null")), (None, ("--provider", "kokoro"))):
             with self.subTest(provider=provider, args=args):
@@ -1565,7 +1565,7 @@ class CairoClock:
                 self.renderer.time += dt
 
     def index_spans(self) -> dict[str, tuple[float, float]]:
-        """Each section's start and end as ruling F32 reads the index: a running sum in file order."""
+        """Each section's start and end as the index gives them: a running sum in file order."""
         spans, start = {}, 0.0
         for name, frames in self.sections:
             spans[name] = (start, start + frames / self.frame_rate)
@@ -1622,8 +1622,8 @@ class TestNarratedMixin(ExampleLessonCase):
             scene.wait(b.duration + 0.4 + 0.5)
         with scene.beat("s01-b02") as b2:
             pass
-        # An overrun past the tail leaves the next beat at least its own narration (spec 12.5
-        # amendment 3), which assemble.py would otherwise trim.
+        # An overrun past the tail leaves the next beat at least its own narration, which
+        # assemble.py would otherwise trim.
         self.assertGreaterEqual(scene.time - b2.enter_s, b2.duration)
         # An overrun well within the tail (beyond the one-frame pad an overrun beat still gets) is
         # made up by the next beat, so quantization does not accumulate.
@@ -1636,7 +1636,7 @@ class TestNarratedMixin(ExampleLessonCase):
         self.assertAlmostEqual(scene.time, b.duration + 0.4 + b2.duration + 0.4, places=6)
 
     def test_short_tail_keeps_every_beat_and_matches_the_replay(self):
-        # A short tail must never end a beat before its narration (spec 12.5 amendment 3.1), and
+        # A short tail must never end a beat before its narration, and
         # verify.py's container replay of the beat ends must still match the scene's length.
         lesson = mtv_lesson.load(self.lesson_path)
         beats = lesson["scenes"][0]["beats"]
@@ -1872,7 +1872,7 @@ class TestStoryboardCheck(ExampleLessonCase):
 
     def test_unsafe_mark_name_is_a_finding(self):
         # validate rejects these names too, yet a storyboard defect must fail this gate as a round
-        # (exit 1), not read as a malformed return (exit 2, spec 7.1 and 7.2).
+        # (exit 1), not read as a malformed return (exit 2).
         for name, text in (
             ("first", "mark name 'first' is taken by the beat's first frame"),
             ("a/b", "mark name 'a/b' has a character outside A-Z, a-z, 0-9, '.', '_' and '-'"),
@@ -1897,7 +1897,7 @@ class TestStoryboardCheck(ExampleLessonCase):
     def test_predicates_match_framework(self):
         ref = SKILL_DIR / "references" / "framework.md"
         if not ref.exists():
-            print("SKIP storyboard predicates: references/framework.md not present (M2 writes it)")
+            print("SKIP storyboard predicates: references/framework.md not present")
             raise unittest.SkipTest("references absent")
         blocks = [b for b in re.split(r"\n[ \t]*\n", ref.read_text()) if re.match(r"^R\d\d ", b)]
         self.assertEqual(len(blocks), 30)
@@ -2082,7 +2082,7 @@ class TestCheckScenes(ExampleLessonCase):
         return [(f["line"], f["name"]) for f in check_scenes.lint_source("".join(f"{line}\n" for line in lines), {})]
 
     def test_numbers_signs_and_greek_set_in_text_are_findings(self):
-        # The four GREEN iteration 1 renders set these in Text; a concatenation is judged as its literals.
+        # Generated lessons set these in Text; a concatenation is judged as its literals.
         calls = ['Text("1,000,000")', 'Text("≈ 20 looks")', 'Text("never exactly 0 or 1")', 'Text("σ(z)")',
                  'Text("cost " "0.42")', 'Text("cost " + "≈")', 'MarkupText("<b>12</b>")', 'Text("guess " + str(n))']
         self.assertEqual(self.text_findings(*calls), list(enumerate(calls, 1)))
@@ -2103,8 +2103,8 @@ class TestCheckScenes(ExampleLessonCase):
         self.assertEqual([line for line, _ in findings], list(range(1, len(marks) + 1)))
 
     def test_a_percent_sign_in_the_caption_question_is_a_finding_with_the_caption_fix(self):
-        # GREEN iteration 4: T3's lesson.py:44 and :150 asked "guess a %" in question_caption while the
-        # same file sets 100\%, 90\% and 50\% in MathTex, the sign in two typefaces (corpus ruling G30, manim-3b1b-corpus).
+        # A generated lesson asked "guess a %" in question_caption while the same file sets 100\%, 90\%
+        # and 50\% in MathTex, the sign in two typefaces.
         findings = check_scenes.lint_source(
             'caption_group = question_caption(column, "how sure of each?\\nguess a %")\n', {})
         self.assertEqual([(f["line"], f["name"], f["fix"]) for f in findings],
@@ -2162,7 +2162,7 @@ class TestCheckScenes(ExampleLessonCase):
                                     (3, 'Text(text=f"{n} names")')])
 
     def test_question_caption_text_is_judged_with_the_caption_fix(self):
-        # T4's lesson.py:309; question_caption sets its second argument, the question, in Text. Its
+        # question_caption sets its second argument, the question, in Text. Its
         # first, the target, is a mobject and is not judged even when written as a string.
         findings = check_scenes.lint_source("".join(f"{line}\n" for line in (
             'q = question_caption(looks20, "×1000 names, only +10 looks?")',
@@ -2195,15 +2195,15 @@ class TestCheckScenes(ExampleLessonCase):
         self.assertEqual(findings, [(1, 'Text("≈")'), (1, 'Text("20")'), (2, 'Text("1,000")')])
 
     def test_a_long_text_literal_is_cut_inside_its_quotes_in_the_finding_name(self):
-        # T2's lesson.py:1317; each argument is cut to 40 characters, its closing quote kept.
+        # Each argument is cut to 40 characters, its closing quote kept.
         findings = self.text_findings('Text("limit 1 of small steps: the ground curves", font_size=24)',
                                       "Text(f'{n} small steps: the ground curves under them')")
         self.assertEqual(findings, [(1, 'Text("limit 1 of small steps: the ground ...")'),
                                     (2, "Text(f'{n} small steps: the ground curves...')")])
 
     def test_a_letter_the_file_sets_as_a_math_symbol_marks_a_text_call(self):
-        # GREEN iteration 2: T4's lesson.py:1186 set n in Text, which :916 sets as MathTex("n"), and T3's
-        # :313 set e in Text below its heading e = 2.718 in MathTex. The MathTex may come before or after.
+        # Generated lessons set n in Text where the same file sets MathTex("n"), and e in Text below a
+        # heading e = 2.718 in MathTex. The MathTex may come before or after.
         self.assertEqual(self.text_findings('x_lbl = VGroup(Text("list size"), MathTex("n"))',
                                             'head_n = Text("list size n", font_size=26)'),
                          [(2, 'Text("list size n")')])
@@ -2293,8 +2293,8 @@ class TestCheckScenes(ExampleLessonCase):
                          [(2, 'Text("n = 7")', check_scenes.TEXT_FIX)])
 
     def test_a_function_name_the_file_sets_as_math_marks_a_text_call(self):
-        # GREEN iteration 4: T2's readout rows set "cos" in Text (lesson.py:1142, :1507, :1611) while :1621 sets
-        # MathTex(r"\cos(\text{angle})"), the name in two typefaces (corpus ruling G30, manim-3b1b-corpus).
+        # A generated lesson's readout rows set "cos" in Text while the same file sets
+        # MathTex(r"\cos(\text{angle})"), the name in two typefaces.
         # The MathTex may come before or after.
         self.assertEqual(self.text_findings('row = VGroup(Text("cos"), MathTex("="))',
                                             'q = question_caption(box, "why cos?")',
@@ -2343,7 +2343,7 @@ class TestCheckScenes(ExampleLessonCase):
                          ["the name lim sup is the function \\limsup"])
 
     def test_a_one_letter_operatorname_keeps_a_and_i_as_words(self):
-        # G24: a, A and I are words, so \operatorname{I} or \operatorname{a} makes no finding of Text("I think") or
+        # a, A and I are words, so \operatorname{I} or \operatorname{a} makes no finding of Text("I think") or
         # Text("pick a card"); \operatorname{E}, the expectation, is the function E.
         self.assertEqual(self.text_findings(
             'MathTex(r"\\operatorname{I}(x) + \\operatorname{A} + \\operatorname{a} + \\operatorname{E}[x]")',
@@ -2370,8 +2370,8 @@ class TestCheckScenes(ExampleLessonCase):
                          list(enumerate(calls, 2)))
 
     def test_a_local_function_setting_a_parameter_in_text_carries_the_name_from_its_calls(self):
-        # T2's readout rows went through ro_line(words, tracker, decimals, unit=None), which sets words in Text
-        # among its parts (lesson.py:1125, :1491), and panel_row, its twin (:1594). A call's other arguments are
+        # A generated lesson's readout rows went through ro_line(words, tracker, decimals, unit=None), which sets
+        # words in Text among its parts, and panel_row, its twin. A call's other arguments are
         # not read, as unit, which ro_line passes to MathTex. A method is left out, as a call reaches it through
         # self with one argument fewer than its parameters, so one of the same name leaves lbl's s as it is.
         self.assertEqual(self.text_findings(
@@ -2430,8 +2430,8 @@ class TestCheckScenes(ExampleLessonCase):
              f"so {check_scenes.CAPTION_REMEDY}")])
 
     def test_a_wrapper_carries_every_text_reading_to_its_calls(self):
-        # GREEN iteration 4: T2's inner run set digits in Text through its lbl(s) helper, which the lint could not
-        # see; numbers, signs and formulas go in MathTex whether or not a string passes through a helper. A call
+        # A generated lesson set digits in Text through its lbl(s) helper, where a lint of direct calls does not
+        # see them; numbers, signs and formulas go in MathTex whether or not a string passes through a helper. A call
         # keeps one finding: a number, a sign or a formatted value first, then a letter the file sets in math,
         # then a function name.
         calls = ['lbl("step 2")', 'lbl("≈ cos")', 'lbl(f"{n} names")', 'lbl("guess a %")', 'lbl("size n")',
@@ -2651,7 +2651,7 @@ class TestRender(ExampleLessonCase):
         cp = run_script("render", "lesson.json", "--tier", "draft", cwd=self.run_dir, env=self.env)
         self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
         before = mtv_lesson.load(self.lesson_path)
-        # The fix loop edits lesson.py before it re-renders the scene (spec 6.6 step 8).
+        # The fix loop edits lesson.py before it re-renders the scene.
         scenes_py = self.run_dir / "lesson.py"
         scenes_py.write_text(scenes_py.read_text() + "# fix pass\n")
         cp = run_script("render", "lesson.json", "--tier", "draft", "--scenes", "s01", cwd=self.run_dir,
@@ -2704,8 +2704,8 @@ class TestRender(ExampleLessonCase):
         self.assertNotIn("render.draft", lesson["stages"])
 
     def test_failed_scene_keeps_the_others_blocks_and_leaves_the_stage(self):
-        # Spec 6.6 step 8 re-renders only the failed scenes, so the scenes that rendered in a failing
-        # run keep their blocks (F16); the stage waits until every scene has this tier's render (F17).
+        # The fix loop re-renders only the failed scenes, so the scenes that rendered in a failing
+        # run keep their blocks; the stage waits until every scene has this tier's render.
         scenes_py = self.run_dir / "lesson.py"
         scenes_py.write_text(CLEAN_TWO_CLASS_SOURCE.split("\n\nclass S02OneNeuron")[0] + "\n")
         cp = run_script("render", "lesson.json", "--tier", "draft", cwd=self.run_dir, env=self.env)
@@ -2910,7 +2910,7 @@ class TestRender(ExampleLessonCase):
         self.assertFalse((self.bin_dir / "calls.jsonl").exists())
 
     def test_record_env_font_probe(self):
-        # mtv.look arrives with Task 17 and imports manim, so a stub package stands in for it on
+        # mtv.look imports manim, so a stub package stands in for it on
         # the probe's path; "" is pick_font's answer when no candidate is installed (Pango's default).
         for i, (body, font) in enumerate((('return "CMU Serif"', "CMU Serif"), ('return ""', ""),
                                           ('raise ImportError("manim")', None))):
@@ -2973,7 +2973,7 @@ class TestExemplars(ExampleLessonCase):
     def test_storyboarder_tags_match_roles_md(self):
         roles = SKILL_DIR / "references" / "roles.md"
         if not roles.exists():
-            print("SKIP storyboarder pick list: references/roles.md not present (M2 writes it)")
+            print("SKIP storyboarder pick list: references/roles.md not present")
             raise unittest.SkipTest("references absent")
         line = next(text for text in roles.read_text().splitlines() if text.startswith("Storyboarder pick list:"))
         self.assertEqual(tuple(re.findall(r"`([a-z-]+)`", line)), exemplars.STORYBOARDER_TAGS)
@@ -3094,8 +3094,8 @@ class TestFrames(ScratchCase):
         self.assertEqual(cont["threshold"], common.CONTINUITY_THRESHOLD)
         self.assertEqual([b["pass"] for b in cont["boundaries"]], [True, False])
         self.assertLess(cont["boundaries"][0]["mad"], common.CONTINUITY_THRESHOLD)
-        # blue to white measures 0.886 here, so the jump still fails after the M1 calibration
-        # raises the threshold to at most 0.30; blue to red (0.184) would not
+        # blue to white measures 0.886 here, so the jump still fails if a calibration raises
+        # the threshold, to at most 0.30; blue to red (0.184) would not
         self.assertGreater(cont["boundaries"][1]["mad"], common.CONTINUITY_THRESHOLD)
         lesson = mtv_lesson.load(lesson_path)
         self.assertIn("frames/s01/s01-b02-last.png", lesson["scenes"][0]["beats"][1]["render"]["frames"])
@@ -3349,7 +3349,7 @@ class TestVerify(ExampleLessonCase):
 
     def test_allowed_overrun_in_an_inner_beat_keeps_the_container_gate(self):
         # s01-b01 overruns by the 1.0 s the overrun gate allows, so s01-b02 keeps its own narration
-        # (spec 12.5 amendment 3) and s01 runs 0.6 s past its narration and tails, as the mixin
+        # and s01 runs 0.6 s past its narration and tails, as the mixin
         # left it on CE's clock: 45 frames, the exit pad's one, then 23 frames of static pad.
         lesson = mtv_lesson.load(self.lesson_path)
         out_dir = self.run_dir / "render" / "draft" / "s01"
@@ -3384,7 +3384,7 @@ class TestVerify(ExampleLessonCase):
         self.assertTrue(mtv_lesson.needs_rerun(lesson, "verify"))
 
     def test_report_with_every_warning_lints_clean(self):
-        # Task 22 lints the run directory with the kit's markdownlint gate. Of the rules that
+        # A report lints clean under the kit's markdownlint gate. Of the rules that
         # gate turns off, MD013 (line length) is the only one a report can trip, so only it is off.
         require_tool("markdownlint-cli2", "verify report lint")
         lesson = mtv_lesson.load(self.lesson_path)
@@ -3490,7 +3490,7 @@ class TestVerifyManimCEOutput(ExampleLessonCase):
 
 
 class TestVerifyExternal(ScratchCase):
-    """verify.py --external judges an MP4 made without a lesson, a baseline run's included."""
+    """verify.py --external judges an MP4 made without a lesson, one made without the skill included."""
 
     def test_black_frozen_good(self):
         require_tool("ffmpeg", "verify external")
@@ -3811,7 +3811,7 @@ def write_fixtures(fixtures_dir: Path) -> None:
     make_pack(fixtures_dir / "pack", broken=False)
 
 
-# The --one-beat bound: three times the 10.6 s M1 Task 22 measured on 4 CPUs, rounded up to the
+# The --one-beat bound: three times the 10.6 s measured on 4 CPUs, rounded up to the
 # nearest 30 s, which is 60 s.
 ONE_BEAT_BOUND_S: float | None = 60.0
 
@@ -3886,7 +3886,7 @@ class TestFixtures(unittest.TestCase):
         self.assertIn("render.draft", mtv_lesson.load(run_dir / "lesson.json")["stages"])
 
 
-# Section 5.7's note, five physical lines byte for byte: the kit's patterns.py and references
+# The attribution note, five physical lines byte for byte: the kit's patterns.py and references
 # carry it, and the corpus repository's check compares the same five lines.
 ATTRIBUTION_NOTE = (
     "Attribution: the principles, patterns and rubric in this file are derived from a study\n"
@@ -4203,7 +4203,7 @@ class TestAttribution(unittest.TestCase):
     def test_references_attribution(self):
         references = SKILL_DIR / "references"
         if not references.is_dir():
-            print("SKIP attribution: references not present (M2 writes them)")
+            print("SKIP attribution: references not present")
             raise unittest.SkipTest("references not present")
         for path in sorted(references.glob("*.md")):
             paragraphs = path.read_text(encoding="utf-8").split("\n\n")
