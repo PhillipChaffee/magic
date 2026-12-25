@@ -1,7 +1,8 @@
 - All entries in this file should be a single bullet point with an optional link to more context.
-- Use `rg` (ripgrep) instead of `grep`, `find`, and other search tools.
-- Tests should always be in their own files. Not in the same file as the code they test.
-- All commit attribution should be in the github users name and email, never the coding agent.
+- Use `rg` for search, keep tests in their own files, and commit in the GitHub user's name and email; see [conventions.md](rules/conventions.md).
 - Run `/clean-code` on code diffs and `/make-pr-easy-to-review` when opening or updating a PR or MR.
 - Create files larger than ~1000 lines in <=1000-line chunks and verify with `wc -l`; see [large-file-creation.md](rules/large-file-creation.md).
+- Look answers up before answering from memory, official docs first; see [look-it-up.md](rules/look-it-up.md).
 - Bootstrap every new repository with `full-lint` gates and `magic` setup before the first commit; see [new-repo-setup.md](rules/new-repo-setup.md).
+- Keep a single sleep to 30 seconds or less and poll in short increments; see [sleeps-and-polling.md](rules/sleeps-and-polling.md).
+- Name the magic skills that fit a task at the end of the reply, without running them; see [suggest-skills.md](rules/suggest-skills.md).

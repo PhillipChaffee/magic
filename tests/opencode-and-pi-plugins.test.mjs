@@ -14,8 +14,22 @@ const piExtensionPath = path.join(repoDir, ".pi/extensions/magic.ts");
 const packageJsonPath = path.join(repoDir, "package.json");
 
 const expectedMarker = "<magic-routing>";
+const rulesMarker = "<magic-rules>";
 process.env.MAGIC_ROUTING = "always";
 let importCounter = 0;
+
+const rulesDir = path.join(repoDir, "rules");
+const ruleBodies = fs
+	.readdirSync(rulesDir)
+	.filter((name) => name.endsWith(".md"))
+	.sort()
+	.map((name) =>
+		fs
+			.readFileSync(path.join(rulesDir, name), "utf8")
+			.replace(/^---\n[\s\S]*?\n---\n/, "")
+			.trim(),
+	);
+const rulesBlock = `${rulesMarker}\nThese rules apply in every session.\n\n${ruleBodies.join("\n\n")}\n</magic-rules>`;
 
 async function importFresh(filePath) {
 	const url = pathToFileURL(filePath).href;
@@ -48,7 +62,28 @@ test("lib/bootstrap-core.js parses frontmatter variants and loads cached using-m
 	assert.ok(bootstrap.includes(skillsDir), "routing text must name the skills directory");
 });
 
-test("OpenCode V1: MagicPlugin registers skills path, injects V1 bootstrap idempotently, and skips child sessions", async () => {
+test("lib/bootstrap-core.js builds the rules block from rules/*.md and joins it with the routing text", async (t) => {
+	const core = await importFresh(corePath);
+	assert.equal(core.RULES_MARKER, rulesMarker);
+	assert.equal(core.loadRulesContent(repoDir), rulesBlock);
+	assert.equal(core.loadRulesContent(path.join(repoDir, "nonexistent-root")), null);
+
+	const emptyRoot = fs.mkdtempSync(path.join(os.tmpdir(), "magic-rules-"));
+	t.after(() => fs.rmSync(emptyRoot, { recursive: true, force: true }));
+	fs.mkdirSync(path.join(emptyRoot, "rules"));
+	assert.equal(core.loadRulesContent(emptyRoot), null, "a rules folder with no rule file yields no block");
+
+	assert.equal(core.joinSessionContext(rulesBlock, "ROUTING"), `${rulesBlock}\n\nROUTING`);
+	assert.equal(core.joinSessionContext(rulesBlock, null), rulesBlock);
+	assert.equal(core.joinSessionContext(null, "ROUTING"), "ROUTING");
+	assert.equal(core.joinSessionContext(null, null), null);
+
+	assert.equal(core.isInjectedContext(rulesBlock), true);
+	assert.equal(core.isInjectedContext(`${expectedMarker}\nrouting`), true);
+	assert.equal(core.isInjectedContext("Tell me about <magic-rules> and <magic-routing>"), false);
+});
+
+test("OpenCode V1: MagicPlugin registers skills path, injects the rules and V1 bootstrap idempotently, and gives child sessions the rules alone", async () => {
 	const canonicalMod = await import(pathToFileURL(pluginPath).href);
 	const indexMod = await import(pathToFileURL(indexPath).href);
 	assert.equal(indexMod.default, canonicalMod.default);
@@ -99,7 +134,7 @@ test("OpenCode V1: MagicPlugin registers skills path, injects V1 bootstrap idemp
 
 	await transform({}, rootOutput);
 	assert.equal(rootOutput.messages[0].parts.length, 2);
-	assert.ok(rootOutput.messages[0].parts[0].text.startsWith(expectedMarker));
+	assert.ok(rootOutput.messages[0].parts[0].text.startsWith(`${rulesBlock}\n\n${expectedMarker}`));
 	assert.ok(rootOutput.messages[0].parts[0].text.includes(mod.V1_MAPPING));
 	assert.match(rootOutput.messages[0].parts[0].text, /# Using Magic/);
 
@@ -131,22 +166,30 @@ test("OpenCode V1: MagicPlugin registers skills path, injects V1 bootstrap idemp
 		],
 	};
 	await transform({}, childOutput);
-	assert.equal(childOutput.messages[0].parts.length, 1, "child session with parentID must skip bootstrap");
+	assert.equal(childOutput.messages[0].parts.length, 2);
+	assert.equal(childOutput.messages[0].parts[0].text, rulesBlock, "child session must get the rules and no routing text");
+	await transform({}, childOutput);
+	assert.equal(childOutput.messages[0].parts.length, 2, "repeat call on a child message must be idempotent");
 
 	const flakyFirst = {
 		messages: [{ info: { role: "user", sessionID: "sess-flaky" }, parts: [{ type: "text", text: "Step 1" }] }],
 	};
 	await transform({}, flakyFirst);
-	assert.equal(flakyFirst.messages[0].parts.length, 2, "failed session lookup should fail open");
+	assert.equal(flakyFirst.messages[0].parts.length, 2);
+	assert.ok(flakyFirst.messages[0].parts[0].text.includes(expectedMarker), "failed session lookup should fail open");
 
 	const flakySecond = {
 		messages: [{ info: { role: "user", sessionID: "sess-flaky" }, parts: [{ type: "text", text: "Step 2" }] }],
 	};
 	await transform({}, flakySecond);
-	assert.equal(flakySecond.messages[0].parts.length, 1, "subsequent lookup should recover and skip child session");
+	assert.equal(
+		flakySecond.messages[0].parts[0].text,
+		rulesBlock,
+		"subsequent lookup should recover and keep the routing text out of the child session",
+	);
 });
 
-test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft.add, registers context/compaction/generate, and skips child sessions", async () => {
+test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft.add, registers context/compaction/generate, and gives child sessions the rules alone", async () => {
 	const mod = await importFresh(pluginPath);
 
 	await mod.default.setup({});
@@ -210,7 +253,7 @@ test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft
 		};
 		await handler(rootEv);
 		assert.equal(rootEv.messages[0].content.length, 2);
-		assert.ok(rootEv.messages[0].content[0].text.startsWith(expectedMarker));
+		assert.ok(rootEv.messages[0].content[0].text.startsWith(`${rulesBlock}\n\n${expectedMarker}`));
 		assert.ok(rootEv.messages[0].content[0].text.includes(mod.V2_MAPPING));
 
 		await handler(rootEv);
@@ -221,7 +264,12 @@ test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft
 			messages: [{ role: "user", content: [{ type: "text", text: "Leaf task" }] }],
 		};
 		await handler(childEv);
-		assert.equal(childEv.messages[0].content.length, 1, `${hookName} handler must skip child sessions`);
+		assert.equal(childEv.messages[0].content.length, 2);
+		assert.equal(
+			childEv.messages[0].content[0].text,
+			rulesBlock,
+			`${hookName} handler must give a child session the rules and no routing text`,
+		);
 	}
 
 	const compactedEv = {
@@ -231,7 +279,7 @@ test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft
 	await hooks.get("compaction")(compactedEv);
 	assert.equal(compactedEv.messages.length, 2);
 	assert.equal(compactedEv.messages[1].role, "user");
-	assert.ok(compactedEv.messages[1].content[0].text.startsWith(expectedMarker));
+	assert.ok(compactedEv.messages[1].content[0].text.startsWith(`${rulesBlock}\n\n${expectedMarker}`));
 
 	const survived = [];
 	const survivingHooks = new Map();
@@ -324,6 +372,7 @@ test("Pi Extension & package.json: manifest contract, lifecycle hooks, multi-pro
 			assert.ok(res, `prompt ${promptIdx + 1} req ${req} must return injected messages`);
 			assert.equal(res.messages.length, history.length + 1);
 			assert.equal(res.messages[0].role, "user");
+			assert.ok(textOf(res.messages[0]).startsWith(`${rulesBlock}\n\n${expectedMarker}`));
 			assert.match(textOf(res.messages[0]), /MAGIC_ROUTING=always/);
 			assert.match(textOf(res.messages[0]), /# Using Magic/);
 			assert.match(textOf(res.messages[0]), /## Pi tool mapping/);
@@ -348,7 +397,7 @@ test("Pi Extension & package.json: manifest contract, lifecycle hooks, multi-pro
 	assert.equal(compactedRes.messages[3], nextUser);
 });
 
-test("OpenCode and Pi inject nothing unless MAGIC_ROUTING=always", async (t) => {
+test("OpenCode and Pi inject the rules alone unless MAGIC_ROUTING=always", async (t) => {
 	const saved = process.env.MAGIC_ROUTING;
 	t.after(() => {
 		process.env.MAGIC_ROUTING = saved;
@@ -371,7 +420,10 @@ test("OpenCode and Pi inject nothing unless MAGIC_ROUTING=always", async (t) => 
 		messages: [{ info: { role: "user", sessionID: "off-root" }, parts: [{ type: "text", text: "Run task" }] }],
 	};
 	await plugin["experimental.chat.messages.transform"]({}, v1Output);
-	assert.equal(v1Output.messages[0].parts.length, 1);
+	assert.equal(v1Output.messages[0].parts.length, 2);
+	assert.equal(v1Output.messages[0].parts[0].text, rulesBlock);
+	await plugin["experimental.chat.messages.transform"]({}, v1Output);
+	assert.equal(v1Output.messages[0].parts.length, 2, "the rules must be added once");
 
 	const addedSkills = [];
 	const hooks = new Map();
@@ -382,7 +434,10 @@ test("OpenCode and Pi inject nothing unless MAGIC_ROUTING=always", async (t) => 
 	assert.equal(addedSkills.length, 78, "skills stay registered with routing off");
 	const v2Event = { sessionID: "off-root", messages: [{ role: "user", content: [{ type: "text", text: "Run task" }] }] };
 	await hooks.get("context")(v2Event);
-	assert.equal(v2Event.messages[0].content.length, 1);
+	assert.equal(v2Event.messages[0].content.length, 2);
+	assert.equal(v2Event.messages[0].content[0].text, rulesBlock);
+	await hooks.get("context")(v2Event);
+	assert.equal(v2Event.messages[0].content.length, 2, "the rules must be added once");
 
 	const handlers = new Map();
 	const extMod = await importFresh(piExtensionPath);
@@ -392,5 +447,11 @@ test("OpenCode and Pi inject nothing unless MAGIC_ROUTING=always", async (t) => 
 		{ type: "context", messages: [{ role: "user", content: [{ type: "text", text: "Run task" }] }] },
 		{},
 	);
-	assert.equal(piRes, undefined);
+	assert.equal(piRes.messages.length, 2);
+	assert.deepEqual(piRes.messages[0].content, [{ type: "text", text: rulesBlock }]);
+	assert.equal(
+		await handlers.get("context")({ type: "context", messages: piRes.messages }, {}),
+		undefined,
+		"the rules must be added once",
+	);
 });

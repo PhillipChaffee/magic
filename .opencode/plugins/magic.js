@@ -2,14 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-	BOOTSTRAP_MARKER,
 	extractAndStripFrontmatter,
+	isInjectedContext,
+	joinSessionContext,
 	loadBootstrapContent,
+	loadRulesContent,
 	routingEnabled,
 } from "../../lib/bootstrap-core.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const magicSkillsDir = path.resolve(__dirname, "../../skills");
+const magicRoot = path.resolve(__dirname, "../..");
+const magicSkillsDir = path.join(magicRoot, "skills");
 
 export const V1_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
@@ -95,26 +98,27 @@ export const MagicPlugin = async ({ client }) => {
 			}
 		},
 
+		// Every session gets the rules. The routing text follows only when the
+		// user turned routing on, and never in a child session, which runs one
+		// scoped subtask.
 		"experimental.chat.messages.transform": async (_input, output) => {
-			if (!routingEnabled()) return;
-			const bootstrap = loadBootstrapContent(magicSkillsDir, V1_MAPPING);
-			if (!bootstrap || !output.messages.length) return;
+			if (!output.messages.length) return;
 			const firstUser = output.messages.find((m) => m.info.role === "user");
 			if (!firstUser || !firstUser.parts.length) return;
-			if (firstUser.parts.some((p) => p.type === "text" && p.text.startsWith(BOOTSTRAP_MARKER))) return;
+			if (firstUser.parts.some((p) => p.type === "text" && isInjectedContext(p.text))) return;
 
-			if (
-				client &&
-				(await isChildSession(
-					(id) => client.session.get({ path: { id } }),
-					firstUser.info.sessionID,
-				))
-			) {
-				return;
+			let bootstrap = null;
+			if (routingEnabled()) {
+				const isChild =
+					client &&
+					(await isChildSession((id) => client.session.get({ path: { id } }), firstUser.info.sessionID));
+				if (!isChild) bootstrap = loadBootstrapContent(magicSkillsDir, V1_MAPPING);
 			}
+			const text = joinSessionContext(loadRulesContent(magicRoot), bootstrap);
+			if (!text) return;
 
 			const ref = firstUser.parts[0];
-			firstUser.parts.unshift({ ...ref, type: "text", text: bootstrap });
+			firstUser.parts.unshift({ ...ref, type: "text", text });
 		},
 	};
 };
@@ -167,30 +171,25 @@ async function setup(ctx) {
 
 	const injectBootstrap = async (event) => {
 		try {
-			if (!routingEnabled()) return;
-			const bootstrap = loadBootstrapContent(magicSkillsDir, V2_MAPPING);
-			if (!bootstrap || !event.messages || !event.messages.length) return;
+			if (!event.messages || !event.messages.length) return;
 			const firstUser = event.messages.find((m) => m.role === "user");
 			if (firstUser && (!firstUser.content || !firstUser.content.length)) return;
-			if (
-				firstUser?.content.some(
-					(p) => p.type === "text" && p.text && p.text.startsWith(BOOTSTRAP_MARKER),
-				)
-			) {
-				return;
-			}
+			if (firstUser?.content.some((p) => p.type === "text" && isInjectedContext(p.text))) return;
 
-			if (
-				typeof ctx.session.get === "function" &&
-				(await isChildSession((id) => ctx.session.get({ sessionID: id }), event.sessionID))
-			) {
-				return;
+			let bootstrap = null;
+			if (routingEnabled()) {
+				const isChild =
+					typeof ctx.session.get === "function" &&
+					(await isChildSession((id) => ctx.session.get({ sessionID: id }), event.sessionID));
+				if (!isChild) bootstrap = loadBootstrapContent(magicSkillsDir, V2_MAPPING);
 			}
+			const text = joinSessionContext(loadRulesContent(magicRoot), bootstrap);
+			if (!text) return;
 
 			if (firstUser) {
-				firstUser.content.unshift({ type: "text", text: bootstrap });
+				firstUser.content.unshift({ type: "text", text });
 			} else {
-				event.messages.push({ role: "user", content: [{ type: "text", text: bootstrap }] });
+				event.messages.push({ role: "user", content: [{ type: "text", text }] });
 			}
 		} catch (err) {
 			console.error("[magic] session hook failed:", err);
