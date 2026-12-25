@@ -1,5 +1,6 @@
 ---
 description: "Use when checking concurrent or distributed protocols for race conditions, deadlocks, split-brain, or starvation using temporal logic tools such as TLA+, P, or Alloy, or when proving bit-precise absence of panics, arithmetic overflow, and out-of-bounds access in implementation code using bounded model checkers such as Kani or CBMC."
+disable-model-invocation: true
 enabled: true
 id: model-checking-protocols-and-code
 name: model-checking-protocols-and-code

@@ -1,5 +1,5 @@
 ---
-description: "Use when reviewing, cleaning, or preparing code changes before committing or opening a pull request or merge request."
+description: "Use when opening or updating a pull request or merge request, to clean the code diff before it goes up."
 enabled: true
 id: clean-code
 name: clean-code

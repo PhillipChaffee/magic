@@ -1,5 +1,6 @@
 ---
 description: "Use when work surfaces three or more decisions that are the user's to make, or for \"help me decide\", \"walk me through the decisions\", \"walk me through the findings\", \"mock up options\", \"show me so I can choose\", or when a code review, quality audit, refactor plan, or security review ends with findings that need the user's judgment. Not for a single question."
+disable-model-invocation: true
 enabled: true
 id: help-me-decide
 name: help-me-decide

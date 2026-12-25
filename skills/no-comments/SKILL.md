@@ -1,5 +1,6 @@
 ---
 description: "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
+disable-model-invocation: true
 enabled: true
 id: no-comments
 name: no-comments
@@ -7,7 +8,7 @@ name: no-comments
 
 # No comments
 
-Spawn Comment Sicko. Act on accepted findings.
+Spawn Comment Sicko. Act on accepted findings. A step here that names another skill runs it only when the **magic-suggest** table lists this skill in that skill's `Runs unasked inside` cell. For any other skill, follow the **magic-suggest** rules for a suggestion.
 
 Defer to Comment Sicko's fresh perspective.
 
