@@ -76,6 +76,46 @@ for d in skills:
     if order != sorted(order):
         warn(f"{rel}: frontmatter keys not sorted")
 
+# 1b. Only the visible set loads on its own. Every other skill is
+# user-invoked on each harness: the frontmatter flag covers Cursor, Claude
+# Code, OpenCode, and Pi, and agents/openai.yaml covers Codex.
+VISIBLE_SKILLS = {"magic-suggest", "clean-code", "make-pr-easy-to-review"}
+VISIBLE_PREFIX = "principle-"
+CODEX_POLICY = re.compile(r"^policy:\n[ \t]+allow_implicit_invocation:[ \t]*false[ \t]*$", re.M)
+CODEX_OFF = re.compile(r"allow_implicit_invocation:[ \t]*false")
+for d in skills:
+    rel = f"skills/{d.name}/SKILL.md"
+    fm, _ = split_fm(d.joinpath("SKILL.md").read_text(), rel)
+    if fm is None:
+        continue
+    keys, _ = top_keys(fm)
+    flag = keys.get("disable-model-invocation")
+    if d.name in VISIBLE_SKILLS or d.name.startswith(VISIBLE_PREFIX):
+        if flag is not None:
+            fail(f"{rel}: is model-visible, so it must not set disable-model-invocation")
+        policy = d / "agents" / "openai.yaml"
+        if policy.exists() and CODEX_OFF.search(policy.read_text()):
+            fail(f"skills/{d.name}/agents/openai.yaml: the skill is model-visible, so it must not turn implicit invocation off")
+        continue
+    if flag is None or flag.split(":", 1)[1].strip() != "true":
+        fail(f"{rel}: must set disable-model-invocation: true (only magic-suggest, clean-code, make-pr-easy-to-review, and principle-* load on their own)")
+    policy = d / "agents" / "openai.yaml"
+    text = policy.read_text() if policy.exists() else ""
+    if not CODEX_POLICY.search(text) or text.count("allow_implicit_invocation") != 1:
+        fail(f"skills/{d.name}/agents/openai.yaml: missing, or does not set allow_implicit_invocation: false")
+
+# 1c. The magic-suggest table has one row for each skill outside the
+# principles, so a new skill cannot ship without a line that says when to
+# suggest it.
+suggest = Path("skills/magic-suggest/SKILL.md")
+if suggest.exists():
+    rows = set(re.findall(r"^\| `/([a-z0-9-]+)` \|", suggest.read_text(), re.M))
+    expected = {d.name for d in skills if d.name != "magic-suggest" and not d.name.startswith(VISIBLE_PREFIX)}
+    for name in sorted(expected - rows):
+        fail(f"skills/magic-suggest/SKILL.md: no table row for /{name}")
+    for name in sorted(rows - expected):
+        fail(f"skills/magic-suggest/SKILL.md: table row /{name} matches no skill")
+
 # 2. Agent frontmatter contract
 for d in agents:
     rel = f"agents/{d.name}/agent.md"
@@ -140,13 +180,6 @@ MAPPING_DOCS = {
     "skills/magic-mode/references/model-roles.md",
     "skills/magic-mode/references/forge-operations.md",
 }
-# Files the owner restored to upstream wording on purpose.
-VERBATIM_LIST = Path("scripts/magic-verbatim.txt")
-if VERBATIM_LIST.exists():
-    for line in VERBATIM_LIST.read_text().splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            MAPPING_DOCS.add(line)
 # ADR-0001 and ADR-0007 guard: no vendor model slug, Cursor subagent
 # field, or forge CLI in kit skills and agents.
 BANNED = re.compile(

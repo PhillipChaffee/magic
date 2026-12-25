@@ -1,5 +1,6 @@
 ---
 description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust."
+disable-model-invocation: true
 enabled: true
 id: blast-radius
 name: blast-radius
@@ -7,7 +8,7 @@ name: blast-radius
 
 # Blast radius
 
-Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet.
+Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet. A step here that names another skill runs it only when the **magic-suggest** table lists this skill in that skill's `Runs unasked inside` cell. For any other skill, follow the **magic-suggest** rules for a suggestion.
 
 Companion to `how` and `why`. `how` tells you what the code does. `why` tells you why it's shaped that way. Blast radius tells you what it breaks somewhere else.
 

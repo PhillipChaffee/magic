@@ -7,9 +7,8 @@ this file contains repository-only guidance.
 ## Sync boundaries
 
 - Carry additions, edits, and deletions into `agents/`, `rules/`, and `skills/`.
-- Keep `skills-disabled/` as an archive; do not install or activate it.
 - Do not import home `scripts/`, credentials, or the generated `.kit-stamp`.
-- Preserve upstream skill bytes and their notices. Check secrets in upstream
+- Keep the notice for each upstream skill. Check secrets in upstream
   copies even when their formatting and example links are excluded from lint.
 - Retain repository documentation, installation, validation, and CI support.
 - When adding a new rule via `/writing-rules`:

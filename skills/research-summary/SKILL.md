@@ -1,6 +1,7 @@
 ---
 description: >-
   Use when the user wants a brief, research-backed summary of the current topic or session.
+disable-model-invocation: true
 enabled: true
 id: research-summary
 name: research-summary

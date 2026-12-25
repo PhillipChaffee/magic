@@ -7,6 +7,7 @@ description: >-
   to research, investigate, look into, dig into, figure out, scope, deep dive,
   compare options, or plan something, or otherwise needs information gathered and
   synthesized across the codebase, the web, or connected tools.
+disable-model-invocation: true
 enabled: true
 id: research
 name: research

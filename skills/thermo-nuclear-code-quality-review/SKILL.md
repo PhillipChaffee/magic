@@ -1,7 +1,7 @@
 ---
-name: thermo-nuclear-code-quality-review
 description: Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth. Use for a thermo-nuclear code quality review, thermonuclear review, deep code quality audit, or especially harsh maintainability review.
 disable-model-invocation: true
+name: thermo-nuclear-code-quality-review
 ---
 
 # Thermo-Nuclear Code Quality Review
@@ -166,7 +166,7 @@ Prioritize findings in this order:
 Do not flood the review with low-value nits if there are larger structural issues.
 Prefer a smaller number of high-conviction comments over a long list of cosmetic notes.
 
-When the review ends with three or more findings that need the user's judgment, hand them to the **help-me-decide** skill instead of listing them in chat.
+When the review ends with three or more findings that need the user's judgment, list them in chat and end with one line that offers `/help-me-decide` for a page with evidence and options.
 
 ## Approval Bar
 

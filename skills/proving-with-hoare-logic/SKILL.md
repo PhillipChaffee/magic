@@ -1,5 +1,6 @@
 ---
 description: "Use when proving imperative functions, arithmetic bounds, data-structure invariants, pointer aliasing, or loop correctness with preconditions, postconditions, and SMT solvers such as Verus, Dafny, SPARK, Creusot, or Frama-C WP, or when tempted to weaken contracts or add assume statements to silence a solver."
+disable-model-invocation: true
 enabled: true
 id: proving-with-hoare-logic
 name: proving-with-hoare-logic

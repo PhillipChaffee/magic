@@ -17,6 +17,6 @@
     "MD010": { "code_blocks": false }
   },
   "globs": ["**/*.md"],
-  // Home and upstream copies retain their source bytes, including formatting.
-  "ignores": ["agents.kit.md", "skills/writing-skills/**", "skills/writing-plans/**", "skills/subagent-driven-development/**", "skills-disabled/**"]
+  // Home and upstream copies are not yet formatted to this configuration.
+  "ignores": ["agents.kit.md", "skills/writing-skills/**", "skills/writing-plans/**", "skills/subagent-driven-development/**"]
 }

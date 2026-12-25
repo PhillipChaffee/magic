@@ -1,5 +1,6 @@
 ---
 description: "Use when proving whole-program absence of runtime errors such as division by zero, arithmetic overflow, out-of-bounds indexing, or invalid pointer dereferences using abstract interpretation tools such as Frama-C EVA or Astree, or when triaging static-analysis alarms between real bugs and over-approximation."
+disable-model-invocation: true
 enabled: true
 id: analyzing-with-abstract-interpretation
 name: analyzing-with-abstract-interpretation

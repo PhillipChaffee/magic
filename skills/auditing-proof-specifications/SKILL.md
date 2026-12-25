@@ -1,5 +1,6 @@
 ---
 description: "Use when reviewing or auditing formal proofs, specifications, or AI-generated verification PRs in Lean 4, Rocq, Verus, Dafny, SPARK, Kani, TLA+, or Frama-C, or before claiming any formal verification passes."
+disable-model-invocation: true
 enabled: true
 id: auditing-proof-specifications
 name: auditing-proof-specifications

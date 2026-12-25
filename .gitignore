@@ -10,7 +10,6 @@ node_modules/
 /scripts/*
 !/scripts/install.sh
 !/scripts/validate.sh
-!/scripts/magic-verbatim.txt
 # Research output is a local working artifact, never committed.
 /docs/research/
 # manim-teaching-video run output and ManimCE media, when the skill runs in this checkout.

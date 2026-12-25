@@ -1,5 +1,5 @@
 ---
-description: Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff".
+description: "Use when opening or updating a pull request or merge request, to prepare it for review: clean noisy history, write the description, and add reviewer guidance, without changing code behavior. Also for 'make this easy to review', 'tidy this PR', 'clean up commits', or 'annotate the diff'."
 name: make-pr-easy-to-review
 ---
 

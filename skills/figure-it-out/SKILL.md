@@ -1,5 +1,6 @@
 ---
 description: "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'."
+disable-model-invocation: true
 enabled: true
 id: figure-it-out
 name: figure-it-out
@@ -7,7 +8,7 @@ name: figure-it-out
 
 # Figure it out
 
-When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away.
+When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away. A step here that names another skill runs it only when the **magic-suggest** table lists this skill in that skill's `Runs unasked inside` cell. For any other skill, follow the **magic-suggest** rules for a suggestion.
 
 ## Start
 
