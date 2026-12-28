@@ -1,6 +1,6 @@
 # Catalog Reference
 
-Complete reference of the **23 execution playbooks**, **78 active skills** (**53 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **6 operational rules** shipped in `magic`.
+Complete reference of the **23 execution playbooks**, **79 active skills** (**54 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **6 operational rules** shipped in `magic`.
 
 ---
 
@@ -34,7 +34,7 @@ Complete reference of the **23 execution playbooks**, **78 active skills** (**53
 
 ---
 
-## 53 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
+## 54 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
 
 | Group | Skill | Use It When |
 | --- | --- | --- |
@@ -53,6 +53,7 @@ Complete reference of the **23 execution playbooks**, **78 active skills** (**53
 | **Research, Code & History** | [`/how`](../skills/how/SKILL.md) | Getting a cited walkthrough of how a subsystem works |
 | **Research, Code & History** | [`/why`](../skills/why/SKILL.md) | Investigating why something was built this way across code, PRs, issues, and docs |
 | **Research, Code & History** | [`/teach`](../skills/teach/SKILL.md) | Learning a change or subsystem explained from first principles |
+| **Research, Code & History** | [`/manim-teaching-video`](../skills/manim-teaching-video/SKILL.md) | Turning a topic, lesson, or script into a narrated ManimCE teaching video through a gated script, storyboard, render, and verify pipeline |
 | **Context & Catch-Up** | [`/recall`](../skills/recall/SKILL.md) | Rebuilding recent context on a topic when starting or resuming work |
 | **Context & Catch-Up** | [`/ketchup`](../skills/ketchup/SKILL.md) | Catching up on what changed in the current chat, with every decision waiting on you |
 | **Context & Catch-Up** | [`/ketchup-video`](../skills/ketchup-video/SKILL.md) | Rendering `/ketchup` as a short subtitled video of slides |

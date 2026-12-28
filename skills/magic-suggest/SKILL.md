@@ -73,6 +73,7 @@ Each skill's file is `../<name>/SKILL.md` from this file. A cell of `none` means
 | `/maintain-verification-skill` | Auditing a project's verification skill against the app | none |
 | `/make-bot-ui` | Building a UI that wakes a bot over a webhook | none |
 | `/make-pr-easy-to-review` | Opening or updating a PR for review | any task that opens or updates a PR. It is model-visible. |
+| `/manim-teaching-video` | Turning a topic, lesson, or script into a narrated teaching video with ManimCE animation | none |
 | `/model-checking-protocols-and-code` | Checking a protocol for races or deadlocks, or code for panics | `/proof-driven-development`, the other proof technique skills, `/statechart` |
 | `/no-comments` | Removing needless comments from a diff before review | `/magic-mode` when a PR opens |
 | `/proof-driven-development` | Deciding how to formally verify code or a design | routing turned on, the five proof technique skills |

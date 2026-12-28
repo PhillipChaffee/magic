@@ -189,7 +189,7 @@ test("OpenCode V1: MagicPlugin registers skills path, injects the rules and V1 b
 	);
 });
 
-test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft.add, registers context/compaction/generate, and gives child sessions the rules alone", async () => {
+test("OpenCode V2: default.setup registers all 79 skills, survives hostile draft.add, registers context/compaction/generate, and gives child sessions the rules alone", async () => {
 	const mod = await importFresh(pluginPath);
 
 	await mod.default.setup({});
@@ -199,7 +199,7 @@ test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft
 		.filter((e) => e.isDirectory() && !e.name.startsWith(".") && fs.existsSync(path.join(skillsDir, e.name, "SKILL.md")))
 		.map((e) => e.name)
 		.sort();
-	assert.equal(expectedSkillDirs.length, 78, "expected 78 skills in skills/*/SKILL.md");
+	assert.equal(expectedSkillDirs.length, 79, "expected 79 skills in skills/*/SKILL.md");
 
 	const addedSkills = [];
 	const hooks = new Map();
@@ -223,7 +223,7 @@ test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft
 		},
 	});
 
-	assert.equal(addedSkills.length, 78);
+	assert.equal(addedSkills.length, 79);
 	assert.deepEqual(
 		addedSkills.map((s) => s.id).sort(),
 		expectedSkillDirs,
@@ -308,7 +308,7 @@ test("OpenCode V2: default.setup registers all 78 skills, survives hostile draft
 	} finally {
 		console.error = origError;
 	}
-	assert.equal(survived.length, 77);
+	assert.equal(survived.length, 78);
 	assert.ok(!survived.includes(rejectedId));
 	assert.equal(survivingHooks.size, 3);
 });
@@ -431,7 +431,7 @@ test("OpenCode and Pi inject the rules alone unless MAGIC_ROUTING=always", async
 		skill: { transform: async (fn) => fn({ add: (s) => addedSkills.push(s) }) },
 		session: { hook: async (name, cb) => hooks.set(name, cb) },
 	});
-	assert.equal(addedSkills.length, 78, "skills stay registered with routing off");
+	assert.equal(addedSkills.length, 79, "skills stay registered with routing off");
 	const v2Event = { sessionID: "off-root", messages: [{ role: "user", content: [{ type: "text", text: "Run task" }] }] };
 	await hooks.get("context")(v2Event);
 	assert.equal(v2Event.messages[0].content.length, 2);
