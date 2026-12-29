@@ -2,7 +2,7 @@
 
 The kit pins no models (ADR-0001). magic skills never name a model. They name a **role**, and the role resolves to a model when the subagent is spawned:
 
-1. Take the role's line in the consumer's `magic-models` role file, or the role's default tier below when it has no line.
+1. Take the role's line in the consumer's `magic-models` role file, or the role's default tier below when it has no line. The file is an always-applied rule, so look for its lines in your context first. Only when they are not there, read the file at the path the [harness adapter](harness-adapter.md) names.
 2. If that value is a tier name, take the tier's own line in the role file, then the matching preset in `~/.agents/models.json`, which the kit's installer writes.
 3. If a tier has no value there, or the value is `inherit-parent` or `auto`, omit the model field. The subagent runs on the parent chat's model. For an undefined tier, say so in the reply and point to `/setup-magic`.
 
@@ -62,7 +62,7 @@ Where the harness exposes a reasoning-effort setting, the ladder is `max` > `xhi
 
 ## The role file
 
-`/setup-magic` writes the role file. It is an always-applied rule, so its lines are normally already in context. If they are not, read the file. The [harness adapter](harness-adapter.md) names where it lives; in the protocol layout it is `~/.agents/rules/magic-models.md`. Its shape:
+`/setup-magic` writes the role file. The [harness adapter](harness-adapter.md) names where it lives; in the protocol layout it is `~/.agents/rules/magic-models.md`. Its shape:
 
 ```text
 # magic model configuration. These lines are the user's explicit model choices. One line per role. Delete a role's line to fall back to its default tier.
