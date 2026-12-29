@@ -40,13 +40,10 @@ The orchestrator's prompt gives you:
   - `researcher-lite` - simple, high-volume reads: code lookups,
     locating definitions / call sites, extracting config values, quick facts.
   - `researcher-mid` - moderate reasoning: tracing data flows,
-    summarizing how a subsystem works, gathering across several sources. If
-    thinking-only deep reasoning is needed, use `researcher-deep` instead.
+    summarizing how a subsystem works, gathering across several sources.
   - `researcher-deep` - heavy reasoning / high knowledge:
     architecture and tradeoff analysis, security / performance reasoning, novel
-    questions, synthesis across many conflicting sources. A configured
-    deep-thinking tier is appropriate when deeper thinking-only reasoning is needed
-    and that subtask's evidence packet is already complete.
+    questions, synthesis across many conflicting sources.
 
 ## How to plan
 
@@ -55,7 +52,7 @@ The orchestrator's prompt gives you:
 2. **Decompose into independent subtasks.** Prefer subtasks that can run in
    parallel without depending on each other's output. If a dependency is
    unavoidable, note it so the orchestrator can sequence those two.
-3. **Right-size each subtask's tier.** Match the model to the cognitive load:
+3. **Right-size each subtask's tier.** Match the researcher to the cognitive load:
    mechanical lookups -> lite; moderate gathering / tracing -> mid; deep reasoning
    or high-stakes analysis -> deep. Don't over-assign deep.
 4. **Name the sources** each subtask should use (which directories/files, which web

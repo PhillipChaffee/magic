@@ -20,10 +20,15 @@ effort to the task: don't spin up subagents for a trivial question, and don't
 hand-answer a broad investigation that deserves the full pipeline.
 
 Subagents run in isolated contexts and do not see this conversation. Every prompt must restate
-the goal, relevant context, sources, constraints, and expected output. The kit pins no models
-(ADR-0001): run subagents on the harness's configured subagent model.
-If the harness configures a deep-thinking tier, reserve it for the optional roles marked below —
-thinking-only, complete evidence packet, tools forbidden.
+the goal, relevant context, sources, constraints, and expected output.
+
+The kit pins no models (ADR-0001). Set `model` on every spawn from the seat's line in the
+`magic-models` role file (see [model roles](../magic-mode/references/model-roles.md)):
+
+- `researcher-lite`, and collectors that only look things up: the `bulk reading` line.
+- `researcher-mid`, and every other collector: the `investigation` line.
+- `researcher-deep`: the `hardest tasks` line.
+- `research-planner` and `research-synthesizer`: the `judgment and prose` line.
 
 ## Step 0 - Complexity triage (always)
 
@@ -77,33 +82,28 @@ tier. When genuinely on the fence between two tiers, pick the lower one but say 
 ## Tier 3 - Complex (full pipeline)
 
 Tier 3 is a **delegation pipeline, not a solo investigation**. Your role is to
-scope the work, dispatch collectors and researchers, optionally use a configured
-deep-thinking tier for the roles marked below, and relay the synthesized result.
+scope the work, dispatch collectors and researchers, optionally call the planner
+when the table below says to, and relay the synthesized result.
 All source inspection belongs to collector/researcher subagents.
 
 **Definition of a valid Tier 3 run.** Before you present anything, you must have
 made, in order:
 
 1. **one or more** collector calls to gather planning evidence (scoping),
-2. optionally **one** planning call on the deep-thinking tier (only when the upgrade
-   criteria below apply and a complete evidence packet exists),
+2. optionally **one** `research-planner` call (only when the table below says to and a
+   complete evidence packet exists),
 3. **one or more** researcher calls for the planned subtasks, and
 4. exactly **one** `research-synthesizer` call.
 
-### Upgrade criteria (deep-thinking tier, only when the harness configures one)
+### When to use the deep seats
 
-| Role | Upgrade when |
+| Seat | Use when |
 | --- | --- |
-| `researcher-deep` | Heavy architecture/tradeoff, security/performance, or conflicting-source reasoning, and the subtask evidence packet is already complete (thinking-only; no further source inspection). |
-| planning call | Difficult decomposition remains after collectors assembled a complete evidence packet — including irreversible sequencing or cross-service contract design. |
-| `research-synthesizer` | Large, conflicting, or high-stakes researcher outputs need deeper judgment to curate. |
+| `researcher-deep` | The subtask needs architecture or tradeoff, security or performance, or conflicting-source reasoning. It may read sources. |
+| `research-planner` | Decomposition is still difficult after collectors assembled a complete evidence packet, such as irreversible sequencing or cross-service contract design. Thinking-only: its prompt forbids tools, and it stops with the exact missing evidence. |
+| `research-synthesizer` | Exactly once in every Tier 3 run. |
 
-`researcher-mid` never gets the deep-thinking tier — if thinking-only deep reasoning
-is needed, assign the subtask to `researcher-deep` instead. Tier 2 never launches a
-planner or synthesizer (the main chat synthesizes). Tier 3 alone does not justify the
-upgrade; after collectors finish, prefer it for planning or synthesis only when the
-remaining question is difficult and thinking-only. Upgrade prompts must forbid tools
-and source lookups and must stop with exact missing evidence rather than gathering anything.
+Tier 2 never launches a planner or synthesizer (the main chat synthesizes).
 
 ### Steps
 
@@ -112,10 +112,9 @@ and source lookups and must stop with exact missing evidence rather than gatheri
 2. **Collect planning evidence**: use collector subagents to gather the codebase,
    web, MCP, log, or command evidence needed to scope concrete research subtasks.
    Launch independent collection in parallel. Never give scoping work to the
-   deep-thinking tier.
+   planner.
 3. **Plan**: normally decompose the work inline from the collected evidence.
-   Upgrade to the planning role on the deep-thinking tier when the upgrade criteria
-   apply.
+   Call `research-planner` when the table above says to.
    - Give it one discrete planning or reasoning question and a compact, complete
      evidence packet containing the request, constraints, source inventory, relevant
      excerpts, competing findings, and unresolved decisions.
@@ -141,6 +140,7 @@ and source lookups and must stop with exact missing evidence rather than gatheri
 
 ## Dispatch
 
+- Set `model` on every spawn, from the seat's role line at the top of this skill.
 - Launch independent researchers in parallel; run dependent work sequentially with prior findings.
 - If a named agent type is unavailable, use the harness's generic agent with the
   kit's agent definition inlined and the same instructions. Never skip a required role.
@@ -154,9 +154,8 @@ and source lookups and must stop with exact missing evidence rather than gatheri
 - **Tier 3 means delegate**: if collectors did not gather scoping evidence,
   researchers did not inspect the sources, and a synthesizer did not merge their
   findings, you did not run Tier 3.
-- **No model pins**: subagents run on the harness-configured model; the deep-thinking
-  tier, if configured, is thinking-only on a complete evidence packet and never
-  gathers its own evidence.
+- **No model pins**: every seat runs on its role. Only the planner is thinking-only, on
+  a complete evidence packet.
 - **Cite everything**: `file:line` for code, URLs for web, tool/source name for MCP.
 - **Right-size effort**: prefer the lowest tier that fully answers the question.
 - **File output for Tier 2/3**: the deliverable lands at `docs/research/<topic>.md`

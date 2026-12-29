@@ -4,9 +4,7 @@ description: >-
   High-knowledge, heavy-reasoning researcher for one subtask of a research
   investigation. Use for architecture and tradeoff analysis, security/performance
   reasoning, ambiguous or novel questions, and synthesis across many or conflicting
-  sources. On a configured deep-thinking tier, may run thinking-only when the subtask
-  evidence packet is already complete. Reads the codebase, the web, and MCP tools;
-  never edits files.
+  sources. Reads the codebase, the web, and MCP tools; never edits files.
 enabled: true
 id: researcher-deep
 name: researcher-deep
