@@ -10,7 +10,7 @@ name: why
 
 Investigate the motivation and intent behind code. The companion `how` skill answers what the code does and how it works. `why` answers what forces led to its shape.
 
-Each spawn below names a role line in the `magic-models` role file (see `model-roles.md`) and a default. Set `model` to that line's value, or to the default if the role file or the line is missing. Leave `model` unset when the value is `auto` or `inherit-parent`. If the harness rejects the resolved model, fall back to the role's default tier and say so. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
+Each spawn below names a role line in the `magic-models` role file and a default tier. Resolve the line per [model roles](../magic-mode/references/model-roles.md) and set `model` to the result, never to a tier name. Leave `model` unset when it resolves to `auto` or `inherit-parent`. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
 
 Every spawn is a general-purpose, read-write subagent. **Do not use a read-only subagent.** It strips MCP access in some harnesses, which disables the MCP-backed investigators and the synthesizer's citation spot-checks. Investigators still shouldn't write anything.
 
@@ -48,7 +48,7 @@ Map each available MCP to one evidence category:
 
 Source control is always available through git and the forge. For the other six, classify using the MCP name, server instructions, tool names, and resource descriptors. If an MCP could fit more than one category, choose the one matching its primary evidence. Record ambiguous cases in the coverage map.
 
-Spawn one investigator per category that has a matching MCP, all in a single message so they run concurrently, each owning exactly one tool or MCP. Don't ask one agent to cover multiple MCPs. `model`: the `why investigators` line, default `main`.
+Spawn one investigator per category that has a matching MCP, all in a single message so they run concurrently, each owning exactly one tool or MCP. Don't ask one agent to cover multiple MCPs. `model`: the `why investigators` line, default tier `main`.
 
 Each investigator's prompt is `references/investigator-prompt.md` filled in, plus:
 
@@ -79,7 +79,7 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 
 ## Step 4. Synthesize
 
-Spawn one synthesizer. `model`: the `why synthesizer` line, default `deep`. It gets:
+Spawn one synthesizer. `model`: the `why synthesizer` line, default tier `deep`. It gets:
 
 1. The investigator findings, including any null results and any categories skipped with justification
 2. The code anchor

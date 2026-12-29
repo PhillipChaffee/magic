@@ -123,15 +123,20 @@ if suggest.exists():
 TIERS = {"fast", "main", "deep"}
 ROLE_ROW = re.compile(r"^\| `([^`]+)` \|.*\| `([^`]+)` \|$", re.M)
 ROLE_TEMPLATE = re.compile(r"```text\n(# magic model configuration.*?)```", re.S)
-ROLE_REF = re.compile(r"`([a-z][a-z, -]*)`\s+line\b|\bon\s+the\s+`([a-z][a-z, -]*)`\s+role\b")
+ROLE_REF = re.compile(r"`([a-z][a-z,\s-]*)`\s+line\b|\bon\s+the\s+`([a-z][a-z,\s-]*)`\s+role\b")
 role_doc = Path("skills/magic-mode/references/model-roles.md")
 if role_doc.exists():
     role_table = dict(ROLE_ROW.findall(role_doc.read_text()))
+    for role, default in sorted(role_table.items()):
+        if not set(default.split(", ")) <= TIERS:
+            fail(f"{role_doc}: model role '{role}' has default '{default}', which is not a tier")
     setup = Path("skills/setup-magic/SKILL.md")
     if setup.exists():
         block = ROLE_TEMPLATE.search(setup.read_text())
         lines = [line for line in (block[1] if block else "").splitlines() if ": " in line and not line.startswith("#")]
         template = dict(line.split(": ", 1) for line in lines)
+        for tier in sorted(TIERS - template.keys()):
+            fail(f"{setup}: template has no line for model tier '{tier}'")
         template = {role: value for role, value in template.items() if role not in TIERS}
         for role in sorted(role_table.keys() - template.keys()):
             fail(f"{setup}: template has no line for model role '{role}'")
@@ -143,7 +148,7 @@ if role_doc.exists():
     role_files = sorted(Path("skills").rglob("*.md"))
     role_files += sorted(agents_dir.glob("*/agent.md")) if agents_dir.is_dir() else []
     for md in role_files:
-        named = {line_ref or role_ref for line_ref, role_ref in ROLE_REF.findall(md.read_text())}
+        named = {" ".join((line_ref or role_ref).split()) for line_ref, role_ref in ROLE_REF.findall(md.read_text())}
         for role in sorted(named - role_table.keys() - TIERS):
             fail(f"{md}: names unknown model role '{role}'")
 

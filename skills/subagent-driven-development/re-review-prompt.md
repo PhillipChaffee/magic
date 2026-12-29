@@ -101,7 +101,7 @@ Subagent (general-purpose):
 ```
 
 **Placeholders:**
-- `[MODEL]` — REQUIRED: the scoped re-reviewer seat's model per SKILL.md Model
+- `[MODEL]` — the scoped re-reviewer seat's model per SKILL.md Model
   Selection
 - `[BRIEF_FILE]` — the task brief file (same file the implementer worked from)
 - `[FINDINGS]` — the Critical/Important findings and spec gaps from the

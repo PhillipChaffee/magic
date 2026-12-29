@@ -89,8 +89,14 @@ A role with no line keeps its default tier. A line that names neither a tier nor
 
 ## Diversity
 
-A panel is diverse only when its seats resolve to different model families. When the consumer's `deep` and `main` tiers are the same family, pin one seat of each panel to another family in the role file, or accept a same-family panel and say so in the reply. Agreement between two models of one family is weaker evidence than agreement across families.
+A family is one provider's line of models, so a large and a small model from one provider are the same family. A panel is diverse only when its seats resolve to different families. When the consumer's `deep` and `main` tiers are the same family, pin one seat of each panel to another family in the role file, or accept a same-family panel and say so in the reply. Agreement between two models of one family is weaker evidence than agreement across families.
 
 ## Fallback
 
-If the harness rejects the resolved model, fall back to the role's default tier. If that tier has no value, or the harness rejects it too, omit the model field. Say so either way. Do not try other guesses. Never treat `inherit-parent` or `auto` as a rejected model.
+When the harness rejects the resolved model, follow the calling skill's own fallback if it has one. Otherwise try these in order, skip any model already rejected, and say which one you used:
+
+1. The closest valid model of the same family, when the harness's error lists its valid models.
+2. The role's default tier.
+3. No model field, so the subagent runs on the parent chat's model.
+
+Do not try other guesses. Never treat `inherit-parent` or `auto` as a rejected model.

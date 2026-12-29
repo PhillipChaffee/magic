@@ -8,7 +8,7 @@ const table = (rows) => `| Role | Who uses it | Default tier |\n| --- | --- | --
 const template = (rows) => `\`\`\`text\n# magic model configuration.\nfast: a\nmain: b\ndeep: c\n${rows.map(([r, t]) => `${r}: ${t}\n`).join("")}\`\`\`\n`;
 const ROLES = [["how explorer", "main"], ["feature, refactoring", "main"], ["arena runners", "deep, main"]];
 // A bare fixture kit fails other checks too, so read only the role lines.
-const roleFailures = (files) => runValidate(files).failures.filter((line) => line.includes("model role"));
+const roleFailures = (files) => runValidate(files).failures.filter((line) => /model (role|tier)/.test(line));
 const kit = (extra = {}) => ({ [TABLE]: table(ROLES), [SETUP]: template(ROLES), ...extra });
 
 test("validate.sh accepts matching role lists and known references", () => {
@@ -27,6 +27,7 @@ test("validate.sh fails role lists that disagree", () => {
 
 for (const [title, rel, body] of [
 	["in a skill", "skills/sample/SKILL.md", "Use the `how explorr` line.\n"],
+	["wrapped inside its backticks", "skills/sample/SKILL.md", "Run it on the `how\nexplorr` role.\n"],
 	["wrapped across a line", "skills/sample/references/x.md", "Run it on the\n`how explorr` role.\n"],
 	["in a skill the other checks skip", "skills/subagent-driven-development/SKILL.md", "Run it on the `how explorr` role.\n"],
 	["in an agent", "agents/sample/agent.md", "Run it on the `how explorr` role.\n"],
@@ -35,3 +36,14 @@ for (const [title, rel, body] of [
 		assert.deepEqual(roleFailures(kit({ [rel]: body })), [`FAIL ${rel}: names unknown model role 'how explorr'`]);
 	});
 }
+
+test("validate.sh fails a setup template with no line for a tier", () => {
+	const files = kit({ [SETUP]: template(ROLES).replace("deep: c\n", "") });
+	assert.deepEqual(roleFailures(files), [`FAIL ${SETUP}: template has no line for model tier 'deep'`]);
+});
+
+test("validate.sh fails a default that is not a tier", () => {
+	const rows = [["how explorer", "quick"]];
+	const files = kit({ [TABLE]: table(rows), [SETUP]: template(rows) });
+	assert.deepEqual(roleFailures(files), [`FAIL ${TABLE}: model role 'how explorer' has default 'quick', which is not a tier`]);
+});

@@ -14,7 +14,7 @@ Write the `magic-models` role file (see [`model-roles.md`](../magic-mode/referen
 
 ### 1. Detect available models
 
-Enumerate the model identifiers you can pass to a subagent in this session (the [harness adapter](../magic-mode/references/harness-adapter.md) says how each harness takes a model for a subagent). That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the model identifiers they have access to. Never write a real model identifier you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected models. A tier name (`fast`, `main`, `deep`) is a value for a role, not a model, so it never stands in for detection.
+Enumerate the model identifiers you can pass to a subagent in this session (the [harness adapter](../magic-mode/references/harness-adapter.md) says how each harness takes a model for a subagent). That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. Keep only the models a spawn accepts, spelled the way the harness adapter says. If you cannot detect any, ask the user to paste the model identifiers they have access to. Never write a real model identifier you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected models. A tier name (`fast`, `main`, `deep`) is a value for a role, not a model, so it never stands in for detection.
 
 ### 2. Load current state
 
@@ -37,7 +37,7 @@ The default role-to-model mapping is the rule shape shown in step 5 below. If th
 
 ### 4. Validate
 
-Every real model identifier written must be in the detected set. The aliases `inherit-parent` and `auto` always pass. The tier names `fast`, `main`, and `deep` pass as a role's value only. A tier's own value must be a detected model or an alias. If a chosen real model identifier is not available, stop and ask again.
+Every real model identifier written must be in the detected set. The aliases `inherit-parent` and `auto` always pass. The tier names `fast`, `main`, and `deep` pass as a role's value only. A tier's own value must be a detected model that a spawn accepts, or an alias, because one bad tier line breaks every role on that tier. If a chosen real model identifier is not available, stop and ask again.
 
 ### 5. Write the rule
 
