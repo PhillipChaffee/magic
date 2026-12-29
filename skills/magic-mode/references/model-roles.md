@@ -26,7 +26,7 @@ Where the harness exposes no model field for subagents, every role runs on the p
 | `why synthesizer` | The **why** skill's synthesizer. | `deep` |
 | `reflect tooling` | The **reflect** skill's tooling reviewer. | `main` |
 | `reflect judgment, divergent, synthesizer` | The **reflect** skill's judgment and divergent reviewers and its synthesizer. | `deep` |
-| `bulk reading` | Lookups, transcript and log mining, and watching for an event. | `fast` |
+| `bulk reading` | Lookups, transcript and log mining, and watching for an event. | `main` |
 | `investigation` | Tracing or reconciling how something works across several files or sources. | `main` |
 | `mechanical edits` | Small code changes whose spec is already complete. | `fast` |
 | `swarm workers` | Every **swarm** worker, and the verification lanes other playbooks run through it. | `main` |

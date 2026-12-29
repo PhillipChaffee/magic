@@ -141,7 +141,7 @@ NO RULE WITHOUT A FAILING BASELINE AND A STRUCTURAL-ENFORCEMENT CHECK FIRST
 Follow the five-step RED-GREEN-REFACTOR loop for every new or edited rule:
 
 - [ ] **Step 1 — Structural & Triage Gate:** Verify the rule cannot be enforced by a linter/hook/script ([`/correct`](../correct/SKILL.md)), is not a multi-step workflow ([`/writing-skills`](../writing-skills/SKILL.md)), and is placed in the right scope (global kit `rules/` vs. project-local rules per ADR-0002).
-- [ ] **Step 2 — RED (Baseline Without Rule):** Run a fresh subagent on a realistic task **without** the rule present (combining 3+ pressures: time deadline, authority override, sunk cost, or "keep it simple").
+- [ ] **Step 2 — RED (Baseline Without Rule):** Run a fresh subagent, on the model that will follow the rule when you know it, otherwise on the `swarm workers` role (see [model roles](../magic-mode/references/model-roles.md)), on a realistic task **without** the rule present (combining 3+ pressures: time deadline, authority override, sunk cost, or "keep it simple").
   - If the subagent already complies without the rule $\to$ **STOP and delete the rule** (it is a no-op).
   - If the subagent violates the invariant $\to$ record the exact choice and rationalizations verbatim.
 - [ ] **Step 3 — GREEN (Write Minimal Rule & Verify):** Author the rule under the word budget with sorted frontmatter (`alwaysApply`, `description`) and zero nuance loopholes. Re-run the subagent **with** the rule loaded under the same pressures and confirm compliance.

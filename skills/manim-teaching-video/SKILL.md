@@ -20,7 +20,10 @@ of 3Blue1Brown's videos and the public source in the 3b1b/videos repository
 frames, transcript text or source code from those videos appear here; every example is
 an original ManimCE rendering.
 
-The kit pins no models: every subagent runs on the harness's configured model. You are the
+The kit pins no models. Dispatch the scriptwriter, storyboarder, and storyboard critic on the
+`judgment and prose` role, scene coders on the `feature, refactoring` role, and the frame critic
+on the `swarm workers` role, whose model must read images (see
+[model roles](../magic-mode/references/model-roles.md)). You are the
 parent: follow `references/pipeline.md`, which holds every command and helper, and copy each
 role's section of `references/roles.md` into its dispatch.
 

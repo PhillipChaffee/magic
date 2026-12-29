@@ -22,7 +22,7 @@ The default role-to-model mapping is the rule shape shown in step 5 below. If th
 
 ### 3. Tiers, budget, map, and confirm
 
-**(a) Ask for the tier models.** Every role that is set to a tier runs on that tier's model, so ask which model each tier means: `fast` for lookups and small edits, `main` for code and verification, `deep` for judgment and the hardest work. Offer the detected models plus `inherit-parent` for each, and name the current choice when there is one. A tier the user leaves open gets `inherit-parent`.
+**(a) Ask for the tier models.** Every role that is set to a tier runs on that tier's model, so ask which model each tier means: `fast` for small edits with a complete spec, `main` for code, lookups, and verification, `deep` for judgment and the hardest work. Offer the detected models plus `inherit-parent` for each, and name the current choice when there is one. A tier the user leaves open gets `inherit-parent`.
 
 **(b) Ask for a budget.** Prefer a multiple-choice question over free text (plain text where the harness has no question tool). Offer these four options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
 
@@ -50,7 +50,7 @@ Write the role file at the location the harness adapter names, with any header t
 fast: <the user's fast model>
 main: <the user's main model>
 deep: <the user's deep model>
-bulk reading: fast
+bulk reading: main
 investigation: main
 mechanical edits: fast
 feature, refactoring: main

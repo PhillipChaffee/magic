@@ -93,7 +93,7 @@ Do not start CI work while an earlier blocker exists; conflict and comment fixes
 
 Before implementing any comment, review-bot, or CI fix:
 
-1. **Launch one dedicated triage subagent:** Spawn **one** general-purpose triage subagent on the `judgment and prose` (`deep`) model tier (Claude Opus 5.5 xhigh when available; see [`model-roles.md`](../magic-mode/references/model-roles.md)).
+1. **Launch one dedicated triage subagent:** Spawn **one** general-purpose triage subagent on the `judgment and prose` role (see [model roles](../magic-mode/references/model-roles.md)).
 2. **Pass the complete triage packet:**
    - Current PR diff paths
    - All candidate items (active unresolved comments, review-bot findings, failing CI checks)
