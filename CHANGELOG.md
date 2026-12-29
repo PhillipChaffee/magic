@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+Every subagent that a skill starts now runs on a model you chose in
+`/setup-magic` (ADR-0010). Rerun `/setup-magic` to pick up the new lines.
+
+- The role file now defines the tiers with `fast:`, `main:`, and `deep:` lines.
+  Before, a plugin install had no meaning for a tier name, so an agent could
+  guess a model. A tier with no line now means the chat's own model
+- Three new roles: `bulk reading`, `investigation`, and `mechanical edits`
+- `model-roles.md` has a table that picks a role by kind of work
+- The validator fails when the two role lists disagree or a skill names an
+  unknown role
+
 The kit's rules now load in every session of a plugin install.
 
 - The session-start hook injects the body of every `rules/*.md` file in a

@@ -2,9 +2,11 @@
 
 The kit pins no models (ADR-0001). magic skills never name a model. They name a **role**, and the role resolves to a model when the subagent is spawned:
 
-1. The consumer's `magic-models` role file, when it has a line for the role.
-2. Otherwise the role's default tier in the table below.
-3. A tier resolves through the harness's own configuration. The kit's installer records the consumer's `fast`, `main`, and `deep` choices in `~/.agents/models.json`, and the [harness adapter](harness-adapter.md) says how each harness takes a model for a subagent.
+1. Take the role's line in the consumer's `magic-models` role file, or the role's default tier below when it has no line.
+2. If that value is a tier name, take the tier's own line in the role file, then the matching preset in `~/.agents/models.json`, which the kit's installer writes.
+3. If a tier has no value there, or the value is `inherit-parent` or `auto`, omit the model field. The subagent runs on the parent chat's model. For an undefined tier, say so in the reply and point to `/setup-magic`.
+
+Never pass a tier name to the harness as a model, and never guess which model a tier means. The [harness adapter](harness-adapter.md) says how each harness takes a model for a subagent.
 
 Where the harness exposes no model field for subagents, every role runs on the parent chat's model. Say so in the reply when a skill expected a diverse panel.
 
@@ -24,6 +26,9 @@ Where the harness exposes no model field for subagents, every role runs on the p
 | `why synthesizer` | The **why** skill's synthesizer. | `deep` |
 | `reflect tooling` | The **reflect** skill's tooling reviewer. | `main` |
 | `reflect judgment, divergent, synthesizer` | The **reflect** skill's judgment and divergent reviewers and its synthesizer. | `deep` |
+| `bulk reading` | Lookups, transcript and log mining, and watching for an event. | `fast` |
+| `investigation` | Tracing or reconciling how something works across several files or sources. | `main` |
+| `mechanical edits` | Small code changes whose spec is already complete. | `fast` |
 | `swarm workers` | Every **swarm** worker, and the verification lanes other playbooks run through it. | `main` |
 | `arena runners` | The **arena** skill's candidates. A panel. | `deep, main` |
 | `arena cross-judge pool` | The **arena** skill's cross-judge. One seat is chosen from the pool, preferring a family different from the parent chat's. | `deep, main` |
@@ -31,6 +36,21 @@ Where the harness exposes no model field for subagents, every role runs on the p
 | `interrogate reviewers` | The **interrogate** skill's reviewers. A panel. | `deep, main` |
 
 A panel role's value is a list. One subagent runs per entry, alias entries included, so the list length sets the fan-out.
+
+## By kind of work
+
+When a skill or playbook does not name a role for a spawn, pick one here.
+
+| Kind of work | Role |
+| --- | --- |
+| Lookup, transcript or log mining, event watching | `bulk reading` |
+| Tracing or reconciling across files or sources | `investigation` |
+| Small edit with a complete spec | `mechanical edits` |
+| Feature, refactor, bug, perf, or hillclimb code | That playbook's role |
+| Cross-cutting design, concurrency, subtle algorithms | `hardest tasks` |
+| Planning, triage, review of intent, prose, synthesis | `judgment and prose` |
+| Verifying, running, or gathering evidence | `swarm workers` |
+| A second opinion from another model family | `arena cross-judge pool` |
 
 ## Upstream model names
 
@@ -45,22 +65,27 @@ Where the harness exposes a reasoning-effort setting, the ladder is `max` > `xhi
 `/setup-magic` writes the role file. It is an always-applied rule, so its lines are normally already in context. If they are not, read the file. The [harness adapter](harness-adapter.md) names where it lives; in the protocol layout it is `~/.agents/rules/magic-models.md`. Its shape:
 
 ```text
-# magic model configuration. One line per role. Delete a line to fall back to the default tier.
+# magic model configuration. These lines are the user's explicit model choices. One line per role. Delete a role's line to fall back to its default tier.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the model field).
 # budget: large (xhigh)
+fast: <model>
+main: <model>
+deep: <model>
 feature, refactoring: main
 judgment and prose: deep
 arena runners: deep, <a model from another family>
 swarm workers: inherit-parent
 ```
 
-A value is one of:
+The `fast`, `main`, and `deep` lines define the tiers. A tier line takes a model identifier, `inherit-parent`, or `auto`, never another tier name. Changing one changes every role on that tier.
+
+A role's value is one of:
 
 - A tier name, `fast`, `main`, or `deep`.
 - A model identifier the harness accepts for a subagent, exactly as the harness spells it.
 - `inherit-parent` or `auto`. The role runs on the parent chat's model. Omit the model field.
 
-A role with no line keeps its default tier. A line whose role is not in the table is from a retired role; ignore it.
+A role with no line keeps its default tier. A line that names neither a tier nor a role in the table is from a retired role; ignore it.
 
 ## Diversity
 
@@ -68,4 +93,4 @@ A panel is diverse only when its seats resolve to different model families. When
 
 ## Fallback
 
-If the harness rejects the resolved model, fall back to the role's default tier and say so. Do not try other guesses. Never treat `inherit-parent` or `auto` as a rejected model.
+If the harness rejects the resolved model, fall back to the role's default tier. If that tier has no value, or the harness rejects it too, omit the model field. Say so either way. Do not try other guesses. Never treat `inherit-parent` or `auto` as a rejected model.

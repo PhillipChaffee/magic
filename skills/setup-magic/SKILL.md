@@ -14,37 +14,45 @@ Write the `magic-models` role file (see [`model-roles.md`](../magic-mode/referen
 
 ### 1. Detect available models
 
-Enumerate the model identifiers you can pass to a subagent in this session (the [harness adapter](../magic-mode/references/harness-adapter.md) says how each harness takes a model for a subagent). That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, offer the tier names `fast`, `main`, and `deep` plus `inherit-parent` and `auto`, or ask the user to paste the model identifiers they have access to. Never write a real model identifier you have not confirmed is available. The tier names and the aliases `inherit-parent` and `auto` are always valid even though they are not detected models.
+Enumerate the model identifiers you can pass to a subagent in this session (the [harness adapter](../magic-mode/references/harness-adapter.md) says how each harness takes a model for a subagent). That is the dependable source. If the harness also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the model identifiers they have access to. Never write a real model identifier you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected models. A tier name (`fast`, `main`, `deep`) is a value for a role, not a model, so it never stands in for detection.
 
 ### 2. Load current state
 
-The default role-to-model mapping is the rule shape shown in step 5 below. If the role file already exists at the location the harness adapter names, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `how critics`, is from a retired role. Drop it.
+The default role-to-model mapping is the rule shape shown in step 5 below. If the role file already exists at the location the harness adapter names, read it and treat its `# budget` line, its tier lines, and its role values as the current choices. Otherwise start from those defaults. For a tier with no line, take the matching preset in `~/.agents/models.json` as its current choice when that file has one. A line that names neither a tier nor a role in step 5, such as `how critics`, is from a retired role. Drop it. Never drop a tier line.
 
-### 3. Budget, map, and confirm
+### 3. Tiers, budget, map, and confirm
 
-**(a) Ask for a budget.** Prefer a multiple-choice question over free text (plain text where the harness has no question tool). Offer these four options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for the tier models.** Every role that is set to a tier runs on that tier's model, so ask which model each tier means: `fast` for lookups and small edits, `main` for code and verification, `deep` for judgment and the hardest work. Offer the detected models plus `inherit-parent` for each, and name the current choice when there is one. A tier the user leaves open gets `inherit-parent`.
+
+**(b) Ask for a budget.** Prefer a multiple-choice question over free text (plain text where the harness has no question tool). Offer these four options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
 
 - `unlimited — max reasoning`
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by tier, model, list, or alias (`inherit-parent`, `auto`). `unlimited`, `large`, `medium`, and `small` set the starting reasoning level of every role, panel entries included, to `max`, `xhigh`, `high`, or `medium`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. Where the harness exposes a reasoning-effort setting, the `# budget` line sets that level. Where it does not, the `# budget` line records the label only. A model that tops out below the target stays at its highest level. `inherit-parent` and `auto` do not change. `large` keeps the defaults.
+**(c) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by tier, model, list, or alias (`inherit-parent`, `auto`). `unlimited`, `large`, `medium`, and `small` set the starting reasoning level of every role, panel entries included, to `max`, `xhigh`, `high`, or `medium`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. Where the harness exposes a reasoning-effort setting, the `# budget` line sets that level. Where it does not, the `# budget` line records the label only. A model that tops out below the target stays at its highest level. `inherit-parent` and `auto` do not change. `large` keeps the defaults.
 
-**(c) Show the roles and confirm.** Show every role with its model, marking any real model identifier not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the tier names and the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how users of the harness's automatic model selection stay on it) as the options. Prefer a multiple-choice question over free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a family other than the parent's, in list order, so order it by preference. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(d) Show the roles and confirm.** Show the three tiers, then every role with its model, marking any real model identifier not in the detected set as needing a choice. When a role file already exists, mark each role it has no line for as new. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the tier names and the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how users of the harness's automatic model selection stay on it) as the options. Prefer a multiple-choice question over free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a family other than the parent's, in list order, so order it by preference. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
-Every real model identifier written must be in the detected set. The tier names `fast`, `main`, and `deep` and the aliases `inherit-parent` and `auto` always pass. If a chosen real model identifier is not available, stop and ask again.
+Every real model identifier written must be in the detected set. The aliases `inherit-parent` and `auto` always pass. The tier names `fast`, `main`, and `deep` pass as a role's value only. A tier's own value must be a detected model or an alias. If a chosen real model identifier is not available, stop and ask again.
 
 ### 5. Write the rule
 
-Write the role file at the location the harness adapter names, with any header that harness needs for an always-applied rule, a `# budget` line with the chosen label and its target effort, and one line per role, using the same labels magic-mode uses. Overwrite the whole file so re-runs stay idempotent. Never write `CLAUDE.md`, `AGENTS.md`, or `agents.md`. Shape:
+Write the role file at the location the harness adapter names, with any header that harness needs for an always-applied rule, a `# budget` line with the chosen label and its target effort, one line per tier, and one line per role, using the same labels magic-mode uses. Overwrite the whole file so re-runs stay idempotent. Never write `CLAUDE.md`, `AGENTS.md`, or `agents.md`. Shape:
 
 ```text
-# magic model configuration. One line per role. Delete a line to fall back to the default tier.
+# magic model configuration. These lines are the user's explicit model choices. One line per role. Delete a role's line to fall back to its default tier.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the model field). Alias entries in a panel list still count toward its fan-out.
 # budget: large (xhigh)
+fast: <the user's fast model>
+main: <the user's main model>
+deep: <the user's deep model>
+bulk reading: fast
+investigation: main
+mechanical edits: fast
 feature, refactoring: main
 bug-fix: main
 perf-issue: main
@@ -66,7 +74,7 @@ interrogate reviewers: deep, main
 
 ### 6. Confirm
 
-Tell the user the rule was written and that it applies to new sessions. Re-running this skill updates it.
+Tell the user the rule was written and that it applies to new sessions. When a role file already existed, name each role step 3 marked as new, with its value, and each line step 2 dropped. Re-running this skill updates it.
 
 ### 7. Offer a verification skill (optional)
 

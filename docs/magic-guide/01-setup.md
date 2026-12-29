@@ -22,9 +22,11 @@ Run:
 /setup-magic
 ```
 
-[`/setup-magic`](../../skills/setup-magic/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes the `magic-models` role file (see [`model-roles.md`](../../skills/magic-mode/references/model-roles.md)), a small rule every magic skill reads.
+[`/setup-magic`](../../skills/setup-magic/SKILL.md) detects the models you have access to, asks which one to use for each tier (`fast`, `main`, and `deep`), asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes the `magic-models` role file (see [`model-roles.md`](../../skills/magic-mode/references/model-roles.md)), a small rule every magic skill reads.
 
 The defaults run at `xhigh` reasoning, the same as the `large` budget. `unlimited` lifts each model to its highest tier, up to `max`. A model that exposes `max` goes to `max`. A model that tops out at `xhigh` stays there. `medium` and `small` lower the reasoning and spend fewer tokens.
+
+Most roles are set to a tier, so changing one tier line changes every role on that tier. After you upgrade the kit, run `/setup-magic` again: it keeps your choices, adds any new roles, and tells you which ones are new.
 
 You only override what you care about. A role with no line in the rule keeps the skill's default. To restore a default, delete that role's line. A rerun of `/setup-magic` keeps any role whose model differs from the default. When a default changes, a rule written before the change still pins the old default, so delete those role lines, or delete the file, then run `/setup-magic` again.
 
