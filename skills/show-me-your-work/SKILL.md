@@ -66,7 +66,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a subagent on a different model family from the one that did the work: the first entry of the `arena cross-judge pool` line (see [model roles](../magic-mode/references/model-roles.md)) from another family. When there is none, run it on the `judgment and prose` role and say the review was same-family. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
+Before handing back, spawn a subagent on a different model family from the one that did the work. Set `model` from the first entry of the `arena cross-judge pool` line in the `magic-models` role file (see [model roles](../magic-mode/references/model-roles.md)) that is from another family. When there is none, use the `judgment and prose` line and say the review was same-family. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

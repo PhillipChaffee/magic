@@ -2,7 +2,7 @@
 
 The kit pins no models (ADR-0001). magic skills never name a model. They name a **role**, and the role resolves to a model when the subagent is spawned:
 
-1. Take the role's line in the consumer's `magic-models` role file, or the role's default tier below when it has no line. The file is an always-applied rule, so look for its lines in your context first. Only when they are not there, read the file at the path the [harness adapter](harness-adapter.md) names.
+1. Take the role's line in the consumer's `magic-models` role file, or the role's default tier below when it has no line. The file is an always-applied rule, so look for its lines in your context first. Only when they are not there, read the file at the path given under [The role file](#the-role-file).
 2. If that value is a tier name, take the tier's own line in the role file, then the matching preset in `~/.agents/models.json`, which the kit's installer writes.
 3. If a tier has no value there, or the value is `inherit-parent` or `auto`, omit the model field. The subagent runs on the parent chat's model. For an undefined tier, say so in the reply and point to `/setup-magic`.
 
@@ -39,7 +39,7 @@ A panel role's value is a list. One subagent runs per entry, alias entries inclu
 
 ## By kind of work
 
-When a skill or playbook does not name a role for a spawn, pick one here.
+When a skill or playbook does not name a role for a spawn, pick one here and set `model` from its line.
 
 | Kind of work | Role |
 | --- | --- |
@@ -62,7 +62,7 @@ Where the harness exposes a reasoning-effort setting, the ladder is `max` > `xhi
 
 ## The role file
 
-`/setup-magic` writes the role file. The [harness adapter](harness-adapter.md) names where it lives; in the protocol layout it is `~/.agents/rules/magic-models.md`. Its shape:
+`/setup-magic` writes the role file. It lives at `~/.claude/rules/magic-models.md` in Claude Code, `~/.cursor/rules/magic-models.mdc` in Cursor, and `~/.agents/rules/magic-models.md` in every other harness. This example shows its shape, not the consumer's choices:
 
 ```text
 # magic model configuration. These lines are the user's explicit model choices. One line per role. Delete a role's line to fall back to its default tier.
@@ -74,7 +74,7 @@ deep: <model>
 feature, refactoring: main
 judgment and prose: deep
 arena runners: deep, <a model from another family>
-swarm workers: inherit-parent
+swarm workers: main
 ```
 
 The `fast`, `main`, and `deep` lines define the tiers. A tier line takes a model identifier, `inherit-parent`, or `auto`, never another tier name. Changing one changes every role on that tier.
