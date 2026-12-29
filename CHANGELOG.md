@@ -8,7 +8,12 @@ Every subagent that a skill starts now runs on a model you chose in
 - The role file now defines the tiers with `fast:`, `main:`, and `deep:` lines.
   Before, a plugin install had no meaning for a tier name, so an agent could
   guess a model. A tier with no line now means the chat's own model
-- Three new roles: `bulk reading`, `investigation`, and `mechanical edits`
+- Three new roles: `bulk reading` and `investigation` default to `main`, and
+  `mechanical edits` defaults to `fast`
+- Each skill now tells the agent to set `model` from the role's line. Naming a
+  role alone was not enough: in real runs the agent often passed no model
+- `/research` and `/subagent-driven-development` give every seat a role. Their
+  "deep-thinking tier" and "most capable model" wording is gone
 - `model-roles.md` has a table that picks a role by kind of work
 - The validator fails when the two role lists disagree or a skill names an
   unknown role

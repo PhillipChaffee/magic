@@ -140,40 +140,32 @@ ledger.
 
 ## Model Selection
 
-Use the least powerful model that can handle each role to conserve cost and increase speed.
+Set `model` on every dispatch from the seat's line in the `magic-models` role
+file (see [model roles](../magic-mode/references/model-roles.md)). Leave the
+field out only when model roles says to: an omitted model runs on your
+session's model, often the most capable and most expensive one.
 
-**Mechanical implementation tasks** (isolated functions, clear specs, 1-2 files): use a fast, cheap model. Most implementation tasks are mechanical when the plan is well-specified.
+| Seat | Set `model` from |
+| --- | --- |
+| Mechanical implementer: a complete spec in 1-2 files, or one batch of same-shape edits | the `mechanical edits` line |
+| Integration implementer: several files, debugging, or a prose spec | the `feature, refactoring` line |
+| Architecture implementer: design judgment or broad codebase understanding | the `hardest tasks` line |
+| Task reviewer | the `swarm workers` line, or the `judgment and prose` line for a subtle or risky diff |
+| Scoped re-reviewer | the `swarm workers` line |
+| Final whole-branch reviewer | the `judgment and prose` line |
 
-**Integration and judgment tasks** (multi-file coordination, pattern matching, debugging): use a standard model.
-
-**Architecture and design tasks**: use the most capable available model.
-The final whole-branch review is one of these — dispatch it on the most
-capable available model, not the session default.
-
-**Review tasks**: choose the model with the same judgment, scaled to the
-diff's size, complexity, and risk. A small mechanical diff does not need the
-most capable model; a subtle concurrency change does. Scoped re-reviews of
-small fix diffs take a cheap-to-mid tier.
-
-**Fix-loop escalation (rounds 4-5)**: use a model at least one tier above
-the implementer that got stuck.
-
-**Always specify the model explicitly when dispatching a subagent.** An
-omitted model inherits your session's model — often the most capable and
-most expensive — which silently defeats this section.
+**Escalation.** Fix rounds 4-5, and a BLOCKED report that needs more
+reasoning, move the implementer one row down this table. If that row resolves
+to the same model, take the next implementer row that differs. If none does,
+keep the model, raise the reasoning level one step, and record that in the
+ledger.
 
 **Turn count beats token price.** Wall-clock and context cost scale with how
 many turns a subagent takes, and the cheapest models routinely take 2-3× the
-turns on multi-step work — costing more overall. Use a mid-tier model as the
-floor for reviewers and for implementers working from prose descriptions.
+turns on multi-step work, costing more overall. So reviewers, and implementers
+working from prose descriptions, never run on the `mechanical edits` line.
 When the task's plan text contains the complete code to write, the
-implementation is transcription plus testing: use the cheapest tier for
-that implementer. Single-file mechanical fixes also take the cheapest tier.
-
-**Task complexity signals (implementation tasks):**
-- Touches 1-2 files with a complete spec → cheap model
-- Touches multiple files with integration concerns → standard model
-- Requires design judgment or broad codebase understanding → most capable model
+implementation is transcription plus testing: use the mechanical implementer.
 
 ## The Task Loop
 
