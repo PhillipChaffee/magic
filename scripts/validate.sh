@@ -116,6 +116,37 @@ if suggest.exists():
     for name in sorted(rows - expected):
         fail(f"skills/magic-suggest/SKILL.md: table row /{name} matches no skill")
 
+# 1d. The role table in model-roles.md and the template that /setup-magic
+# writes list the same model roles and defaults, and every role a skill or
+# agent names is in the table. A role in the table but not in the template
+# counts as retired, so a setup rerun would delete the user's line for it.
+TIERS = {"fast", "main", "deep"}
+ROLE_ROW = re.compile(r"^\| `([^`]+)` \|.*\| `([^`]+)` \|$", re.M)
+ROLE_TEMPLATE = re.compile(r"```text\n(# magic model configuration.*?)```", re.S)
+ROLE_REF = re.compile(r"`([a-z][a-z, -]*)`\s+line\b|\bon\s+the\s+`([a-z][a-z, -]*)`\s+role\b")
+role_doc = Path("skills/magic-mode/references/model-roles.md")
+if role_doc.exists():
+    role_table = dict(ROLE_ROW.findall(role_doc.read_text()))
+    setup = Path("skills/setup-magic/SKILL.md")
+    if setup.exists():
+        block = ROLE_TEMPLATE.search(setup.read_text())
+        lines = [line for line in (block[1] if block else "").splitlines() if ": " in line and not line.startswith("#")]
+        template = dict(line.split(": ", 1) for line in lines)
+        template = {role: value for role, value in template.items() if role not in TIERS}
+        for role in sorted(role_table.keys() - template.keys()):
+            fail(f"{setup}: template has no line for model role '{role}'")
+        for role in sorted(template.keys() - role_table.keys()):
+            fail(f"{setup}: template line names unknown model role '{role}'")
+        for role in sorted(role_table.keys() & template.keys()):
+            if template[role] != role_table[role]:
+                fail(f"{setup}: model role '{role}' defaults to '{template[role]}', model-roles.md says '{role_table[role]}'")
+    role_files = sorted(Path("skills").rglob("*.md"))
+    role_files += sorted(agents_dir.glob("*/agent.md")) if agents_dir.is_dir() else []
+    for md in role_files:
+        named = {line_ref or role_ref for line_ref, role_ref in ROLE_REF.findall(md.read_text())}
+        for role in sorted(named - role_table.keys() - TIERS):
+            fail(f"{md}: names unknown model role '{role}'")
+
 # 2. Agent frontmatter contract
 for d in agents:
     rel = f"agents/{d.name}/agent.md"
