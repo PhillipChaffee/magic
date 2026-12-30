@@ -26,7 +26,12 @@ this file contains repository-only guidance.
 
 Users choose their subagent models in `/setup-magic`. Every step in a skill or agent that starts a subagent uses that choice:
 
-- Write the model into the step that starts the subagent: "with `model` set from the `<role>` line in the `magic-models` role file (see [model roles](../magic-mode/references/model-roles.md))". Naming only the role often fails: agents then pass no model.
+- Write the model into the step that starts the subagent, in these words. Naming only the role often fails: agents then pass no model.
+
+  ```markdown
+  with `model` set from the `<role>` line in the `magic-models` role file (see [model roles](../magic-mode/references/model-roles.md))
+  ```
+
 - Pick the role from the "By kind of work" table in `skills/magic-mode/references/model-roles.md`. Never write a model name or a capability level such as "the most capable model".
 - Add a role only when no row in that table fits, or when users need to set this subagent's model apart from the others. Add it to the Roles table there and, with the same default tier, to the template in step 5 of `skills/setup-magic/SKILL.md`. Tell users in `CHANGELOG.md` to rerun `/setup-magic`.
 - Run the skill once and check the model on each subagent call. `./scripts/validate.sh` catches a misspelled role and lists that disagree, but not a step that names no role.
