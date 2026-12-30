@@ -1,5 +1,7 @@
 # Set up magic
 
+If you installed magic from the plugin directory, you can start immediately. Ask `magic-help` which workflow fits, or try “Use magic-mode to trace one failing test and explain the cause before editing.” Skip the local install below. Directory installs leave startup hooks and persistent configuration off.
+
 In this page you install the kit, pick which models magic uses, and run your first task. Setup is one command plus a short conversation.
 
 ## Install the kit

@@ -1,8 +1,8 @@
 # Opening a PR
 
-Invoked at the end of every other playbook.
+When another playbook reaches this step, check the user's requested scope. For local work, leave the changes in the workspace and report verification. Only push or open a PR when authorized for that repository and branch.
 
-**Worktree.** Work from a git worktree off main. Subagents inherit it. Multiple subagents on the same branch each get their own worktree, or `git fetch && git reset --hard origin/<branch>` between them. Dirty branch with unrelated work: patch out, fresh worktree, apply. Snarled worktree: reset from main, redo minimally.
+**Worktree.** Check the working tree for existing changes. Preserve unrelated work and use a separate worktree for each independent change. If a worktree is tangled, start from the intended base in a fresh worktree and transfer only the task's changes.
 
 **Commits.** Commit liberally. Rebase into small, ordered commits before opening PRs. Group commits in `/make-pr-easy-to-review` dependency order (schema or generated definitions, core logic, wiring, UI, tests) and verify tree identity (`git rev-parse HEAD^{tree}`) when rewriting an already-pushed branch. Each commit is a future PR: landable, ordered to tell the story. Amend when the fix belongs in a just-made commit. New commit when separable. Commit bodies don't restate the subject.
 

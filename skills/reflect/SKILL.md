@@ -44,7 +44,7 @@ Move any Accepted item that a lint rule, script, metadata flag, or runtime check
 
 Present the synthesizer's full Accepted / Rejected / Backlog output and wait for explicit approval before applying any Accepted edit. The user picks the subset and may redirect routings. Skill changes affect every future agent in the org. Do not auto-apply.
 
-File each Backlog item to your team's devex or backlog tracker without waiting. Only the Accepted list waits for approval.
+Draft each Backlog item in the report. File it only when the user authorizes posting to the named tracker. Remove private conversation details before posting.
 
 Never edit a skill in an installed kit copy. Before approval, show its destination, the project's skills directory (`.agents/skills/<skill>/`) or the user's (`~/.agents/skills/<skill>/`). The harness adapter lists the others. After approval, copy the skill folder there and edit the copy. Never open a PR or push.
 

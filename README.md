@@ -11,7 +11,7 @@
 
 ## Installation
 
-Install `magic` as a native plugin for your coding harness, or sync it as a `.agents` directory (`~/.agents` globally or `.agents/` in a project). **A plugin install adds the kit's six [rules](rules/) to every session, and runs no skill on its own, apart from the principles and the two PR skills.** The `suggest-skills` rule has the agent name the skills that fit at the end of a reply, and `/magic-suggest` holds the full table. Running them is left to you. Each section below says how the rules load on that harness and what you must do. Routing is opt-in: start a task with `/magic-mode`, or see [Opt In to Routing](#opt-in-to-routing) to turn it on for every session.
+Install `magic` as a native plugin for your coding harness, or sync it as a `.agents` directory (`~/.agents` globally or `.agents/` in a project). **The repository installs below can load the kit's six [rules](rules/) into each session.** The skills-only directory edition includes the rules as reference material. The `suggest-skills` rule has the agent name the skills that fit at the end of a reply, and `/magic-suggest` holds the full table. Each section below explains how the rules load on that harness. Routing is opt-in. Start a task with `/magic-mode`, or see [Opt In to Routing](#opt-in-to-routing) to turn it on for every session.
 
 ### Claude Code
 
@@ -42,13 +42,15 @@ Register the marketplace and install the plugin:
 
 ### Codex
 
+The GitHub marketplace install below follows `main` and supports optional hooks. For a skills-only ZIP without startup hooks, see [GitHub releases](https://github.com/PhillipChaffee/magic/releases) and the [package guide](packaging/README.md).
+
 1. Register the repository marketplace:
 
    ```bash
    codex plugin marketplace add PhillipChaffee/magic
    ```
 
-2. Install `magic` from **Plugins** (`/plugins` in the Codex CLI or **Plugins Directory** in the Codex App).
+2. Install `magic` from **Plugins** or run `codex plugin add magic@magic-dev`.
 3. Run `/hooks` and trust the plugin's two hooks. Codex does not run a plugin's hooks until you review them, and it asks again when the hook script changes.
 
 **Rules:** they load only after step 3. The two hooks then add the rules to every session and every subagent. If you skip step 3, the skills work and the rules do not load. Not yet run in a real Codex session. Two limits come from the Codex documentation:
