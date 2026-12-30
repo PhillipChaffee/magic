@@ -229,7 +229,7 @@ MAPPING_DOCS = {
     "skills/magic-mode/references/model-roles.md",
     "skills/magic-mode/references/forge-operations.md",
 }
-# ADR-0001 and ADR-0007 guard: no vendor model slug, Cursor subagent
+# Neutrality guard: no vendor model slug, Cursor subagent
 # field, or forge CLI in kit skills and agents.
 BANNED = re.compile(
     r"\b(?:grok|composer|gpt|gemini)-[0-9]|\bclaude-[a-z]+-[0-9]|"
@@ -282,7 +282,7 @@ for md in md_files:
     # 6. No vendor model, Cursor field, or forge CLI in kit content
     if rel not in MAPPING_DOCS:
         for hit in sorted(set(BANNED.findall(text))):
-            fail(f"{rel}: harness-, model-, or forge-specific term {hit!r} (ADR-0001, ADR-0007)")
+            fail(f"{rel}: harness-, model-, or forge-specific term {hit!r}")
 
 for w in warns:
     print(f"WARN {w}")

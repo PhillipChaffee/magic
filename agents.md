@@ -30,4 +30,4 @@ this file contains repository-only guidance.
 ## Repository tooling
 
 - Issues: GitHub Issues through `gh`.
-- Domain docs: `CONTEXT.md` and `docs/adr/`.
+- Domain docs: `CONTEXT.md`.

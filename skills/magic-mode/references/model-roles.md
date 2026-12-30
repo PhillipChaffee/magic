@@ -1,6 +1,6 @@
 # Model roles
 
-The kit pins no models (ADR-0001). magic skills never name a model. They name a **role**, and the role resolves to a model when the subagent is spawned:
+The kit pins no models. magic skills never name a model. They name a **role**, and the role resolves to a model when the subagent is spawned:
 
 1. Take the role's line in the consumer's `magic-models` role file, or the role's default tier below when it has no line. The file is an always-applied rule, so look for its lines in your context first. Only when they are not there, read the file at the path given under [The role file](#the-role-file).
 2. If that value is a tier name, take the tier's own line in the role file, then the matching preset in `~/.agents/models.json`, which the kit's installer writes.

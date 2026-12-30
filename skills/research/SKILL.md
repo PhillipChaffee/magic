@@ -22,7 +22,7 @@ hand-answer a broad investigation that deserves the full pipeline.
 Subagents run in isolated contexts and do not see this conversation. Every prompt must restate
 the goal, relevant context, sources, constraints, and expected output.
 
-The kit pins no models (ADR-0001). Set `model` on every spawn from the seat's line in the
+The kit pins no models. Set `model` on every spawn from the seat's line in the
 `magic-models` role file (see [model roles](../magic-mode/references/model-roles.md)):
 
 - `researcher-lite`, and collectors that only look things up: the `bulk reading` line.
