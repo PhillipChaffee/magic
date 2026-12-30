@@ -15,6 +15,9 @@ Every subagent that a skill starts now runs on a model you chose in
 - `/research` and `/subagent-driven-development` give every seat a role. Their
   "deep-thinking tier" and "most capable model" wording is gone
 - `model-roles.md` has a table that picks a role by kind of work
+- The `/why` source-control investigator lists every doc's title before it
+  reports that no written reason exists. It finds decision notes that use other
+  words than the code
 - The validator fails when the two role lists disagree or a skill names an
   unknown role
 

@@ -40,12 +40,15 @@ git log <old>..<new> -p -- <file>
 Look for out-of-band docs:
 
 ```bash
-# Written design decisions
-rg -l -i 'architecture.decision' --glob '*.md'
-
 # TODOs and FIXMEs near the target
 rg -n -C2 '(TODO|FIXME|HACK|XXX|NOTE)' <target_file>
 
 # Related tests
-rg -l '<symbol>' --glob '*test*'
+rg -l '<symbol>' --glob '*test*' .
+```
+
+Before you report that no written reason exists, list every doc's title and open each one that could cover the target. A decision note often uses other words than the code does, so a search for the symbol misses it.
+
+```bash
+rg -m 1 '^# ' --glob '*.md' .
 ```

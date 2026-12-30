@@ -154,6 +154,8 @@ session's model, often the most capable and most expensive one.
 | Scoped re-reviewer | the `swarm workers` line |
 | Final whole-branch reviewer | the `judgment and prose` line |
 
+When a task fits two implementer rows, take the lower one.
+
 **Escalation.** Fix rounds 4-5, and a BLOCKED report that needs more
 reasoning, move the implementer one row down this table. If that row resolves
 to the same model, take the next implementer row that differs. If none does,
