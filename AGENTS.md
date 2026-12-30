@@ -22,6 +22,15 @@ this file contains repository-only guidance.
 - In `skills/`, `rules/`, `agents/`, and `agents.kit.md`, use that file's neutral terms. When a change needs a harness-specific mechanism, add a harness adapter row with an equivalent or a stated fallback for every listed harness.
 - Never make a feature, script, test, or eval depend on one harness's CLI, built-in feature, or file layout. Put per-harness code behind an adapter that covers every listed harness.
 
+## Subagents and models
+
+Users choose their subagent models in `/setup-magic`. Every step in a skill or agent that starts a subagent uses that choice:
+
+- Write the model into the step that starts the subagent: "with `model` set from the `<role>` line in the `magic-models` role file (see [model roles](../magic-mode/references/model-roles.md))". Naming only the role often fails: agents then pass no model.
+- Pick the role from the "By kind of work" table in `skills/magic-mode/references/model-roles.md`. Never write a model name or a capability level such as "the most capable model".
+- Add a role only when no row in that table fits, or when users need to set this subagent's model apart from the others. Add it to the Roles table there and, with the same default tier, to the template in step 5 of `skills/setup-magic/SKILL.md`. Tell users in `CHANGELOG.md` to rerun `/setup-magic`.
+- Run the skill once and check the model on each subagent call. `./scripts/validate.sh` catches a misspelled role and lists that disagree, but not a step that names no role.
+
 ## Tests
 
 - Never add a test or validator check that asserts on the wording of a Markdown file. A prose change to skills, rules, agents, or docs ships with no new test.
