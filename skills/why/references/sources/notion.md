@@ -4,7 +4,7 @@
 
 - PRDs (product requirement documents)
 - Technical specs and RFCs
-- Architectural decision records (ADRs)
+- Written design decisions
 - Meeting notes from design reviews
 - Team pages with domain context
 - Postmortems from incidents
@@ -34,7 +34,7 @@ Use the Notion MCP.
 - An "Alternatives considered" or "Rejected approaches" section
 - A postmortem that names the target code as the fix for a specific incident
 - Meeting notes that record "we decided X because Y" and tie to the same author/date range as the PR
-- An ADR template filled out non-trivially (status, context, decision, consequences)
+- A decision template filled out non-trivially (status, context, decision, consequences)
 
 ## Common pitfalls
 

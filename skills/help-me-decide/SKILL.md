@@ -41,9 +41,9 @@ List every open question or finding. Give each a short stable id that survives i
 
 Establish what is true from the real artifact, not from memory or an earlier report. Expect this step to correct things said earlier. Those corrections go on the page. A new problem found while checking becomes its own item with a new id, sorted like the rest. A small one that an existing decision already covers goes on that card instead, and each option there says whether it fixes it.
 
-**Product mode.** Run the app, read the code, record it. When evidence gathering is more than a few tool calls, give it to a read-only subagent. The brief says three things. Leave the repo untouched. Record what actually happens. If a claim does not reproduce, say so instead of staging it. With no subagent tool, gather the evidence yourself under the same three rules and say so in the handover.
+**Product mode.** Run the app, read the code, record it. When evidence gathering is more than a few tool calls, give it to a read-only subagent, with `model` set from the `swarm workers` line in the `magic-models` role file (see [model roles](../magic-mode/references/model-roles.md)). The brief says three things. Leave the repo untouched. Record what actually happens. If a claim does not reproduce, say so instead of staging it. With no subagent tool, gather the evidence yourself under the same three rules and say so in the handover.
 
-**Findings mode.** Check each finding with a different agent from the one that produced it. If another agent wrote the findings, you can check them. If you wrote them, spawn a subagent. With no subagent tool, check them yourself from the code and say on the page that the check was not independent. Give the checker the code and the claim, not the reviewer's conclusion. Each finding comes back `confirmed`, `adjusted` (true, but the remedy changes) or `rejected`. Reviewers do not build anything, so check every claim that a change is "neutral" or "behaviour-preserving" by running the tests that pin the behaviour.
+**Findings mode.** Check each finding with a different agent from the one that produced it. If another agent wrote the findings, you can check them. If you wrote them, spawn a subagent, with `model` set from the `swarm workers` line in the `magic-models` role file. With no subagent tool, check them yourself from the code and say on the page that the check was not independent. Give the checker the code and the claim, not the reviewer's conclusion. Each finding comes back `confirmed`, `adjusted` (true, but the remedy changes) or `rejected`. Reviewers do not build anything, so check every claim that a change is "neutral" or "behaviour-preserving" by running the tests that pin the behaviour.
 
 ### 3. Triage
 
@@ -149,7 +149,7 @@ Then stop. Change nothing until the picks come back.
 1. Parse it by id. If a line is missing or ambiguous, ask about that one only.
 2. Name the items that need no work ("keep", "leave it", "reject") in one line.
 3. Write the picks to a short decisions file that subagents can read, with the consequences each pick implies spelled out.
-4. Implement each remaining item as its own change with its own tests, in parallel where files do not overlap. In findings mode, order accepted items by dependency into packages that touch disjoint files.
+4. Implement each remaining item as its own change with its own tests, in parallel where files do not overlap. In findings mode, order accepted items by dependency into packages that touch disjoint files. When a subagent implements an item, pick its role by kind of work in [model roles](../magic-mode/references/model-roles.md) and set `model` from that role's line.
 5. Keep bug fixes in their own commits, apart from structural changes, each with a test seen failing first.
 6. For a refactor, state up front what must not change (the behaviour tests) and check it after every step.
 7. Where the decision was visual, record the result again and show it.

@@ -41,7 +41,7 @@ A step list under `skills/magic-mode/playbooks/` that `/magic-mode` matches a ta
 One of the 25 `principle-*` skills, each a single engineering rule that `magic-mode` indexes and cites by name. _Avoid_: guideline, value
 
 **Role**:
-A named model slot a magic skill spawns a subagent on (`judgment and prose`, `arena runners`, ...), resolved through the consumer's `magic-models` role file and then the kit's fast/main/deep tiers; defined in `skills/magic-mode/references/model-roles.md`. _Avoid_: model slug, preset
+A named model slot a magic skill spawns a subagent on (`judgment and prose`, `arena runners`, ...), resolved through the consumer's `magic-models` role file and then the fast/main/deep tiers, which the same file defines; described in `skills/magic-mode/references/model-roles.md`. _Avoid_: model slug, preset
 
 **Forge operation**:
 A named action on the code host (open PR, list checks, reply to thread, ...) that a magic playbook asks for and the repo's `docs/agents/issue-tracker.md` maps to a command; defined in `skills/magic-mode/references/forge-operations.md`. _Avoid_: gh command, API call

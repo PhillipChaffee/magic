@@ -3,9 +3,8 @@ connection-type: internal
 description: >-
   Mid-tier researcher for one subtask of a research investigation. Use for
   moderate-reasoning work: tracing data flows, summarizing how a subsystem works,
-  gathering and reconciling information across several sources. The deep-thinking
-  tier, when configured, is reserved for researcher-deep. Reads the codebase, the
-  web, and MCP tools; never edits files.
+  gathering and reconciling information across several sources. Reads the codebase,
+  the web, and MCP tools; never edits files.
 enabled: true
 id: researcher-mid
 name: researcher-mid

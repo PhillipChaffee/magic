@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 
 if command -v python3 >/dev/null 2>&1; then
 	python3 - <<'PY'
+import difflib
 import re
 import sys
 from pathlib import Path
@@ -116,6 +117,54 @@ if suggest.exists():
     for name in sorted(rows - expected):
         fail(f"skills/magic-suggest/SKILL.md: table row /{name} matches no skill")
 
+# 1d. The role table in model-roles.md and the template that /setup-magic
+# writes list the same model roles and defaults, and every role a skill or
+# agent names is in the table. A name counts as a role when it is a line in
+# the `magic-models` file, a row of the kind-of-work table, or a near miss of
+# a known role; any other code span is prose. A role in the table but not in
+# the template counts as retired, so a setup rerun would delete the user's
+# line for it.
+TIERS = {"fast", "main", "deep"}
+ROLE_ROW = re.compile(r"^\| `([^`]+)` \|.*\| `([^`]+)` \|$", re.M)
+ROLE_TEMPLATE = re.compile(r"```text\n(# magic model configuration.*?)```", re.S)
+WORK_ROW = re.compile(r"^\| [^`|]+ \| `([^`]+)` \|$", re.M)
+ROLE_REF = re.compile(r"`([^`]+)`\s+line\s+in\s+the\s+`magic-models`")
+CODE_SPAN = re.compile(r"`([^`]+)`")
+CODE_FENCE = re.compile(r"^\s*```.*?^\s*```", re.M | re.S)
+role_doc = Path("skills/magic-mode/references/model-roles.md")
+if role_doc.exists():
+    role_table = dict(ROLE_ROW.findall(role_doc.read_text()))
+    for role, default in sorted(role_table.items()):
+        if not set(default.split(", ")) <= TIERS:
+            fail(f"{role_doc}: model role '{role}' has default '{default}', which is not a tier")
+    setup = Path("skills/setup-magic/SKILL.md")
+    if setup.exists():
+        block = ROLE_TEMPLATE.search(setup.read_text())
+        lines = [line for line in (block[1] if block else "").splitlines() if ": " in line and not line.startswith("#")]
+        template = dict(line.split(": ", 1) for line in lines)
+        for tier in sorted(TIERS - template.keys()):
+            fail(f"{setup}: template has no line for model tier '{tier}'")
+        template = {role: value for role, value in template.items() if role not in TIERS}
+        for role in sorted(role_table.keys() - template.keys()):
+            fail(f"{setup}: template has no line for model role '{role}'")
+        for role in sorted(template.keys() - role_table.keys()):
+            fail(f"{setup}: template line names unknown model role '{role}'")
+        for role in sorted(role_table.keys() & template.keys()):
+            if template[role] != role_table[role]:
+                fail(f"{setup}: model role '{role}' defaults to '{template[role]}', model-roles.md says '{role_table[role]}'")
+    role_files = sorted(Path("skills").rglob("*.md"))
+    role_files += sorted(agents_dir.glob("*/agent.md")) if agents_dir.is_dir() else []
+    for md in role_files:
+        text = CODE_FENCE.sub("", md.read_text())
+        named = {" ".join(ref.split()) for ref in ROLE_REF.findall(text)}
+        if md == role_doc:
+            named |= set(WORK_ROW.findall(text))
+        for span in {" ".join(span.split()) for span in CODE_SPAN.findall(text)}:
+            if difflib.get_close_matches(span, role_table, 1, 0.85):
+                named.add(span)
+        for role in sorted(named - role_table.keys() - TIERS):
+            fail(f"{md}: names unknown model role '{role}'")
+
 # 2. Agent frontmatter contract
 for d in agents:
     rel = f"agents/{d.name}/agent.md"
@@ -193,7 +242,7 @@ MAPPING_DOCS = {
     "skills/magic-mode/references/model-roles.md",
     "skills/magic-mode/references/forge-operations.md",
 }
-# ADR-0001 and ADR-0007 guard: no vendor model slug, Cursor subagent
+# Neutrality guard: no vendor model slug, Cursor subagent
 # field, or forge CLI in kit skills and agents.
 BANNED = re.compile(
     r"\b(?:grok|composer|gpt|gemini)-[0-9]|\bclaude-[a-z]+-[0-9]|"
@@ -246,7 +295,7 @@ for md in md_files:
     # 6. No vendor model, Cursor field, or forge CLI in kit content
     if rel not in MAPPING_DOCS:
         for hit in sorted(set(BANNED.findall(text))):
-            fail(f"{rel}: harness-, model-, or forge-specific term {hit!r} (ADR-0001, ADR-0007)")
+            fail(f"{rel}: harness-, model-, or forge-specific term {hit!r}")
 
 for w in warns:
     print(f"WARN {w}")

@@ -26,19 +26,19 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `magic-models` role file (see [`model-roles.md`](../magic-mode/references/model-roles.md)) means `/setup-magic` hasn't run for this user, so every role uses its default model.
+- No `magic-models` role file (see [`model-roles.md`](../magic-mode/references/model-roles.md)) means `/setup-magic` hasn't run for this user, so subagents run on the tier models the installer recorded in `~/.agents/models.json`, or on the chat's own model when there are none.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
 When the model rule is missing and it matters, ask whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
 
 - Now: give them `/setup-magic` to type, and answer their question too.
-- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-magic`.
+- Later: answer their question, and add one line saying which models subagents run on until they run `/setup-magic`.
 
 ## Get set up
 
 1. Clone `https://github.com/PhillipChaffee/magic.git` and run `./scripts/install.sh --target agents`, per its [README](../../README.md).
-2. Run [`/setup-magic`](../setup-magic/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
+2. Run [`/setup-magic`](../setup-magic/SKILL.md). It asks for a model for each tier (`fast`, `main`, and `deep`) and a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/magic-mode`, a goal, and a check that can pass or fail.
 
 A plugin install adds the kit's rules to every session. It loads no skill on its own except the principles, and `/clean-code` and `/make-pr-easy-to-review` on a PR. The kit's `suggest-skills` rule has the agent name the skills that fit, **magic-suggest** holds the full table, and running them is left to the user. The [README](../../README.md) and [guide page 1](../../docs/magic-guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).

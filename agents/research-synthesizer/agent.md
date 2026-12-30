@@ -2,9 +2,8 @@
 connection-type: internal
 description: >-
   Merges the outputs of multiple researcher subagents into one curated, deduplicated
-  summary with citations preserved. On a configured deep-thinking tier, may run
-  thinking-only when large, conflicting, or high-stakes researcher outputs need
-  deeper judgment. Use as the final synthesis step of the research Tier 3 pipeline.
+  summary with citations preserved. Use as the final synthesis step of the research Tier 3
+  pipeline.
 enabled: true
 id: research-synthesizer
 name: research-synthesizer

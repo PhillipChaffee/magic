@@ -10,7 +10,7 @@ name: how
 
 Explore the codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.
 
-Every spawn is a read-only general-purpose subagent. Explorers use the `how explorer` line in the `magic-models` role file (default `main`, see `model-roles.md`), and every explainer uses the `how explainer` line (default `deep`). Set `model` to that line's value, or to the default if the role file or the line is missing. Leave `model` unset when the value is `auto` or `inherit-parent`. If the harness rejects the resolved model, fall back to the role's default tier and say so. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
+Every spawn is a read-only general-purpose subagent. Explorers use the `how explorer` line in the `magic-models` role file (default tier `main`), and every explainer uses the `how explainer` line (default tier `deep`). Resolve the line per [model roles](../magic-mode/references/model-roles.md) and set `model` to the result, never to a tier name. Leave `model` unset when it resolves to `auto` or `inherit-parent`. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
 
 ## 1. Assess complexity
 

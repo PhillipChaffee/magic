@@ -22,9 +22,9 @@ List the ten newest transcripts, subagent transcripts included, in the layout th
 
 One message, three subagent spawns, each general-purpose and read-write. Reviewers need MCP access to look up the tickets, chat threads, and observability traces the transcript references, and read-only types drop MCP access in some harnesses, so a subagent that needs MCP tools is read-write with edits forbidden in the brief.
 
-Each reviewer and the synthesizer name a role line in the `magic-models` role file (see `model-roles.md`) and a default. Set `model` to that line's value, or to the default if the role file or the line is missing. Leave `model` unset when the value is `auto` or `inherit-parent`. If the harness rejects the resolved model, fall back to the role's default tier and say so. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
+Each reviewer and the synthesizer name a role line in the `magic-models` role file and a default tier. Resolve the line per [model roles](../magic-mode/references/model-roles.md) and set `model` to the result, never to a tier name. Leave `model` unset when it resolves to `auto` or `inherit-parent`. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **magic-mode** skill.
 
-| Lens | Role line | Default `model` | Prompt template |
+| Lens | Role line | Default tier | Prompt template |
 | --- | --- | --- | --- |
 | Judgment | `reflect judgment, divergent, synthesizer` | `deep` | `references/judgment-reviewer.md` |
 | Tooling | `reflect tooling` | `main` | `references/tooling-reviewer.md` |
@@ -34,7 +34,7 @@ Pass each template verbatim, substituting the transcript path or digest where ma
 
 ## 3. Synthesize
 
-One subagent spawn, general-purpose, `model` from the `reflect judgment, divergent, synthesizer` line (default `deep`), read-write. It spot-verifies citations through MCP, and read-only types drop MCP access in some harnesses. Pass `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. It returns an Accepted / Rejected / Backlog list.
+One subagent spawn, general-purpose, `model` from the `reflect judgment, divergent, synthesizer` line (default tier `deep`), read-write. It spot-verifies citations through MCP, and read-only types drop MCP access in some harnesses. Pass `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. It returns an Accepted / Rejected / Backlog list.
 
 ## 4. Structural enforcement check
 

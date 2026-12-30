@@ -29,7 +29,7 @@ Usage: scripts/install.sh [flags]
   --help            This text
 
 Safety: never touches any un-managed file in the target home. The kit pins no
-models (docs/adr/0001): the installer asks for your fast/main/deep choices and
+models: the installer asks for your fast/main/deep choices and
 writes a consumer-local models.json beside the installed kit.
 USAGE
 }
@@ -135,7 +135,7 @@ write_models_config() {
 		echo "models: not interactive — skipping tier prompt (configure your harness manually)"
 		return 0
 	fi
-	echo "Choose your harness's model for each tier (the kit pins none — ADR-0001)."
+	echo "Choose your harness's model for each tier (the kit pins none)."
 	read -rp "fast subagent model: " fast
 	read -rp "main subagent model: " main
 	read -rp "deep model (optional, blank = same as main): " deep
