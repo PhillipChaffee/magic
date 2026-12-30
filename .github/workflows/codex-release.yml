@@ -1,0 +1,73 @@
+name: Attach Codex plugin
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency: codex-release-${{ github.event.release.id }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate the released kit
+        run: |
+          ./scripts/validate.sh
+          python3 -m unittest discover -s tests
+          node --test tests/*.test.mjs
+      - name: Build the Codex ZIP from the release commit
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: python3 packaging/build.py --release-tag="$TAG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: codex-package
+          path: dists/magic-*.zip
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  # Only the job that attaches an already-built ZIP can write to the repository.
+  attach:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: codex-package
+          path: dist
+      - name: Attach the ZIP to the published release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          files=(dist/magic-*.zip)
+          if [[ ${#files[@]} != 1 || ! -f "${files[0]}" ]]; then
+            echo "::error::Expected one Codex plugin ZIP"
+            exit 1
+          fi
+          zip=${files[0]}
+          name=${zip##*/}
+          assets=$(gh release view --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' -- "$TAG")
+          if grep -Fxq -- "$name" <<< "$assets"; then
+            gh release download --repo "$GITHUB_REPOSITORY" --pattern "$name" --output previous.zip -- "$TAG"
+            if ! cmp -s "$zip" previous.zip; then
+              echo "::error::A different $name is already attached. Leaving it unchanged."
+              exit 1
+            fi
+            echo "Release already contains this ZIP."
+          else
+            gh release upload --repo "$GITHUB_REPOSITORY" -- "$TAG" "$zip"
+          fi
