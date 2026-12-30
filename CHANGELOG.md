@@ -7,7 +7,8 @@ Every subagent that a skill starts now runs on a model you chose in
 
 - The role file now defines the tiers with `fast:`, `main:`, and `deep:` lines.
   Before, a plugin install had no meaning for a tier name, so an agent could
-  guess a model. A tier with no line now means the chat's own model
+  guess a model. A tier with no line now means the installer's saved choice, or
+  the chat's own model when there is none
 - Three new roles: `bulk reading` and `investigation` default to `main`, and
   `mechanical edits` defaults to `fast`
 - Each skill now tells the agent to set `model` from the role's line. Naming a
@@ -18,6 +19,8 @@ Every subagent that a skill starts now runs on a model you chose in
 - The `/why` source-control investigator lists every doc's title before it
   reports that no written reason exists. It finds decision notes that use other
   words than the code
+- `/arena` uses a judge from the parent chat's own provider when no other
+  provider's model can run, and says so. Before, the judge was often skipped
 - The validator fails when the two role lists disagree or a skill names an
   unknown role
 

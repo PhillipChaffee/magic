@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 
 if command -v python3 >/dev/null 2>&1; then
 	python3 - <<'PY'
+import difflib
 import re
 import sys
 from pathlib import Path
@@ -118,12 +119,18 @@ if suggest.exists():
 
 # 1d. The role table in model-roles.md and the template that /setup-magic
 # writes list the same model roles and defaults, and every role a skill or
-# agent names is in the table. A role in the table but not in the template
-# counts as retired, so a setup rerun would delete the user's line for it.
+# agent names is in the table. A name counts as a role when it is a line in
+# the `magic-models` file, a row of the kind-of-work table, or a near miss of
+# a known role; any other code span is prose. A role in the table but not in
+# the template counts as retired, so a setup rerun would delete the user's
+# line for it.
 TIERS = {"fast", "main", "deep"}
 ROLE_ROW = re.compile(r"^\| `([^`]+)` \|.*\| `([^`]+)` \|$", re.M)
 ROLE_TEMPLATE = re.compile(r"```text\n(# magic model configuration.*?)```", re.S)
-ROLE_REF = re.compile(r"`([a-z][a-z,\s-]*)`\s+line\b|\bon\s+the\s+`([a-z][a-z,\s-]*)`\s+role\b")
+WORK_ROW = re.compile(r"^\| [^`|]+ \| `([^`]+)` \|$", re.M)
+ROLE_REF = re.compile(r"`([^`]+)`\s+line\s+in\s+the\s+`magic-models`")
+CODE_SPAN = re.compile(r"`([^`]+)`")
+CODE_FENCE = re.compile(r"^\s*```.*?^\s*```", re.M | re.S)
 role_doc = Path("skills/magic-mode/references/model-roles.md")
 if role_doc.exists():
     role_table = dict(ROLE_ROW.findall(role_doc.read_text()))
@@ -148,7 +155,13 @@ if role_doc.exists():
     role_files = sorted(Path("skills").rglob("*.md"))
     role_files += sorted(agents_dir.glob("*/agent.md")) if agents_dir.is_dir() else []
     for md in role_files:
-        named = {" ".join((line_ref or role_ref).split()) for line_ref, role_ref in ROLE_REF.findall(md.read_text())}
+        text = CODE_FENCE.sub("", md.read_text())
+        named = {" ".join(ref.split()) for ref in ROLE_REF.findall(text)}
+        if md == role_doc:
+            named |= set(WORK_ROW.findall(text))
+        for span in {" ".join(span.split()) for span in CODE_SPAN.findall(text)}:
+            if difflib.get_close_matches(span, role_table, 1, 0.85):
+                named.add(span)
         for role in sorted(named - role_table.keys() - TIERS):
             fail(f"{md}: names unknown model role '{role}'")
 

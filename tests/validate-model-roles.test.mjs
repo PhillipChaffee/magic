@@ -31,11 +31,28 @@ for (const [title, rel, body] of [
 	["wrapped across a line", "skills/sample/references/x.md", "Run it on the\n`how explorr` role.\n"],
 	["in a skill the other checks skip", "skills/subagent-driven-development/SKILL.md", "Run it on the `how explorr` role.\n"],
 	["in an agent", "agents/sample/agent.md", "Run it on the `how explorr` role.\n"],
+	["in a table cell", "skills/sample/SKILL.md", "| Reader | `how explorr` | `main` |\n"],
+	["after a code fence", "skills/sample/SKILL.md", "```bash\necho `date`\n```\n\nIt reads `how explorr`.\n"],
 ]) {
 	test(`validate.sh fails an unknown role named ${title}`, () => {
 		assert.deepEqual(roleFailures(kit({ [rel]: body })), [`FAIL ${rel}: names unknown model role 'how explorr'`]);
 	});
 }
+
+test("validate.sh fails a role that no list defines", () => {
+	const body = "Set `model` from the `translator` line in the\n`magic-models` role file.\n";
+	assert.deepEqual(roleFailures(kit({ "skills/sample/SKILL.md": body })), ["FAIL skills/sample/SKILL.md: names unknown model role 'translator'"]);
+});
+
+test("validate.sh fails an unknown role in the kind-of-work table", () => {
+	const work = "\n| Kind of work | Role |\n| --- | --- |\n| Translation | `translator` |\n";
+	assert.deepEqual(roleFailures(kit({ [TABLE]: table(ROLES) + work })), [`FAIL ${TABLE}: names unknown model role 'translator'`]);
+});
+
+test("validate.sh accepts prose that names some other line or role", () => {
+	const body = "Edit the `description` line. Sign in on the `admin` role. A task with a `complete` line is done.\n";
+	assert.deepEqual(roleFailures(kit({ "skills/sample/SKILL.md": body })), []);
+});
 
 test("validate.sh fails a setup template with no line for a tier", () => {
 	const files = kit({ [SETUP]: template(ROLES).replace("deep: c\n", "") });

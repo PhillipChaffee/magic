@@ -144,7 +144,7 @@ Follow the five-step RED-GREEN-REFACTOR loop for every new or edited rule:
 - [ ] **Step 2 — RED (Baseline Without Rule):** Run a fresh subagent, with `model` set to the one that will follow the rule when you know it, otherwise from the `swarm workers` line in the `magic-models` role file (see [model roles](../magic-mode/references/model-roles.md)), on a realistic task **without** the rule present (combining 3+ pressures: time deadline, authority override, sunk cost, or "keep it simple").
   - If the subagent already complies without the rule $\to$ **STOP and delete the rule** (it is a no-op).
   - If the subagent violates the invariant $\to$ record the exact choice and rationalizations verbatim.
-- [ ] **Step 3 — GREEN (Write Minimal Rule & Verify):** Author the rule under the word budget with sorted frontmatter (`alwaysApply`, `description`) and zero nuance loopholes. Re-run the subagent **with** the rule loaded under the same pressures and confirm compliance.
+- [ ] **Step 3 — GREEN (Write Minimal Rule & Verify):** Author the rule under the word budget with sorted frontmatter (`alwaysApply`, `description`) and zero nuance loopholes. Re-run the subagent on the same model **with** the rule loaded under the same pressures and confirm compliance.
 - [ ] **Step 4 — REFACTOR (Close Loopholes):** If the subagent invents a new rationalization or hybrid workaround, add an explicit counter in `## Never` or narrow `## Exceptions` to an observable predicate, then re-test.
 - [ ] **Step 5 — Validate Kit Contract:** Run `./scripts/validate.sh` (plus `markdownlint-cli2` and `typos`) and confirm 0 errors and 0 frontmatter sort warnings.
 

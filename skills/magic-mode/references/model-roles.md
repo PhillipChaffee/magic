@@ -46,7 +46,10 @@ When a skill or playbook does not name a role for a spawn, pick one here and set
 | Lookup, transcript or log mining, event watching | `bulk reading` |
 | Tracing or reconciling across files or sources | `investigation` |
 | Small edit with a complete spec | `mechanical edits` |
-| Feature, refactor, bug, perf, or hillclimb code | That playbook's role |
+| Feature or refactor code | `feature, refactoring` |
+| Bug-fix code | `bug-fix` |
+| Performance-fix code | `perf-issue` |
+| One attempt at moving a metric | `hillclimb` |
 | Cross-cutting design, concurrency, subtle algorithms | `hardest tasks` |
 | Planning, triage, review of intent, prose, synthesis | `judgment and prose` |
 | Verifying, running, or gathering evidence | `swarm workers` |
@@ -58,7 +61,7 @@ A skill ported from upstream may still write a Cursor model slug. If a skill nam
 
 ## Reasoning level and speed
 
-Where the harness exposes a reasoning-effort setting, the ladder is `max` > `xhigh` > `high` > `medium` > `low`. The role file's `# budget` line sets every role's starting level. The default budget is `large`, which is `xhigh`. Before each spawn, start from the role's level, raise it one step for the hardest or subtlest work, lower it one step for judgment and two or more for routine work. Where the harness exposes a fast speed variant, use it only when the job is urgent (CI or trunk is red, or a person is blocked on the result right now). Verification stays on the `swarm workers` role at its configured level and speed. Where the harness exposes neither setting, ignore this section.
+Where the harness exposes a reasoning-effort setting, the ladder is `max` > `xhigh` > `high` > `medium` > `low`. The role file's `# budget` line sets every role's starting level. The default budget is `large`, which is `xhigh`. Before each spawn, start from the role's level, raise it one step for the hardest or subtlest work, lower it one step for judgment and two or more for routine work. Where the harness exposes a fast speed variant, use it only when the job is urgent (CI or trunk is red, or a person is blocked on the result right now). Verification stays at its role's configured level and speed. Where the harness exposes neither setting, ignore this section.
 
 ## The role file
 

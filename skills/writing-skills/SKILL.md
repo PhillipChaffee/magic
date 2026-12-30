@@ -287,7 +287,7 @@ This is "watch the test fail" - you must see what agents naturally do before wri
 
 Write skill that addresses those specific rationalizations. Don't add extra content for hypothetical cases.
 
-Run same scenarios WITH skill. Agent should now comply.
+Run same scenarios WITH skill, on the same model as the baseline. Agent should now comply.
 
 ### REFACTOR: Close Loopholes
 
