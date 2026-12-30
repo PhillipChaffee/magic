@@ -1,0 +1,19 @@
+{
+  "version": "0.2.1",
+  "onboardingSkill": "./skills/magic-help/SKILL.md",
+  "review": {
+    "prompts": [
+      "Which magic playbook would help me investigate a flaky test? Explain the first check without changing any files.",
+      "Use magic-mode to reproduce this failing test, fix the cause, and show the before and after results. Keep the changes local.",
+      "Trace how this repository handles a canceled request. Cite the relevant files and flag anything you can't verify.",
+      "Review this diff for a regression and propose a test that would catch it. Leave the branch unchanged.",
+      "Help me specify an invariant for a queue that must never deliver a canceled job. Explain how I could check it."
+    ],
+    "commerce": false,
+    "commerce_description": "magic does not sell products or process payments."
+  },
+  "publication": {
+    "countries": [],
+    "release_notes": "Packages 79 skills and 23 engineering playbooks for the directory. Includes the workflow guide, specialist briefs and verification scripts. Routing is opt-in. This edition runs no startup hooks."
+  }
+}

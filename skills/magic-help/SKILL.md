@@ -8,6 +8,8 @@ name: magic-help
 
 # Magic help
 
+When the user runs setup from the plugin directory, give them one read-only starting prompt, such as “Trace how this project loads configuration and cite the files.” Explain that `magic-mode` opts into routing and that the user can stop it at any time. Leave their settings and project files alone unless they request changes.
+
 Answer the user's question about magic, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a magic run spends real tokens, so let them send the prompt.
 
 A message that asks for work, such as "use magic to fix this bug", is not a help question. Read [`magic-mode`](../magic-mode/SKILL.md), do the work under it, and mention once that keeping the skill attached for the whole session keeps it on (the [harness adapter](../magic-mode/references/harness-adapter.md) names how).
@@ -36,6 +38,8 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 - Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-magic`.
 
 ## Get set up
+
+For a directory install, the user already has the skills. The directory edition has no startup hooks. Its catalog, guide, example rules and agent briefs live under `references/kit/` in this skill. For public source links, drop that prefix. Use the following setup steps only for a separate local installation.
 
 1. Clone `https://github.com/PhillipChaffee/magic.git` and run `./scripts/install.sh --target agents`, per its [README](../../README.md).
 2. Run [`/setup-magic`](../setup-magic/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.

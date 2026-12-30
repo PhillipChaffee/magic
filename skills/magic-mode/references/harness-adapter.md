@@ -4,6 +4,16 @@ magic skills are written in a neutral vocabulary. This file maps each neutral te
 
 `<kit>` means the installed kit root, `~/.agents/` in the protocol layout. A sibling skill is `<kit>/skills/<name>/skill.md` there and `skills/<name>/SKILL.md` in this repository.
 
+## Directory installs in Codex and ChatGPT
+
+The directory edition supplies skills and resources. The tables below describe local installs.
+
+- Treat `/<name>` as the matching magic skill. Use the installed skill catalog and the resource reader for each skill. Resolve a sibling link by opening that skill, then its referenced file. Follow the user's invocation choices and the host's skill permissions.
+- Find guides, agent briefs and rule examples in the `magic-help` skill under `references/kit/`. For example, `<kit>/agents/magic-agent/agent.md` is `references/kit/agents/magic-agent/agent.md` there. The directory edition has no startup hooks, registered agents or persistent rules.
+- Work in the user's selected project. Scripts are relative to their own skills. Inspect the scripts and their dependencies before running them. If the host only exposes resources, copy just the required files into a temporary directory, preserving their layout. Report missing runtimes or checks you could not run.
+- Use only authorized data and actions. When a tool or independent reviewer is unavailable, work through the relevant checks yourself and state what remains unverified. For a request to set up models on a host without persistent configuration, offer a proposed configuration.
+- In the adapted Superpowers guides, use this kit's `tdd` for test-driven development and `subagent-driven-development` for delegated plans. For inline execution, work through the plan in order and verify each step. Use the host's worktree support for isolation. At branch completion, summarize the local results and let the user choose how to deliver them.
+
 ## Subagents
 
 | Neutral term | Cursor | Claude Code | Codex | OpenCode (and `.agents` protocol consumers) | Pi |
