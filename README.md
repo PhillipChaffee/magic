@@ -30,8 +30,7 @@
 
 ## Installation
 
-- **Plugin** — Choose your tool below to install `magic` with its [rules](rules/).
-- **Manual setup** — Use `~/.agents` for all projects or `.agents/` for one. Configure rules separately.
+**Plugin** — Choose your tool to install `magic` with its [rules](rules/).
 
 <details id="claude-code">
 <summary><strong>Claude Code</strong></summary>
@@ -113,8 +112,10 @@ pi install git:github.com/PhillipChaffee/magic
 
 </details>
 
+**Manual setup** — Use `~/.agents` for all projects or `.agents/` for one. Configure rules separately.
+
 <details id="agents-directory-agents-or-agents">
-<summary><strong><code>.agents</code> Directory (<code>~/.agents</code> or <code>.agents/</code>)</strong></summary>
+<summary><strong><code>.agents</code> Directory</strong></summary>
 
 Sync `magic` non-destructively into `~/.agents` (or clone directly to `~/.agents` / `.agents/`):
 
@@ -150,6 +151,8 @@ git clone https://github.com/PhillipChaffee/magic.git && cd magic && ./scripts/i
 </details>
 
 </details>
+
+**After installation** — Run [`/setup-magic`](docs/magic-guide/01-setup.md#pick-your-models) in chat to choose subagent models and a reasoning budget. Your choices apply to new chats.
 
 <details id="opt-in-to-routing">
 <summary><strong>Opt In to Routing</strong></summary>

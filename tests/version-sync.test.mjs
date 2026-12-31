@@ -81,7 +81,7 @@ test("README.md and .gitignore document magic quote, SVG workflow diagram, secti
 		"<summary><strong>Codex</strong></summary>",
 		"<summary><strong>OpenCode</strong></summary>",
 		"<summary><strong>Pi</strong></summary>",
-		"<summary><strong><code>.agents</code> Directory (<code>~/.agents</code> or <code>.agents/</code>)</strong></summary>",
+		"<summary><strong><code>.agents</code> Directory</strong></summary>",
 		"<summary><strong><code>.agents</code> directory CLI flags &amp; per-harness behavior</strong></summary>",
 		"## Acknowledgments",
 		"docs/CATALOG.md",
