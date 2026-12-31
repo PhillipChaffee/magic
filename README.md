@@ -22,6 +22,7 @@
 - **5. Prove ([`tdd`](skills/tdd/SKILL.md), [`proof-driven-development`](skills/proof-driven-development/SKILL.md))** — The agent verifies the change and uses TDD when requested or when a bug has a simple local test. For formal proofs, it selects a verification method ([Hoare/SMT](skills/proving-with-hoare-logic/SKILL.md), [Lean 4](skills/proving-with-dependent-types/SKILL.md), [TLA+/Kani](skills/model-checking-protocols-and-code/SKILL.md), [abstract interpretation](skills/analyzing-with-abstract-interpretation/SKILL.md), [spec audit](skills/auditing-proof-specifications/SKILL.md)).
 - **6. Review ([`clean-code`](skills/clean-code/SKILL.md), [`interrogate`](skills/interrogate/SKILL.md), [`no-comments`](skills/no-comments/SKILL.md), [`unslop`](skills/unslop/SKILL.md))** — Even with routing off, `/clean-code` and `/make-pr-easy-to-review` help prepare PRs. Use `/interrogate` for an adversarial review.
 - **7. Ship ([`make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md), [`autopilot`](skills/autopilot/SKILL.md), [`shipping`](skills/magic-mode/playbooks/shipping.md))** — Use `/autopilot` to get a PR ready to merge. When you ask to ship, the Shipping playbook requires independent verification before each merge.
+- **Reflect ([`reflect`](skills/reflect/SKILL.md))** — Run this at the end of a task to turn lessons from the session into suggested skill edits. You choose which ones to apply.
 - **First-time walkthrough:** [The magic guide (`docs/magic-guide/README.md`)](docs/magic-guide/README.md) · **Full catalog:** [Catalog reference (`docs/CATALOG.md`)](docs/CATALOG.md) · **Configure model roles:** [`/setup-magic`](skills/setup-magic/SKILL.md) · **Ask what to run:** [`/magic-help`](skills/magic-help/SKILL.md)
 
 ## Installation
@@ -172,6 +173,112 @@ On Claude Code, set the variable in the `env` block of `settings.json`:
 Without any of these, the agent names the skills that fit at the end of its reply and does not run them. It stops to ask only when a suggestion would change its next step. Two kinds of skill still run on their own. The principles apply whenever their situation comes up. `/clean-code` and `/make-pr-easy-to-review` run on any task that opens or updates a PR.
 
 </details>
+
+## Catalog
+
+Try a skill in chat, even with routing off. Ask [`/magic-help`](skills/magic-help/SKILL.md) for a prompt that fits your task.
+
+- **What did I miss?** [`/ketchup`](skills/ketchup/SKILL.md) recaps this chat. [`/recall`](skills/recall/SKILL.md) follows a topic across chats and PRs.
+- **Can I review five decisions at once?** [`/help-me-decide`](skills/help-me-decide/SKILL.md) puts the options on one page.
+- **Can I audit an overnight run?** [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) logs decisions and links to evidence as the agent works.
+- **Can we try both designs?** [`/arena`](skills/arena/SKILL.md) compares alternatives and combines the best parts.
+- **What could this rename break?** [`/blast-radius`](skills/blast-radius/SKILL.md) tests how the change affects code outside the diff.
+- **Is checkout really 30% faster?** [`/benchmark-checklist`](skills/benchmark-checklist/SKILL.md) checks for noise, errors, and skipped work.
+- **Can a canceled order still ship?** [`/statechart`](skills/statechart/SKILL.md) diagrams the order flow and shows how that could happen.
+- **Can you animate this lesson?** [`/manim-teaching-video`](skills/manim-teaching-video/SKILL.md) renders a narrated video with Manim.
+- **Can I create my own skills?** [`/writing-skills`](skills/writing-skills/SKILL.md) writes or revises a skill and tests whether agents follow it.
+- **Do agents keep making the same mistake?** [`/correct`](skills/correct/SKILL.md) changes your code or adds a check to catch it.
+- **What can we learn from this session?** [`/reflect`](skills/reflect/SKILL.md) proposes changes to existing skills for your approval.
+
+### Browse the kit
+
+<details>
+<summary><strong>54 task skills</strong> · Find the right command</summary>
+
+- **Setup and routing** [`/setup-magic`](skills/setup-magic/SKILL.md) · [`/magic-help`](skills/magic-help/SKILL.md) · [`/magic-suggest`](skills/magic-suggest/SKILL.md) · [`/using-magic`](skills/using-magic/SKILL.md) · [`/magic-mode`](skills/magic-mode/SKILL.md)
+- **Clarify a request** [`/in-your-own-words`](skills/in-your-own-words/SKILL.md) · [`/sharpen`](skills/sharpen/SKILL.md)
+- **Catch up** [`/ketchup`](skills/ketchup/SKILL.md) · [`/ketchup-video`](skills/ketchup-video/SKILL.md) · [`/recall`](skills/recall/SKILL.md)
+- **Review decisions** [`/help-me-decide`](skills/help-me-decide/SKILL.md)
+- **Understand code** [`/how`](skills/how/SKILL.md) · [`/why`](skills/why/SKILL.md) · [`/teach`](skills/teach/SKILL.md)
+- **Research a question** [`/research`](skills/research/SKILL.md) · [`/research-summary`](skills/research-summary/SKILL.md)
+- **Design and plan** [`/architect`](skills/architect/SKILL.md) · [`/writing-plans`](skills/writing-plans/SKILL.md)
+- **Delegate work** [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md) · [`/arena`](skills/arena/SKILL.md) · [`/swarm`](skills/swarm/SKILL.md)
+- **Run a custom workflow** [`/figure-it-out`](skills/figure-it-out/SKILL.md)
+- **Keep a decision log** [`/show-me-your-work`](skills/show-me-your-work/SKILL.md)
+- **Review a change** [`/interrogate`](skills/interrogate/SKILL.md) · [`/blast-radius`](skills/blast-radius/SKILL.md) · [`/thermo-nuclear-code-quality-review`](skills/thermo-nuclear-code-quality-review/SKILL.md)
+- **Fix a bug test-first** [`/tdd`](skills/tdd/SKILL.md)
+- **Verify a speedup** [`/benchmark-checklist`](skills/benchmark-checklist/SKILL.md)
+- **Test a running app** [`/create-verification-skill`](skills/create-verification-skill/SKILL.md) · [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)
+- **Choose a proof method** [`/proof-driven-development`](skills/proof-driven-development/SKILL.md)
+- **Check a model** [`/model-checking-protocols-and-code`](skills/model-checking-protocols-and-code/SKILL.md) · [`/statechart`](skills/statechart/SKILL.md)
+- **Prove a property** [`/proving-with-hoare-logic`](skills/proving-with-hoare-logic/SKILL.md) · [`/proving-with-dependent-types`](skills/proving-with-dependent-types/SKILL.md)
+- **Check for runtime errors** [`/analyzing-with-abstract-interpretation`](skills/analyzing-with-abstract-interpretation/SKILL.md)
+- **Audit a proof** [`/auditing-proof-specifications`](skills/auditing-proof-specifications/SKILL.md)
+- **Save formal checks** [`/create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) · [`/maintain-formal-verification-skill`](skills/maintain-formal-verification-skill/SKILL.md)
+- **Clean up code** [`/clean-code`](skills/clean-code/SKILL.md) · [`/no-comments`](skills/no-comments/SKILL.md)
+- **Prepare a PR** [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) · [`/autopilot`](skills/autopilot/SKILL.md)
+- **Write and edit** [`/technical-writing`](skills/technical-writing/SKILL.md) · [`/simple-english`](skills/simple-english/SKILL.md) · [`/unslop`](skills/unslop/SKILL.md) · [`/bro`](skills/bro/SKILL.md)
+- **Animate a lesson** [`/manim-teaching-video`](skills/manim-teaching-video/SKILL.md)
+- **Create skills and rules** [`/writing-skills`](skills/writing-skills/SKILL.md) · [`/writing-rules`](skills/writing-rules/SKILL.md)
+- **Learn from past sessions** [`/automate-me`](skills/automate-me/SKILL.md) · [`/reflect`](skills/reflect/SKILL.md)
+- **Prevent recurring mistakes** [`/correct`](skills/correct/SKILL.md)
+- **Build a Grok Bot interface** [`/make-bot-ui`](skills/make-bot-ui/SKILL.md)
+
+</details>
+
+<details>
+<summary><strong>23 playbooks</strong> · What <code>/magic-mode</code> runs</summary>
+
+Describe the goal to `/magic-mode`. It picks a playbook for the job.
+
+- **Investigate** [answer a question](skills/magic-mode/playbooks/investigation.md) · [diagnose a live issue](skills/magic-mode/playbooks/runtime-forensics.md) · [analyze a trace](skills/magic-mode/playbooks/trace-forensics.md)
+- **Build** [add a feature](skills/magic-mode/playbooks/feature.md) · [fix a bug](skills/magic-mode/playbooks/bug-fix.md) · [refactor](skills/magic-mode/playbooks/refactoring.md) · [prototype](skills/magic-mode/playbooks/prototype.md) · [match an existing UI](skills/magic-mode/playbooks/visual-parity.md)
+- **Optimize** [fix a slowdown](skills/magic-mode/playbooks/perf-issue.md) · [improve a metric over repeated runs](skills/magic-mode/playbooks/hillclimb.md)
+- **Manage PRs** [open a PR](skills/magic-mode/playbooks/opening-a-pr.md) · [resolve reviews and CI failures](skills/magic-mode/playbooks/babysit.md) · [verify and ship](skills/magic-mode/playbooks/shipping.md)
+- **Coordinate work** [plan several phases](skills/magic-mode/playbooks/multi-phase-plan.md) · [run to a clear goal](skills/magic-mode/playbooks/autonomous-run.md) · [coordinate a project](skills/magic-mode/playbooks/orchestrate.md)
+- **Handle a queue of PRs** [prepare a stack for review](skills/magic-mode/playbooks/autopilot-stack.md) · [take independent PRs through merge](skills/magic-mode/playbooks/autopilot-full.md)
+- **Manage sessions** [pause safely](skills/magic-mode/playbooks/pause-safely.md) · [resume work](skills/magic-mode/playbooks/session-pickup.md) · [clean up worktrees](skills/magic-mode/playbooks/worktree-cleanup.md)
+- **Develop skills** [author a skill](skills/magic-mode/playbooks/authoring-a-skill.md) · [evaluate a change](skills/magic-mode/playbooks/eval.md)
+
+</details>
+
+<details>
+<summary><strong>25 engineering principles</strong> · How agents decide</summary>
+
+These [engineering principles](docs/magic-guide/08-principles.md) guide the agent when a task calls for them.
+
+- **Core** [take a step back](skills/principle-take-a-step-back/SKILL.md) · [laziness protocol](skills/principle-laziness-protocol/SKILL.md) · [foundational thinking](skills/principle-foundational-thinking/SKILL.md) · [redesign from first principles](skills/principle-redesign-from-first-principles/SKILL.md) · [attack the premise](skills/principle-attack-the-premise/SKILL.md) · [subtract before you add](skills/principle-subtract-before-you-add/SKILL.md) · [minimize reader load](skills/principle-minimize-reader-load/SKILL.md) · [outcome oriented execution](skills/principle-outcome-oriented-execution/SKILL.md) · [experience first](skills/principle-experience-first/SKILL.md) · [exhaust the design space](skills/principle-exhaust-the-design-space/SKILL.md) · [build the lever](skills/principle-build-the-lever/SKILL.md)
+- **Architecture** [model the domain](skills/principle-model-the-domain/SKILL.md) · [boundary discipline](skills/principle-boundary-discipline/SKILL.md) · [type system discipline](skills/principle-type-system-discipline/SKILL.md) · [make operations idempotent](skills/principle-make-operations-idempotent/SKILL.md) · [migrate callers then delete legacy APIs](skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) · [separate before serializing shared state](skills/principle-separate-before-serializing-shared-state/SKILL.md)
+- **Verification** [prove it works](skills/principle-prove-it-works/SKILL.md) · [fix root causes](skills/principle-fix-root-causes/SKILL.md) · [sequence verifiable units](skills/principle-sequence-verifiable-units/SKILL.md) · [test behavior not implementation](skills/principle-test-behavior-not-implementation/SKILL.md) · [explain the number](skills/principle-explain-the-number/SKILL.md)
+- **Delegation** [guard the context window](skills/principle-guard-the-context-window/SKILL.md) · [never block on the human](skills/principle-never-block-on-the-human/SKILL.md)
+- **Learning from mistakes** [encode lessons in structure](skills/principle-encode-lessons-in-structure/SKILL.md)
+
+</details>
+
+<details>
+<summary><strong>7 specialist agents</strong> · Who does what</summary>
+
+- Run a playbook assignment with [`magic-agent`](agents/magic-agent/agent.md).
+- Review code comments with [`comment-sicko`](agents/comment-sicko/agent.md).
+- Plan an investigation with [`research-planner`](agents/research-planner/agent.md).
+- Split research by depth across [`researcher-lite`](agents/researcher-lite/agent.md), [`researcher-mid`](agents/researcher-mid/agent.md), and [`researcher-deep`](agents/researcher-deep/agent.md).
+- Combine evidence and resolve conflicting sources with [`research-synthesizer`](agents/research-synthesizer/agent.md).
+
+</details>
+
+<details>
+<summary><strong>6 rules</strong> · What the plugin adds to every session</summary>
+
+- [Check official sources for tool and API questions](rules/look-it-up.md)
+- [Set up new repositories](rules/new-repo-setup.md)
+- [Keep waits short during background work](rules/sleeps-and-polling.md)
+- [Write large files in smaller chunks](rules/large-file-creation.md)
+- [Follow search, test, and commit conventions](rules/conventions.md)
+- [Suggest skills that fit the task](rules/suggest-skills.md)
+
+</details>
+
+[Full catalog](docs/CATALOG.md) · [More example prompts](docs/magic-guide/10-recipes-and-pitfalls.md)
 
 ## Acknowledgments
 
