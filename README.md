@@ -17,7 +17,7 @@
   <img src="assets/workflow-diagram.svg" alt="magic workflow: 1. Opt In to 2. Route Task to 3. Research and 4. Architect and Plan to 5. Execute and Prove to 6. Review and Clean to 7. Ship" width="100%" />
 </p>
 
-- **1. Opt in ([`magic-mode`](skills/magic-mode/SKILL.md), [`using-magic`](skills/using-magic/SKILL.md))** — Start a task with `/magic-mode`, or turn routing on for every session. Either one loads the matching entry-point skill before work starts on a task.
+- **1. Opt in ([`magic-mode`](skills/magic-mode/SKILL.md), [`using-magic`](skills/using-magic/SKILL.md))** — Start a task with `/magic-mode`, or [turn routing on for every session](#opt-in-to-routing). Either one loads the matching entry-point skill before work starts on a task.
 - **2. Understand ([`research`](skills/research/SKILL.md), [`how`](skills/how/SKILL.md), [`why`](skills/why/SKILL.md))** — Dispatches read-only sub-agents to investigate code, history, or options into `docs/research/<topic>.md`.
 - **3. Design ([`architect`](skills/architect/SKILL.md), [`writing-plans`](skills/writing-plans/SKILL.md))** — Settles types and module boundaries, then writes a bite-sized TDD implementation plan.
 - **4. Execute ([`magic-mode`](skills/magic-mode/SKILL.md), [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md))** — Runs one of 23 step-by-step playbooks or dispatches a fresh implementer + reviewer sub-agent per task.
@@ -30,7 +30,8 @@
 
 ## Installation
 
-Install `magic` as a native plugin for your coding harness, or sync it as a `.agents` directory (`~/.agents` globally or `.agents/` in a project). **A plugin install adds the kit's six [rules](rules/) to every session, and runs no skill on its own, apart from the principles and the two PR skills.** The `suggest-skills` rule has the agent name the skills that fit at the end of a reply, and `/magic-suggest` holds the full table. Running them is left to you. Each section below says how the rules load on that harness and what you must do. Routing is opt-in: start a task with `/magic-mode`, or see [Opt In to Routing](#opt-in-to-routing) to turn it on for every session.
+- **Plugin** — Choose your tool below to install `magic` with its [rules](rules/).
+- **Manual setup** — Use `~/.agents` for all projects or `.agents/` for one. Configure rules separately.
 
 <details id="claude-code">
 <summary><strong>Claude Code</strong></summary>
