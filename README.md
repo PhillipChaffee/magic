@@ -9,11 +9,31 @@
 
 ---
 
+## The Basic Workflow
+
+`magic` routes a task to the right workflow and verifies the result before shipping. It does this only after you opt in.
+
+<p align="center">
+  <img src="assets/workflow-diagram.svg" alt="magic workflow: 1. Opt In to 2. Route Task to 3. Research and 4. Architect and Plan to 5. Execute and Prove to 6. Review and Clean to 7. Ship" width="100%" />
+</p>
+
+- **1. Opt in ([`magic-mode`](skills/magic-mode/SKILL.md), [`using-magic`](skills/using-magic/SKILL.md))** — Start a task with `/magic-mode`, or turn routing on for every session. Either one loads the matching entry-point skill before work starts on a task.
+- **2. Understand ([`research`](skills/research/SKILL.md), [`how`](skills/how/SKILL.md), [`why`](skills/why/SKILL.md))** — Dispatches read-only sub-agents to investigate code, history, or options into `docs/research/<topic>.md`.
+- **3. Design ([`architect`](skills/architect/SKILL.md), [`writing-plans`](skills/writing-plans/SKILL.md))** — Settles types and module boundaries, then writes a bite-sized TDD implementation plan.
+- **4. Execute ([`magic-mode`](skills/magic-mode/SKILL.md), [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md))** — Runs one of 23 step-by-step playbooks or dispatches a fresh implementer + reviewer sub-agent per task.
+- **5. Prove ([`tdd`](skills/tdd/SKILL.md), [`proof-driven-development`](skills/proof-driven-development/SKILL.md))** — Enforces RED-GREEN-REFACTOR tests and routes subtle invariants to formal verification ([Hoare/SMT](skills/proving-with-hoare-logic/SKILL.md), [Lean 4](skills/proving-with-dependent-types/SKILL.md), [TLA+/Kani](skills/model-checking-protocols-and-code/SKILL.md), [abstract interpretation](skills/analyzing-with-abstract-interpretation/SKILL.md), [spec audit](skills/auditing-proof-specifications/SKILL.md)).
+- **6. Review ([`clean-code`](skills/clean-code/SKILL.md), [`interrogate`](skills/interrogate/SKILL.md), [`no-comments`](skills/no-comments/SKILL.md), [`unslop`](skills/unslop/SKILL.md))** — Cleans AI code slop from diffs by language, strips narration comments, pits adversarial models against the diff, and cleans AI prose tells.
+- **7. Ship ([`make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md), [`autopilot`](skills/autopilot/SKILL.md), [`shipping`](skills/magic-mode/playbooks/shipping.md))** — Structures clean commits, resolves CI and review threads, and verifies against the real artifact.
+- **First-time walkthrough:** [The magic guide (`docs/magic-guide/README.md`)](docs/magic-guide/README.md) · **Full catalog:** [Catalog reference (`docs/CATALOG.md`)](docs/CATALOG.md) · **Configure model roles:** [`/setup-magic`](skills/setup-magic/SKILL.md) · **Ask what to run:** [`/magic-help`](skills/magic-help/SKILL.md)
+
+---
+
 ## Installation
 
 Install `magic` as a native plugin for your coding harness, or sync it as a `.agents` directory (`~/.agents` globally or `.agents/` in a project). **A plugin install adds the kit's six [rules](rules/) to every session, and runs no skill on its own, apart from the principles and the two PR skills.** The `suggest-skills` rule has the agent name the skills that fit at the end of a reply, and `/magic-suggest` holds the full table. Running them is left to you. Each section below says how the rules load on that harness and what you must do. Routing is opt-in: start a task with `/magic-mode`, or see [Opt In to Routing](#opt-in-to-routing) to turn it on for every session.
 
-### Claude Code
+<details id="claude-code">
+<summary><strong>Claude Code</strong></summary>
 
 Register the marketplace and install the plugin:
 
@@ -24,7 +44,10 @@ Register the marketplace and install the plugin:
 
 **Rules:** no setup step. The plugin's hooks add the rules to every session (at startup, and after a resume, a clear, or a compaction) and to every subagent. A cloud session gets them when the plugin is enabled for it, through your account or the repository's settings. Checked in a real session and a real subagent.
 
-### Cursor
+</details>
+
+<details id="cursor">
+<summary><strong>Cursor</strong></summary>
 
 - **From GitHub:** Import the repository in **Customize → Plugins → From GitHub Repository** (or in **Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo**), then install `magic`:
 
@@ -40,7 +63,10 @@ Register the marketplace and install the plugin:
 
 **Rules:** no setup step. Cursor loads the kit's `rules/` folder as its own always-applied rules, in local agents and in cloud agents. Checked in one local and one cloud session. Not yet checked: whether a Cursor subagent gets the rules. If one does not follow a rule, name the rule in the task you give it.
 
-### Codex
+</details>
+
+<details id="codex">
+<summary><strong>Codex</strong></summary>
 
 1. Register the repository marketplace:
 
@@ -56,7 +82,10 @@ Register the marketplace and install the plugin:
 - It names plugin hooks as supported "for plugins installed manually in Codex desktop", and does not say whether they run for a plugin the CLI installs from a marketplace. If `/hooks` does not list the two hooks, copy the text of the files in [`rules/`](rules/) into `~/.codex/AGENTS.md`.
 - Codex on the web does not deploy a plugin's hook scripts, so a cloud task does not get the rules. Copy the rule text into the repository's `AGENTS.md`.
 
-### OpenCode
+</details>
+
+<details id="opencode">
+<summary><strong>OpenCode</strong></summary>
 
 Add `magic` to your `opencode.json` (use `"plugins"` on OpenCode V2 or `"plugin"` on V1):
 
@@ -68,7 +97,10 @@ Add `magic` to your `opencode.json` (use `"plugins"` on OpenCode V2 or `"plugin"
 
 **Rules:** no setup step. The plugin adds the rules to the first message of every session and every child session. OpenCode has no hosted cloud agent. Covered by tests against a stand-in host; not yet run in a real OpenCode session.
 
-### Pi
+</details>
+
+<details id="pi">
+<summary><strong>Pi</strong></summary>
 
 Install `magic` as a Pi package (or run `pi -e /path/to/magic` for a local checkout):
 
@@ -78,7 +110,10 @@ pi install git:github.com/PhillipChaffee/magic
 
 **Rules:** no setup step. The extension adds the rules at session start and after a compaction. Pi has no built-in subagents and no hosted cloud agent. Covered by tests against a stand-in host; not yet run in a real Pi session.
 
-### `.agents` Directory (`~/.agents` or `.agents/`)
+</details>
+
+<details id="agents-directory-agents-or-agents">
+<summary><strong><code>.agents</code> Directory (<code>~/.agents</code> or <code>.agents/</code>)</strong></summary>
 
 Sync `magic` non-destructively into `~/.agents` (or clone directly to `~/.agents` / `.agents/`):
 
@@ -113,7 +148,10 @@ git clone https://github.com/PhillipChaffee/magic.git && cd magic && ./scripts/i
 
 </details>
 
-### Opt In to Routing
+</details>
+
+<details id="opt-in-to-routing">
+<summary><strong>Opt In to Routing</strong></summary>
 
 Routing sends each task to its entry-point skill (`/magic-mode`, `/research`, `/proof-driven-development`, or the PR skills). It is off until you turn it on.
 
@@ -133,24 +171,7 @@ On Claude Code, set the variable in the `env` block of `settings.json`:
 
 Without any of these, the agent names the skills that fit at the end of its reply and does not run them. It stops to ask only when a suggestion would change its next step. Two kinds of skill still run on their own. The principles apply whenever their situation comes up. `/clean-code` and `/make-pr-easy-to-review` run on any task that opens or updates a PR.
 
----
-
-## The Basic Workflow
-
-`magic` routes a task to the right workflow and verifies the result before shipping. It does this only after you opt in.
-
-<p align="center">
-  <img src="assets/workflow-diagram.svg" alt="magic workflow: 1. Opt In to 2. Route Task to 3. Research and 4. Architect and Plan to 5. Execute and Prove to 6. Review and Clean to 7. Ship" width="100%" />
-</p>
-
-- **1. Opt in ([`magic-mode`](skills/magic-mode/SKILL.md), [`using-magic`](skills/using-magic/SKILL.md))** — Start a task with `/magic-mode`, or turn routing on for every session. Either one loads the matching entry-point skill before work starts on a task.
-- **2. Understand ([`research`](skills/research/SKILL.md), [`how`](skills/how/SKILL.md), [`why`](skills/why/SKILL.md))** — Dispatches read-only sub-agents to investigate code, history, or options into `docs/research/<topic>.md`.
-- **3. Design ([`architect`](skills/architect/SKILL.md), [`writing-plans`](skills/writing-plans/SKILL.md))** — Settles types and module boundaries, then writes a bite-sized TDD implementation plan.
-- **4. Execute ([`magic-mode`](skills/magic-mode/SKILL.md), [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md))** — Runs one of 23 step-by-step playbooks or dispatches a fresh implementer + reviewer sub-agent per task.
-- **5. Prove ([`tdd`](skills/tdd/SKILL.md), [`proof-driven-development`](skills/proof-driven-development/SKILL.md))** — Enforces RED-GREEN-REFACTOR tests and routes subtle invariants to formal verification ([Hoare/SMT](skills/proving-with-hoare-logic/SKILL.md), [Lean 4](skills/proving-with-dependent-types/SKILL.md), [TLA+/Kani](skills/model-checking-protocols-and-code/SKILL.md), [abstract interpretation](skills/analyzing-with-abstract-interpretation/SKILL.md), [spec audit](skills/auditing-proof-specifications/SKILL.md)).
-- **6. Review ([`clean-code`](skills/clean-code/SKILL.md), [`interrogate`](skills/interrogate/SKILL.md), [`no-comments`](skills/no-comments/SKILL.md), [`unslop`](skills/unslop/SKILL.md))** — Cleans AI code slop from diffs by language, strips narration comments, pits adversarial models against the diff, and cleans AI prose tells.
-- **7. Ship ([`make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md), [`autopilot`](skills/autopilot/SKILL.md), [`shipping`](skills/magic-mode/playbooks/shipping.md))** — Structures clean commits, resolves CI and review threads, and verifies against the real artifact.
-- **First-time walkthrough:** [The magic guide (`docs/magic-guide/README.md`)](docs/magic-guide/README.md) · **Full catalog:** [Catalog reference (`docs/CATALOG.md`)](docs/CATALOG.md) · **Configure model roles:** [`/setup-magic`](skills/setup-magic/SKILL.md) · **Ask what to run:** [`/magic-help`](skills/magic-help/SKILL.md)
+</details>
 
 ---
 
