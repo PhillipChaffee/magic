@@ -66,7 +66,7 @@ test("THIRD-PARTY-NOTICES.md documents obra/superpowers plugin and bootstrap fil
 	}
 });
 
-test("README.md and .gitignore document magic quote, SVG workflow diagram, section order (The Basic Workflow -> Installation -> Acknowledgments -> Catalog Reference), and node_modules ignores", () => {
+test("README.md and .gitignore document magic quote, SVG workflow diagram, section order (The Basic Workflow -> Installation -> Acknowledgments), and node_modules ignores", () => {
 	const readme = fs.readFileSync(path.join(repoDir, "README.md"), "utf8");
 	for (const expectedSnippet of [
 		"# magic",
@@ -131,12 +131,10 @@ test("README.md and .gitignore document magic quote, SVG workflow diagram, secti
 	const workflowIdx = readme.indexOf("## The Basic Workflow");
 	const installIdx = readme.indexOf("## Installation");
 	const ackIdx = readme.indexOf("## Acknowledgments");
-	const catalogIdx = readme.indexOf("## Catalog Reference");
 	assert.ok(headingIdx === 0 && bannerIdx > headingIdx && bannerIdx < quoteIdx, "Banner must appear right under # magic");
 	assert.ok(quoteIdx < workflowIdx, "Quote must appear before ## The Basic Workflow");
 	assert.ok(workflowIdx < installIdx, "## The Basic Workflow must appear before ## Installation");
 	assert.ok(installIdx < ackIdx, "## Installation must appear before ## Acknowledgments");
-	assert.ok(ackIdx < catalogIdx, "## Acknowledgments must appear before ## Catalog Reference");
 
 	const gitignoreLines = fs
 		.readFileSync(path.join(repoDir, ".gitignore"), "utf8")
@@ -147,11 +145,9 @@ test("README.md and .gitignore document magic quote, SVG workflow diagram, secti
 	assert.ok(!gitignoreLines.includes("package.json"), ".gitignore must not ignore root package.json");
 });
 
-test("README.md and docs/CATALOG.md report 79 active skills (54 workflow/domain + 25 principles) and list /simple-english", () => {
-	const readme = fs.readFileSync(path.join(repoDir, "README.md"), "utf8");
+test("docs/CATALOG.md reports 79 active skills (54 workflow/domain + 25 principles) and lists /simple-english", () => {
 	const catalog = fs.readFileSync(path.join(repoDir, "docs/CATALOG.md"), "utf8");
 
-	assert.match(readme, /\*\*79 active skills\*\* \(\*\*54 workflow\/domain skills\*\* \+ \*\*25 engineering principles\*\*\)/);
 	assert.match(catalog, /\*\*79 active skills\*\* \(\*\*54 workflow\/domain skills\*\* \+ \*\*25 engineering principles\*\*\)/);
 	assert.match(catalog, /^## 54 Situational, PR, Research, Formal Verification, Planning & Authoring Skills$/m);
 	assert.ok(

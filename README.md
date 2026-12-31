@@ -7,8 +7,6 @@
 > *"Any sufficiently advanced technology is indistinguishable from magic."*
 > — **Arthur C. Clarke**, Clarke's Third Law (*Science*, January 19, 1968; *Profiles of the Future*, rev. ed. 1973)
 
----
-
 ## The Basic Workflow
 
 `magic` suggests skills by default. After you opt in, it chooses a workflow for each task. The diagram shows one possible path for a code change and uses `/sdd`, `/proof`, and `/shipping` as shorthand.
@@ -25,8 +23,6 @@
 - **6. Review ([`clean-code`](skills/clean-code/SKILL.md), [`interrogate`](skills/interrogate/SKILL.md), [`no-comments`](skills/no-comments/SKILL.md), [`unslop`](skills/unslop/SKILL.md))** — Even with routing off, `/clean-code` and `/make-pr-easy-to-review` help prepare PRs. Use `/interrogate` for an adversarial review.
 - **7. Ship ([`make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md), [`autopilot`](skills/autopilot/SKILL.md), [`shipping`](skills/magic-mode/playbooks/shipping.md))** — Use `/autopilot` to get a PR ready to merge. When you ask to ship, the Shipping playbook requires independent verification before each merge.
 - **First-time walkthrough:** [The magic guide (`docs/magic-guide/README.md`)](docs/magic-guide/README.md) · **Full catalog:** [Catalog reference (`docs/CATALOG.md`)](docs/CATALOG.md) · **Configure model roles:** [`/setup-magic`](skills/setup-magic/SKILL.md) · **Ask what to run:** [`/magic-help`](skills/magic-help/SKILL.md)
-
----
 
 ## Installation
 
@@ -177,8 +173,6 @@ Without any of these, the agent names the skills that fit at the end of its repl
 
 </details>
 
----
-
 ## Acknowledgments
 
 `magic` stands on the shoulders of several open-source agent frameworks whose ideas, skills, playbooks, and plugin infrastructure were borrowed, combined, and augmented here. Huge thanks to their creators and maintainers:
@@ -190,14 +184,6 @@ Without any of these, the agent names the skills that fit at the end of its repl
 - **[mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock** — Inspiration for spec-first grilling and vertical-slice planning workflows.
 
 Full upstream commit hashes, provenance notes, and MIT license notices are preserved in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
-
----
-
-## Catalog Reference
-
-Browse the full inventory of **23 playbooks**, **79 active skills** (**54 workflow/domain skills** + **25 engineering principles**), **7 sub-agents**, and **6 operational rules** in **[`docs/CATALOG.md`](docs/CATALOG.md)**.
-
----
 
 ## Verification & CI Gates
 

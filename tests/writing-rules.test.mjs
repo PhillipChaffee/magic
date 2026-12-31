@@ -8,7 +8,7 @@ import test from "node:test";
 const repoDir = path.resolve(import.meta.dirname, "..");
 const renderGraphsScript = path.join(repoDir, "skills/writing-skills/render-graphs.js");
 
-test("rules/, agents.kit.md, README.md, and docs/CATALOG.md satisfy the universal rule packaging contract", () => {
+test("rules/, agents.kit.md, and docs/CATALOG.md satisfy the universal rule packaging contract", () => {
 	const rulesDir = path.join(repoDir, "rules");
 	const ruleEntries = fs
 		.readdirSync(rulesDir)
@@ -17,7 +17,6 @@ test("rules/, agents.kit.md, README.md, and docs/CATALOG.md satisfy the universa
 	assert.ok(ruleEntries.length > 0, "expected at least one rule in rules/");
 
 	const catalogText = fs.readFileSync(path.join(repoDir, "docs/CATALOG.md"), "utf8");
-	const readmeText = fs.readFileSync(path.join(repoDir, "README.md"), "utf8");
 
 	for (const entry of ruleEntries) {
 		const text = fs.readFileSync(path.join(rulesDir, entry), "utf8");
@@ -38,11 +37,6 @@ test("rules/, agents.kit.md, README.md, and docs/CATALOG.md satisfy the universa
 		assert.ok(catalogText.includes(`rules/${entry}`), `docs/CATALOG.md is missing an entry for rules/${entry}`);
 	}
 
-	assert.match(
-		readmeText,
-		new RegExp(`\\*\\*${ruleEntries.length} operational rules\\*\\*`),
-		`README.md operational rule count must match rules/ count (${ruleEntries.length})`,
-	);
 	assert.match(
 		catalogText,
 		new RegExp(`\\*\\*${ruleEntries.length} operational rules\\*\\*`),
