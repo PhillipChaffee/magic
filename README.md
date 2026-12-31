@@ -12,7 +12,11 @@
 `magic` suggests skills by default. After you opt in, it chooses a workflow for each task. The diagram shows one possible path for a code change and uses `/sdd`, `/proof`, and `/shipping` as shorthand.
 
 <p align="center">
-  <img src="assets/workflow-diagram.svg" alt="magic workflow: 1. Opt In to 2. Route Task to 3. Research and 4. Architect and Plan to 5. Execute and Prove to 6. Review and Clean to 7. Ship" width="100%" />
+  <picture>
+    <source media="(max-width: 579px)" srcset="assets/workflow-diagram-phone.svg" />
+    <source media="(max-width: 1199px)" srcset="assets/workflow-diagram-tablet.svg" />
+    <img src="assets/workflow-diagram.svg" alt="Magic workflow. Opt In, then Route Task to Research or Architect and Plan. Continue to Execute and Prove, Review and Clean, Ship, then Reflect with /reflect." />
+  </picture>
 </p>
 
 - **1. Opt in ([`magic-mode`](skills/magic-mode/SKILL.md), [`using-magic`](skills/using-magic/SKILL.md))** — Run `/magic-mode` or `/using-magic` to enable routing for this session, or [turn routing on for every session](#opt-in-to-routing).
