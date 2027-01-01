@@ -28,7 +28,10 @@ Magic gives coding agents reusable instructions called **skills**. Use them to e
   </picture>
 </p>
 
-The diagram shortens [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md) to `/sdd` and [`/proof-driven-development`](skills/proof-driven-development/SKILL.md) to `/proof`. Use the full names in chat. `/shipping` means asking the agent to ship the PR.
+> **Diagram key** · What to type in chat\
+> `/sdd` → [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md)\
+> `/proof` → [`/proof-driven-development`](skills/proof-driven-development/SKILL.md)\
+> `/shipping` → “Ship this PR.”
 
 - **1. Start a task** · Use [`/magic-mode`](skills/magic-mode/SKILL.md) with your request, [`/using-magic`](skills/using-magic/SKILL.md) for this chat, or [enable automatic skill selection for every chat](#enable-automatic-skill-selection).
 - **2. Understand** · Ask [`/how`](skills/how/SKILL.md) to trace the code or [`/why`](skills/why/SKILL.md) to explain a past decision. [`/research`](skills/research/SKILL.md) saves detailed reports in `docs/research/`. [`/research-summary`](skills/research-summary/SKILL.md) gives you the key findings and sources.
@@ -43,7 +46,7 @@ The diagram shortens [`/subagent-driven-development`](skills/subagent-driven-dev
 
 **Plugin** · Choose your tool to install the skills and six [rules](rules/) that guide your agent.
 
-This README uses `/name` for skills. Open your tool below to see how to run `/setup-magic` and other skills in chat.
+> This README uses `/name` for skills. Open your tool below to see how to run `/setup-magic` and other skills in chat.
 
 <details id="claude-code">
 <summary><strong>Claude Code</strong></summary>
@@ -340,7 +343,8 @@ node --test tests/*.test.mjs
 
 [`skill-evals`](https://github.com/PhillipChaffee/skill-evals) runs prompts in a coding tool with magic loaded. Each run gets a score from 0 to 1.
 
-**Review every prompt first.** These tests run unattended with the coding tool's full permissions.
+> [!WARNING]
+> **Review every prompt first.** These tests run unattended with the coding tool's full permissions.
 
 Add your first test prompts to `evals/cases/` using the [case format](https://phillipchaffee.github.io/skill-evals/docs/). Run `check` to see which tools are available, then `score` to run the cases.
 
