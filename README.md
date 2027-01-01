@@ -28,11 +28,12 @@ Magic gives coding agents reusable instructions called **skills**. Use them to e
   </picture>
 </p>
 
-> [!NOTE]
-> **Diagram key** · What to type in chat\
-> `/sdd` → [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md)\
-> `/proof` → [`/proof-driven-development`](skills/proof-driven-development/SKILL.md)\
-> `/shipping` → “Ship this PR.”
+*Diagram key*[^diagram-key]
+
+[^diagram-key]: **What to type in chat**\
+    `/sdd` → [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md)\
+    `/proof` → [`/proof-driven-development`](skills/proof-driven-development/SKILL.md)\
+    `/shipping` → “Ship this PR.”
 
 - **1. Start a task** · Use [`/magic-mode`](skills/magic-mode/SKILL.md) with your request, [`/using-magic`](skills/using-magic/SKILL.md) for this chat, or [enable automatic skill selection for every chat](#enable-automatic-skill-selection).
 - **2. Understand** · Ask [`/how`](skills/how/SKILL.md) to trace the code or [`/why`](skills/why/SKILL.md) to explain a past decision. [`/research`](skills/research/SKILL.md) saves detailed reports in `docs/research/`. [`/research-summary`](skills/research-summary/SKILL.md) gives you the key findings and sources.
