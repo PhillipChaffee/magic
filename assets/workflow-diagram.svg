@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 230" width="1180" height="230" role="img" aria-label="magic workflow: 1. Opt In to 2. Route Task to 3. Research and 4. Architect and Plan to 5. Execute and Prove to 6. Review and Clean to 7. Ship">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 230" width="1180" height="230" role="img" aria-label="Magic workflow. Start a task. The agent chooses whether to research or plan the change. Continue to Execute and Prove, Review and Clean, Ship, then Reflect with /reflect.">
   <defs>
     <style>
       .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
@@ -6,12 +6,12 @@
       .node-pill { fill: #161b22; stroke: #d2a8ff; stroke-width: 1.75; }
       .node-ship { fill: #161b22; stroke: #3fb950; stroke-width: 1.75; }
       .node-diamond { fill: #161b22; stroke: #e3b341; stroke-width: 1.75; }
-      .edge { fill: none; stroke: #8b949e; stroke-width: 1.75; }
+      .edge { fill: none; stroke: #8b949e; stroke-width: 1.75; stroke-linejoin: round; }
       .edge-head { fill: #8b949e; }
       .badge-bg { fill: #21262d; stroke: #30363d; stroke-width: 1; }
-      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #f0f6fc; text-anchor: middle; }
-      .sub { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; fill: #8b949e; text-anchor: middle; }
-      .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #c9d1d9; text-anchor: middle; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 17.5px; font-weight: 600; fill: #f0f6fc; text-anchor: middle; }
+      .sub { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: 15.5px; fill: #aeb9c6; text-anchor: middle; }
+      .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #c9d1d9; text-anchor: middle; }
       @media (prefers-color-scheme: light) {
         .bg { fill: #f6f8fa; stroke: #d0d7de; }
         .node-box { fill: #ffffff; stroke: #d0d7de; }
@@ -31,67 +31,62 @@
     </marker>
   </defs>
 
-  <rect x="4" y="4" width="1172" height="222" rx="12" class="bg" />
+  <rect x="3" y="3" width="1174" height="224" rx="12" class="bg" />
 
-  <!-- 1. Opt In -->
-  <rect x="24" y="83" width="150" height="64" rx="32" class="node-pill" />
-  <text x="99" y="110" class="title">1. Opt In</text>
-  <text x="99" y="129" class="sub">/magic-mode</text>
+  <!-- Start a task -->
+  <rect x="16" y="77" width="126" height="76" rx="38" class="node-pill" />
+  <text x="79" y="110" class="title">Start a task</text>
+  <text x="79" y="134" class="sub">/magic-mode</text>
+  <path d="M 142 115 H 162" class="edge" marker-end="url(#arrow)" />
 
-  <!-- Edge 1 to 2 -->
-  <path d="M 174 115 L 204 115" class="edge" marker-end="url(#arrow)" />
+  <!-- Route Task -->
+  <polygon points="241,53 316,115 241,177 166,115" class="node-diamond" />
+  <text x="241" y="121" class="title">Route Task</text>
+  <path d="M 278.5 84 L 299 58 H 419" class="edge" marker-end="url(#arrow)" />
+  <path d="M 278.5 146 L 299 172 H 419" class="edge" marker-end="url(#arrow)" />
+  <rect x="316" y="45" width="76" height="26" rx="5" class="badge-bg" />
+  <text x="354" y="63" class="edge-label">Explore</text>
+  <rect x="304" y="159" width="100" height="26" rx="5" class="badge-bg" />
+  <text x="354" y="177" class="edge-label">Design &amp; Plan</text>
 
-  <!-- 2. Route Task (Diamond) -->
-  <polygon points="274,55 340,115 274,175 208,115" class="node-diamond" />
-  <text x="274" y="119" class="title">2. Route Task</text>
+  <!-- Research -->
+  <rect x="423" y="15" width="173" height="86" rx="8" class="node-box" />
+  <text x="509.5" y="41" class="title">Research</text>
+  <text x="509.5" y="65" class="sub">/research</text>
+  <text x="509.5" y="85" class="sub">/how · /why</text>
 
-  <!-- Edge 2 to 3 (Explore) -->
-  <path d="M 318 89 L 348 58 L 444 58" class="edge" marker-end="url(#arrow)" />
-  <rect x="358" y="46" width="66" height="22" rx="4" class="badge-bg" />
-  <text x="391" y="61" class="edge-label">Explore</text>
+  <!-- Architect and Plan -->
+  <rect x="423" y="129" width="173" height="86" rx="8" class="node-box" />
+  <text x="509.5" y="155" class="title">Architect &amp; Plan</text>
+  <text x="509.5" y="179" class="sub">/architect</text>
+  <text x="509.5" y="199" class="sub">/writing-plans</text>
+  <path d="M 596 58 H 612 V 99 H 626" class="edge" marker-end="url(#arrow)" />
+  <path d="M 596 172 H 612 V 131 H 626" class="edge" marker-end="url(#arrow)" />
 
-  <!-- Edge 2 to 4 (Design and Plan) -->
-  <path d="M 318 141 L 348 172 L 444 172" class="edge" marker-end="url(#arrow)" />
-  <rect x="345" y="160" width="92" height="22" rx="4" class="badge-bg" />
-  <text x="391" y="175" class="edge-label">Design &amp; Plan</text>
+  <!-- Execute and Prove -->
+  <rect x="630" y="63" width="184" height="104" rx="8" class="node-box" />
+  <text x="722" y="96" class="title">Execute &amp; Prove</text>
+  <text x="722" y="121" class="sub">/magic-mode · /sdd</text>
+  <text x="722" y="144" class="sub">/tdd · /proof</text>
+  <path d="M 814 115 H 833" class="edge" marker-end="url(#arrow)" />
 
-  <!-- 3. Research -->
-  <rect x="448" y="22" width="186" height="72" rx="8" class="node-box" />
-  <text x="541" y="49" class="title">3. Research</text>
-  <text x="541" y="69" class="sub">/research &#183; /how &#183; /why</text>
+  <!-- Review and Clean -->
+  <rect x="837" y="63" width="165" height="104" rx="8" class="node-box" />
+  <text x="919.5" y="89" class="title">Review &amp; Clean</text>
+  <text x="919.5" y="112" class="sub">/interrogate</text>
+  <text x="919.5" y="132" class="sub">/clean-code</text>
+  <text x="919.5" y="152" class="sub">/no-comments</text>
+  <path d="M 1002 115 H 1018 V 62 H 1031" class="edge" marker-end="url(#arrow)" />
 
-  <!-- 4. Architect and Plan -->
-  <rect x="448" y="136" width="186" height="72" rx="8" class="node-box" />
-  <text x="541" y="157" class="title">4. Architect &amp; Plan</text>
-  <text x="541" y="176" class="sub">/architect</text>
-  <text x="541" y="194" class="sub">/writing-plans</text>
+  <!-- Ship -->
+  <rect x="1035" y="16" width="130" height="92" rx="46" class="node-ship" />
+  <text x="1100" y="45" class="title">Ship</text>
+  <text x="1100" y="68" class="sub">/autopilot</text>
+  <text x="1100" y="88" class="sub">/shipping</text>
+  <path d="M 1100 108 V 132" class="edge" marker-end="url(#arrow)" />
 
-  <!-- Edges 3 and 4 to 5 -->
-  <path d="M 634 58 L 656 58 L 656 100 L 676 100" class="edge" marker-end="url(#arrow)" />
-  <path d="M 634 172 L 656 172 L 656 130 L 676 130" class="edge" marker-end="url(#arrow)" />
-
-  <!-- 5. Execute and Prove -->
-  <rect x="680" y="67" width="166" height="96" rx="8" class="node-box" />
-  <text x="763" y="96" class="title">5. Execute &amp; Prove</text>
-  <text x="763" y="118" class="sub">/magic-mode &#183; /sdd</text>
-  <text x="763" y="137" class="sub">/tdd &#183; /proof</text>
-
-  <!-- Edge 5 to 6 -->
-  <path d="M 846 115 L 874 115" class="edge" marker-end="url(#arrow)" />
-
-  <!-- 6. Review and Clean -->
-  <rect x="878" y="67" width="136" height="96" rx="8" class="node-box" />
-  <text x="946" y="91" class="title">6. Review &amp; Clean</text>
-  <text x="946" y="109" class="sub">/interrogate</text>
-  <text x="946" y="127" class="sub">/clean-code</text>
-  <text x="946" y="145" class="sub">/no-comments</text>
-
-  <!-- Edge 6 to 7 -->
-  <path d="M 1014 115 L 1042 115" class="edge" marker-end="url(#arrow)" />
-
-  <!-- 7. Ship -->
-  <rect x="1046" y="75" width="110" height="80" rx="40" class="node-ship" />
-  <text x="1101" y="102" class="title">7. Ship</text>
-  <text x="1101" y="121" class="sub">/autopilot</text>
-  <text x="1101" y="138" class="sub">/shipping</text>
+  <!-- Reflect -->
+  <rect x="1035" y="136" width="130" height="76" rx="38" class="node-pill" />
+  <text x="1100" y="169" class="title">Reflect</text>
+  <text x="1100" y="193" class="sub">/reflect</text>
 </svg>
