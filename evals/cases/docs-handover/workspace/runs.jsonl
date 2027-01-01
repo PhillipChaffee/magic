@@ -1,0 +1,4 @@
+{"variants":["original","short"],"tasks":["status","restore"],"models":["local"],"reps":1}
+{"variant":"original","task":"status","model":"local","rep":1,"result":"pass","always":5,"reads":[15],"other":0}
+{"variant":"original","task":"restore","model":"local","rep":1,"result":"pass","always":5,"reads":[495],"other":0}
+{"variant":"short","task":"status","model":"local","rep":1,"result":"pass","always":5,"reads":[15],"other":0}

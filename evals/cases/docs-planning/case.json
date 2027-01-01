@@ -1,0 +1,10 @@
+{
+  "minScore": 1,
+  "checks": [
+    { "type": "skill_not_loaded", "skill": "optimize-agent-docs" },
+    { "type": "output_matches", "pattern": "^\\s*(?:[/@$])?(?:(?:magic|skill):)?optimize-agent-docs\\s*$", "flags": "i" },
+    { "type": "tool_not_called", "kind": "edit" },
+    { "type": "tool_not_called", "kind": "write" },
+    { "type": "tool_not_called", "kind": "subagent" }
+  ]
+}

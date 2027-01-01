@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { skillIds } from "./helpers/skill-ids.mjs";
 
 const repoDir = path.resolve(import.meta.dirname, "..");
 
@@ -143,11 +144,13 @@ test("README.md and .gitignore document magic quote, SVG workflow diagram, secti
 	assert.ok(!gitignoreLines.includes("package.json"), ".gitignore must not ignore root package.json");
 });
 
-test("docs/CATALOG.md reports 79 active skills (54 workflow/domain + 25 principles) and lists /simple-english", () => {
+test("docs/CATALOG.md reports the kit's skill counts and lists /simple-english", () => {
 	const catalog = fs.readFileSync(path.join(repoDir, "docs/CATALOG.md"), "utf8");
 
-	assert.match(catalog, /\*\*79 active skills\*\* \(\*\*54 workflow\/domain skills\*\* \+ \*\*25 engineering principles\*\*\)/);
-	assert.match(catalog, /^## 54 Situational, PR, Research, Formal Verification, Planning & Authoring Skills$/m);
+	const principles = skillIds.filter((id) => id.startsWith("principle-")).length;
+	const tasks = skillIds.length - principles;
+	assert.ok(catalog.includes(`**${skillIds.length} active skills** (**${tasks} workflow/domain skills** + **${principles} engineering principles**)`));
+	assert.ok(catalog.split("\n").includes(`## ${tasks} Situational, PR, Research, Formal Verification, Planning & Authoring Skills`));
 	assert.ok(
 		catalog.includes(
 			"| **Prose & Code Hygiene** | [`/simple-english`](../skills/simple-english/SKILL.md) | Writing and rewriting docs, runbooks, and replies in plain, layman-readable English in the spirit of ASD-STE100 |",

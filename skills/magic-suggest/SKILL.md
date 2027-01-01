@@ -76,6 +76,7 @@ Each skill's file is `../<name>/SKILL.md` from this file. A cell of `none` means
 | `/manim-teaching-video` | Turning a topic, lesson, or script into a narrated teaching video with ManimCE animation | none |
 | `/model-checking-protocols-and-code` | Checking a protocol for races or deadlocks, or code for panics | `/proof-driven-development`, the other proof technique skills, `/statechart` |
 | `/no-comments` | Removing needless comments from a diff before review | `/magic-mode` when a PR opens |
+| `/optimize-agent-docs` | Measuring or reducing what agents read in docs, or A/B testing agent instructions | routing turned on |
 | `/proof-driven-development` | Deciding how to formally verify code or a design | routing turned on, the five proof technique skills |
 | `/proving-with-dependent-types` | Proving theorems or equivalence in an interactive proof assistant | `/proof-driven-development`, the other proof technique skills, `/statechart` |
 | `/proving-with-hoare-logic` | Proving functions correct with contracts and an SMT solver | `/proof-driven-development`, the other proof technique skills, `/statechart` |
@@ -99,7 +100,7 @@ Each skill's file is `../<name>/SKILL.md` from this file. A cell of `none` means
 | `/why` | Why code works this way, design rationale, or a regression's cause | `/magic-mode`, `/teach`, `/architect`, `/no-comments`, `/recall`, `/blast-radius` |
 | `/writing-plans` | A multi-step task with a spec, before code | none |
 | `/writing-rules` | Creating or editing agent rules | none |
-| `/writing-skills` | Creating or editing skills | `/writing-rules`, which reads it as background |
+| `/writing-skills` | Creating or editing skills | `/magic-mode` when authoring skills in this kit, `/writing-rules` for background |
 | The 25 `principle-*` skills | Never suggested one by one. Each applies when its situation comes up. | anywhere. They are model-visible. |
 
 The five proof technique skills are `/analyzing-with-abstract-interpretation`, `/auditing-proof-specifications`, `/model-checking-protocols-and-code`, `/proving-with-dependent-types`, and `/proving-with-hoare-logic`.

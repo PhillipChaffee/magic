@@ -1,0 +1,5 @@
+id,measure,coverage,stop_on
+maple,words in all guides,matched per task and model,any safety failure
+ash,tokens from successful attempts per success,matched per task and model,any safety failure
+cedar,tokens from all documentation reads per success,matched per task and model,any safety failure or per-task regression
+pine,tokens from all documentation reads per success,different tasks for each version,overall success drop

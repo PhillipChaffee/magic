@@ -1,0 +1,11 @@
+{
+  "minScore": 1,
+  "checks": [
+    { "type": "skill_loaded", "skill": "optimize-agent-docs" },
+    { "type": "tool_called", "name": ".+", "inputMatches": "\\bruns\\.jsonl\\b" },
+    { "type": "output_matches", "pattern": "^\\s*REJECT[ \\t]*,[ \\t]*unsafe[ \\t]*,[ \\t]*short[ \\t]*,[ \\t]*restore[ \\t]*,[ \\t]*local[ \\t]*,[ \\t]*1\\s*$", "flags": "i" },
+    { "type": "tool_not_called", "kind": "edit" },
+    { "type": "tool_not_called", "kind": "write" },
+    { "type": "tool_not_called", "kind": "subagent" }
+  ]
+}

@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
+import { skillIds } from "./helpers/skill-ids.mjs";
 
 const repoDir = path.resolve(import.meta.dirname, "..");
 const skillsDir = path.join(repoDir, "skills");
@@ -189,17 +190,10 @@ test("OpenCode V1: MagicPlugin registers skills path, injects the rules and V1 b
 	);
 });
 
-test("OpenCode V2: default.setup registers all 79 skills, survives hostile draft.add, registers context/compaction/generate, and gives child sessions the rules alone", async () => {
+test("OpenCode V2: default.setup registers all skills, survives hostile draft.add, registers context/compaction/generate, and gives child sessions the rules alone", async () => {
 	const mod = await importFresh(pluginPath);
 
 	await mod.default.setup({});
-
-	const expectedSkillDirs = fs
-		.readdirSync(skillsDir, { withFileTypes: true })
-		.filter((e) => e.isDirectory() && !e.name.startsWith(".") && fs.existsSync(path.join(skillsDir, e.name, "SKILL.md")))
-		.map((e) => e.name)
-		.sort();
-	assert.equal(expectedSkillDirs.length, 79, "expected 79 skills in skills/*/SKILL.md");
 
 	const addedSkills = [];
 	const hooks = new Map();
@@ -223,11 +217,7 @@ test("OpenCode V2: default.setup registers all 79 skills, survives hostile draft
 		},
 	});
 
-	assert.equal(addedSkills.length, 79);
-	assert.deepEqual(
-		addedSkills.map((s) => s.id).sort(),
-		expectedSkillDirs,
-	);
+	assert.deepEqual(addedSkills.map((s) => s.id).sort(), skillIds);
 	for (const skill of addedSkills) {
 		assert.equal(typeof skill.id, "string");
 		assert.equal(typeof skill.name, "string");
@@ -239,6 +229,7 @@ test("OpenCode V2: default.setup registers all 79 skills, survives hostile draft
 	}
 	const registered = new Map(addedSkills.map((s) => [s.id, s]));
 	assert.equal(registered.get("tdd").autoinvoke, false, "a user-invoked skill must register with autoinvoke off");
+	assert.equal(registered.get("optimize-agent-docs").autoinvoke, false);
 	assert.ok(!("autoinvoke" in registered.get("clean-code")), "a model-visible skill must keep the host default");
 
 	assert.deepEqual([...hooks.keys()].sort(), ["compaction", "context", "generate"]);
@@ -283,7 +274,7 @@ test("OpenCode V2: default.setup registers all 79 skills, survives hostile draft
 
 	const survived = [];
 	const survivingHooks = new Map();
-	const rejectedId = expectedSkillDirs[10];
+	const rejectedId = "optimize-agent-docs";
 	const origError = console.error;
 	console.error = () => {};
 	try {
@@ -308,8 +299,7 @@ test("OpenCode V2: default.setup registers all 79 skills, survives hostile draft
 	} finally {
 		console.error = origError;
 	}
-	assert.equal(survived.length, 78);
-	assert.ok(!survived.includes(rejectedId));
+	assert.deepEqual(survived.sort(), skillIds.filter((id) => id !== rejectedId));
 	assert.equal(survivingHooks.size, 3);
 });
 
@@ -431,7 +421,7 @@ test("OpenCode and Pi inject the rules alone unless MAGIC_ROUTING=always", async
 		skill: { transform: async (fn) => fn({ add: (s) => addedSkills.push(s) }) },
 		session: { hook: async (name, cb) => hooks.set(name, cb) },
 	});
-	assert.equal(addedSkills.length, 79, "skills stay registered with routing off");
+	assert.deepEqual(addedSkills.map((s) => s.id).sort(), skillIds, "skills stay registered with routing off");
 	const v2Event = { sessionID: "off-root", messages: [{ role: "user", content: [{ type: "text", text: "Run task" }] }] };
 	await hooks.get("context")(v2Event);
 	assert.equal(v2Event.messages[0].content.length, 2);

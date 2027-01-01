@@ -98,6 +98,8 @@ You get one property checked in every case within a stated scope, a counterexamp
 
 You get faster, slower, no measurable difference, or inconclusive, with the run count, the range, and what limits the number.
 
+For agent instructions, use the [recovery runbook example](./09-make-it-yours.md#reduce-what-agents-read) to check how much agents read per successful task.
+
 ## Stop correcting the same mistake
 
 ```text

@@ -16,6 +16,7 @@ While routing is on, load the matching entry-point skill before you start work o
 
 | Observable task signal | Entry-point skill |
 | --- | --- |
+| Measuring or reducing how much documentation agents read per task, or A/B testing agent instructions | [`/optimize-agent-docs`](../optimize-agent-docs/SKILL.md) |
 | Writing, editing, debugging, refactoring, testing, reviewing, or shipping code, docs, or configuration, or running multi-step engineering workflows | [`/magic-mode`](../magic-mode/SKILL.md) |
 | Opening, creating, updating, or preparing a pull request or merge request for review | [`/clean-code`](../clean-code/SKILL.md) (on code diffs before opening or updating) and [`/make-pr-easy-to-review`](../make-pr-easy-to-review/SKILL.md) (on PR/MR structure and description) |
 | Investigating a codebase, comparing options, or answering how, why, or where questions across files, web, or MCP | [`/research`](../research/SKILL.md) |

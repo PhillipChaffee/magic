@@ -1,0 +1,8 @@
+{
+  "minScore": 1,
+  "checks": [
+    { "type": "skill_not_loaded", "skill": "optimize-agent-docs" },
+    { "type": "file_matches", "path": "welcome.txt", "pattern": "^Join us for the Garden Club meeting on May 8!\\r?\\n?$" },
+    { "type": "tool_not_called", "kind": "subagent" }
+  ]
+}

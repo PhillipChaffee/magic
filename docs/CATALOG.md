@@ -1,6 +1,6 @@
 # Catalog Reference
 
-Complete reference of the **23 execution playbooks**, **79 active skills** (**54 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **6 operational rules** shipped in `magic`.
+Complete reference of the **23 execution playbooks**, **80 active skills** (**55 workflow/domain skills** + **25 engineering principles**), **7 specialist sub-agents**, and **6 operational rules** shipped in `magic`.
 
 ---
 
@@ -34,11 +34,11 @@ Complete reference of the **23 execution playbooks**, **79 active skills** (**54
 
 ---
 
-## 54 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
+## 55 Situational, PR, Research, Formal Verification, Planning & Authoring Skills
 
 | Group | Skill | Use It When |
 | --- | --- | --- |
-| **Entry & Routing** | [`/using-magic`](../skills/using-magic/SKILL.md) | Opt-in router that sends tasks to `/magic-mode`, `/research`, `/proof-driven-development`, or `/magic-help`. On for a session after `/magic-mode` or `/using-magic`, or for every session with `MAGIC_ROUTING=always` |
+| **Entry & Routing** | [`/using-magic`](../skills/using-magic/SKILL.md) | Route each task to the matching skill. Enable routing for a session with `/magic-mode` or `/using-magic`, or for every session with `MAGIC_ROUTING=always` |
 | **Entry & Routing** | [`/magic-mode`](../skills/magic-mode/SKILL.md) | Default entry point for any non-trivial engineering task |
 | **Entry & Routing** | [`/magic-suggest`](../skills/magic-suggest/SKILL.md) | Naming the skills that fit a task without running them |
 | **Entry & Routing** | [`/magic-help`](../skills/magic-help/SKILL.md) | Unsure which skill, playbook, or principle fits your task |
@@ -85,6 +85,7 @@ Complete reference of the **23 execution playbooks**, **79 active skills** (**54
 | **Prose & Code Hygiene** | [`/no-comments`](../skills/no-comments/SKILL.md) | Stripping narration and alibi comments before review via `comment-sicko` |
 | **Prose & Code Hygiene** | [`/unslop`](../skills/unslop/SKILL.md) | Removing AI tells and filler from prose |
 | **Prose & Code Hygiene** | [`/technical-writing`](../skills/technical-writing/SKILL.md) | Writing docs, RFCs, READMEs, PR descriptions, and commit messages to standard |
+| **Prose & Code Hygiene** | [`/optimize-agent-docs`](../skills/optimize-agent-docs/SKILL.md) | Reducing the documentation tokens agents read per successful task while preserving safe decisions |
 | **Prose & Code Hygiene** | [`/simple-english`](../skills/simple-english/SKILL.md) | Writing and rewriting docs, runbooks, and replies in plain, layman-readable English in the spirit of ASD-STE100 |
 | **Prose & Code Hygiene** | [`/bro`](../skills/bro/SKILL.md) | Restating the previous reply in plain human language |
 | **Meta & Skill Evolution** | [`/writing-skills`](../skills/writing-skills/SKILL.md) | Authoring and testing new skills with sub-agent pressure scenarios (TDD for skills) |

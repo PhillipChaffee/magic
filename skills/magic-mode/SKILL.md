@@ -8,7 +8,7 @@ name: magic-mode
 
 # Magic mode
 
-This mode is opt-in. Once the user invokes it, work this way for the rest of the session, until the user says to stop. While it is on, a task that another row of the **using-magic** table covers, such as research or formal proofs, goes to that row's skill. A step here that names another skill runs it only when the **magic-suggest** table lists this skill in that skill's `Runs unasked inside` cell. For any other skill, follow the **magic-suggest** rules for a suggestion.
+This mode is opt-in. Once the user invokes it, work this way for the rest of the session, until the user says to stop. While it is on, check [Using Magic](../using-magic/SKILL.md#entry-point-routing) first. If a more specific row matches, follow that skill. A step here that names another skill runs it only when the **magic-suggest** table lists this skill in that skill's `Runs unasked inside` cell. For any other skill, follow the **magic-suggest** rules for a suggestion.
 
 Bundled skills live at `../<name>/SKILL.md` (`skill.md` in a protocol install) from this file, so put this file's absolute path in every `magic-agent` prompt. Read `references/harness-adapter.md` once per session before you follow this skill. It maps the neutral names in magic skills to your harness.
 
@@ -28,7 +28,7 @@ Remaining triggers:
 - Parallel fan-out → the **swarm** skill for coverage matrices, races, gauntlets, and exploration partitions. Use **arena** for design or code bakeoffs with base selection and grafting.
 - Contested design → the **interrogate** skill (multi-model adversarial) before shipping.
 - Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
-- Any prose surface, your reply to the user included → the **unslop** skill. Write the reply per **Writing the reply**. Agent-facing prose also follows the **create-skill** skill (installed separately with the main flow).
+- Any prose surface, your reply to the user included → the **unslop** skill. Write the reply per **Writing the reply**. For this kit's skills, follow the [authoring playbook](playbooks/authoring-a-skill.md). Other agent-facing prose follows **create-skill** when installed.
 - Docs, RFCs, readmes, PR descriptions, or commit messages → the **technical-writing** skill (`/technical-writing`).
 - Before commit or opening a PR or MR → the **clean-code** skill (`/clean-code`), routing by language to strip AI code slop per the **laziness-protocol** principle skill.
 - Before review → the **no-comments** skill (`/no-comments`).

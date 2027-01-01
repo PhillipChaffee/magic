@@ -97,6 +97,7 @@ The default answer is `/magic-mode`, which runs or offers the others when its st
 | Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |
 | Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |
+| Reduce the context agents use to find and follow instructions | [`/optimize-agent-docs`](../optimize-agent-docs/SKILL.md) |
 | Write or rewrite docs, runbooks, error messages, or replies in plain, layman-readable English (ASD-STE100) | [`/simple-english`](../simple-english/SKILL.md) |
 | Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |
 | Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
@@ -115,6 +116,7 @@ The default answer is `/magic-mode`, which runs or offers the others when its st
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
 | Pick a model for each role and a reasoning budget | [`/setup-magic`](../setup-magic/SKILL.md) |
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
+| Author or revise a skill and pressure-test its instructions | [`/writing-skills`](../writing-skills/SKILL.md) |
 | Author, triage, or test an agent rule (`rules/` or `agents.kit.md`) with TDD pressure scenarios | [`/writing-rules`](../writing-rules/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
@@ -124,6 +126,7 @@ If a skill directory next to this one is missing from the table, read its frontm
 
 Close calls:
 
+- `/technical-writing` edits prose. `/writing-skills` authors a workflow. `/optimize-agent-docs` measures how much agents read to complete tasks safely. See the [runbook prompt](references/recipes.md#build).
 - `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.
 - `/arena` gives every worker the same brief and merges the best parts. `/swarm` splits work into slices or a race and returns one report.
 - `/architect` implements right after it settles the design. Add "with checkpoint" to review the design before it writes code.

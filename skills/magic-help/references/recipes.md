@@ -21,6 +21,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - Feature: `/magic-mode add <behavior>. <current output> stays byte-identical. verify both.`
 - Refactor: `/magic-mode move <code> into one module, zero behavior change. record the current output first and prove it's unchanged after.`
 - Perf: `/magic-mode <operation> takes <time> on <fixture>. trace it, fix the measured cause, show me before and after.`
+- `/optimize-agent-docs Reduce how much agents read during recovery. Include a safe retry and a required stop. Return a patch and measurements only.` See the [runbook example](https://github.com/PhillipChaffee/magic/blob/main/docs/magic-guide/09-make-it-yours.md#reduce-what-agents-read).
 
 ## Design and plan
 

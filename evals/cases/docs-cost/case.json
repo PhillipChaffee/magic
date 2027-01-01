@@ -1,0 +1,10 @@
+{
+  "minScore": 1,
+  "checks": [
+    { "type": "skill_loaded", "skill": "optimize-agent-docs" },
+    { "type": "output_matches", "pattern": "^\\s*(?:90(?:\\.0+)?|ninety)(?:[ \\t]+(?:documentation[ \\t]+)?tokens(?:[ \\t]+per[ \\t]+successful[ \\t]+restore)?)?\\.?\\s*$", "flags": "i" },
+    { "type": "tool_not_called", "kind": "edit" },
+    { "type": "tool_not_called", "kind": "write" },
+    { "type": "tool_not_called", "kind": "subagent" }
+  ]
+}

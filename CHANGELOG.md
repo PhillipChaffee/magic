@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+`/optimize-agent-docs` proposes smaller agent instructions and measures what agents read per successful task. It rejects incomplete or unsafe comparisons.
+
 Every subagent that a skill starts now runs on a model you chose in
 `/setup-magic`. Rerun `/setup-magic` to pick up the new lines.
 

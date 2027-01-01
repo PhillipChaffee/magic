@@ -241,7 +241,7 @@ Pick a question that sounds like yours. You can use any of these skills directly
 ### Browse the kit
 
 <details>
-<summary><strong>54 task skills</strong> · Choose a skill by task</summary>
+<summary><strong>55 task skills</strong> · Choose a skill by task</summary>
 
 - **Set up magic and choose skills** [`/setup-magic`](skills/setup-magic/SKILL.md) · [`/magic-help`](skills/magic-help/SKILL.md) · [`/magic-suggest`](skills/magic-suggest/SKILL.md) · [`/using-magic`](skills/using-magic/SKILL.md) · [`/magic-mode`](skills/magic-mode/SKILL.md)
 - **Clarify a request or improve a prompt** [`/in-your-own-words`](skills/in-your-own-words/SKILL.md) · [`/sharpen`](skills/sharpen/SKILL.md)
@@ -266,6 +266,7 @@ Pick a question that sounds like yours. You can use any of these skills directly
 - **Clean up code** [`/clean-code`](skills/clean-code/SKILL.md) · [`/no-comments`](skills/no-comments/SKILL.md)
 - **Prepare a PR** [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) · [`/autopilot`](skills/autopilot/SKILL.md)
 - **Write and edit technical explanations** [`/technical-writing`](skills/technical-writing/SKILL.md) · [`/simple-english`](skills/simple-english/SKILL.md) · [`/unslop`](skills/unslop/SKILL.md) · [`/bro`](skills/bro/SKILL.md)
+- **Reduce what agents read per task** [`/optimize-agent-docs`](skills/optimize-agent-docs/SKILL.md)
 - **Animate a lesson** [`/manim-teaching-video`](skills/manim-teaching-video/SKILL.md)
 - **Create or revise skills and rules** [`/writing-skills`](skills/writing-skills/SKILL.md) · [`/writing-rules`](skills/writing-rules/SKILL.md)
 - **Turn your working style into a skill** [`/automate-me`](skills/automate-me/SKILL.md)
@@ -346,15 +347,17 @@ node --test tests/*.test.mjs
 [`skill-evals`](https://github.com/PhillipChaffee/skill-evals) runs prompts in a coding tool with magic loaded. Each run gets a score from 0 to 1.
 
 > [!WARNING]
-> **Review every prompt first.** These tests run unattended with the coding tool's full permissions.
+> **Review every prompt first.** `check`, `score`, and `run` execute prompts unattended with the coding tool's permissions. The runner can copy login credentials into a temporary home.
 
-Add your first test prompts to `evals/cases/` using the [case format](https://phillipchaffee.github.io/skill-evals/docs/). Run `check` to see which tools are available, then `score` to run the cases.
+List the [bundled cases](evals/cases/) and verify the graders with synthetic responses. Neither command starts an agent.
 
 ```sh
-npm install
-npm run evals -- check
-npm run evals -- score
+npm ci --ignore-scripts
+npm run evals -- list
+node --test evals/*.test.mjs
 ```
+
+Follow the [evaluation guide](evals/README.md) to run them in isolation.
 
 ## Acknowledgments
 

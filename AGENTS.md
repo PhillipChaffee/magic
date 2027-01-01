@@ -11,6 +11,7 @@ this file contains repository-only guidance.
 - Keep the notice for each upstream skill. Check secrets in upstream
   copies even when their formatting and example links are excluded from lint.
 - Retain repository documentation, installation, validation, and CI support.
+- When adding or revising a task skill, follow the [skill contribution checklist](docs/adding-a-skill.md).
 - When adding a new rule via `/writing-rules`:
   - Add `rules/<name>.md` (sorted `alwaysApply` and `description` frontmatter) and a `<= 25`-word single-bullet pointer in `agents.kit.md`.
   - Update the rule count and table in `docs/CATALOG.md`.

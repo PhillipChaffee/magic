@@ -18,6 +18,10 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Data-safety CLI regression tests (offline)
         run: node --test tests/*.test.mjs
+      - name: Grader controls (synthetic records only)
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test evals/*.test.mjs
       - name: Install smoke test (sandboxed)
         run: |
           SBX=$(mktemp -d)
