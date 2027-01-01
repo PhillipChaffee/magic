@@ -12,19 +12,13 @@ Magic gives coding agents reusable instructions called **skills**. Use them to e
 
 ## The Basic Workflow
 
-Use your coding agent as you normally would. When a magic skill could help, your agent suggests it at the end of its response.
+**Choose skills yourself** (default)<br>Your agent may suggest a skill at the end of a reply. You decide whether to run it.
 
-After a code change, for example, you might see this suggestion.
+> **Agent** · [`/blast-radius`](skills/blast-radius/SKILL.md) would check what else this change could break.
 
-> [`/blast-radius`](skills/blast-radius/SKILL.md) would check whether this change breaks anything elsewhere in your codebase.
+**Let your agent choose**<br>Start with [`/magic-mode`](skills/magic-mode/SKILL.md). Your agent picks and runs the skills it needs, then checks the result.
 
-You can run the suggested skill, request a different one, or ignore the suggestion.
-
-**Want magic to handle the entire workflow?** Start your request with [`/magic-mode`](skills/magic-mode/SKILL.md). Your agent will choose the appropriate skills, plan the work, and verify the results.
-
-> `/magic-mode` The CSV export lists each order twice. Fix it and test that each order appears once.
-
-The diagram below shows one possible workflow for a code change.
+> **You** · `/magic-mode` Fix the CSV export so each order appears once. Add a test.
 
 <p align="center">
   <picture>
