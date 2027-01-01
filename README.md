@@ -1,94 +1,126 @@
 # magic
 
+Magic gives coding agents reusable instructions called **skills**. Use them to explore code, fix bugs, and review pull requests (PRs).
+
+[Install](#installation) · [Browse the kit](#catalog) · [Read the guide](docs/magic-guide/README.md)
+
 <p align="center">
-  <img src="assets/magic-banner.png" alt="magic — an open grimoire with a luminous geometric astrolabe diagram on an artisan drafting desk" width="100%" />
+  <img src="assets/magic-banner.png" alt="An open book beneath a glowing astrolabe" width="100%" />
 </p>
 
-> *"Any sufficiently advanced technology is indistinguishable from magic."*
-> — **Arthur C. Clarke**, Clarke's Third Law (*Science*, January 19, 1968; *Profiles of the Future*, rev. ed. 1973)
+> *"Any sufficiently advanced technology is indistinguishable from magic."*<br>Arthur C. Clarke, Clarke's Third Law
 
 ## The Basic Workflow
 
-`magic` suggests skills by default. After you opt in, it chooses a workflow for each task. The diagram shows one possible path for a code change and uses `/sdd`, `/proof`, and `/shipping` as shorthand.
+Use your coding agent as you normally would. When a magic skill could help, your agent suggests it at the end of its response.
+
+After a code change, for example, you might see this suggestion.
+
+> [`/blast-radius`](skills/blast-radius/SKILL.md) would check whether this change breaks anything elsewhere in your codebase.
+
+You can run the suggested skill, request a different one, or ignore the suggestion.
+
+**Want magic to handle the entire workflow?** Start your request with [`/magic-mode`](skills/magic-mode/SKILL.md). Your agent will choose the appropriate skills, plan the work, and verify the results.
+
+> `/magic-mode` The CSV export lists each order twice. Fix it and test that each order appears once.
+
+The diagram below shows one possible workflow for a code change.
 
 <p align="center">
   <picture>
     <source media="(max-width: 579px)" srcset="assets/workflow-diagram-phone.svg" />
     <source media="(max-width: 1199px)" srcset="assets/workflow-diagram-tablet.svg" />
-    <img src="assets/workflow-diagram.svg" alt="Magic workflow. Opt In, then Route Task to Research or Architect and Plan. Continue to Execute and Prove, Review and Clean, Ship, then Reflect with /reflect." />
+    <img src="assets/workflow-diagram.svg" alt="Start a task. The agent chooses whether to research the problem or plan the change. It then makes, verifies, and reviews the change. Ask it to ship, then reflect on the work." />
   </picture>
 </p>
 
-- **1. Opt in ([`magic-mode`](skills/magic-mode/SKILL.md), [`using-magic`](skills/using-magic/SKILL.md))** — Run `/magic-mode` or `/using-magic` to enable routing for this session, or [turn routing on for every session](#opt-in-to-routing).
-- **2. Understand ([`research`](skills/research/SKILL.md), [`research-summary`](skills/research-summary/SKILL.md), [`how`](skills/how/SKILL.md), [`why`](skills/why/SKILL.md))** — For a question, the agent can stop at a cited answer. For deeper investigations, `/research` writes `docs/research/<topic>.md`.
-- **3. Design ([`architect`](skills/architect/SKILL.md), [`writing-plans`](skills/writing-plans/SKILL.md))** — Use `/architect` to define types and module boundaries. For multi-step changes, `/writing-plans` turns a specification into a plan.
-- **4. Execute ([`magic-mode`](skills/magic-mode/SKILL.md), [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md))** — Small, fully specified edits skip routing. For larger changes, `/magic-mode` chooses among 23 playbooks. For independent tasks, you can use `/subagent-driven-development` to implement and review each one separately.
-- **5. Prove ([`tdd`](skills/tdd/SKILL.md), [`proof-driven-development`](skills/proof-driven-development/SKILL.md))** — The agent verifies the change and uses TDD when requested or when a bug has a simple local test. For formal proofs, it selects a verification method ([Hoare/SMT](skills/proving-with-hoare-logic/SKILL.md), [Lean 4](skills/proving-with-dependent-types/SKILL.md), [TLA+/Kani](skills/model-checking-protocols-and-code/SKILL.md), [abstract interpretation](skills/analyzing-with-abstract-interpretation/SKILL.md), [spec audit](skills/auditing-proof-specifications/SKILL.md)).
-- **6. Review ([`clean-code`](skills/clean-code/SKILL.md), [`interrogate`](skills/interrogate/SKILL.md), [`no-comments`](skills/no-comments/SKILL.md), [`unslop`](skills/unslop/SKILL.md))** — Even with routing off, `/clean-code` and `/make-pr-easy-to-review` help prepare PRs. Use `/interrogate` for an adversarial review.
-- **7. Ship ([`make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md), [`autopilot`](skills/autopilot/SKILL.md), [`shipping`](skills/magic-mode/playbooks/shipping.md))** — Use `/autopilot` to get a PR ready to merge. When you ask to ship, the Shipping playbook requires independent verification before each merge.
-- **Reflect ([`reflect`](skills/reflect/SKILL.md))** — Run this at the end of a task to turn lessons from the session into suggested skill edits. You choose which ones to apply.
-- **First-time walkthrough:** [The magic guide (`docs/magic-guide/README.md`)](docs/magic-guide/README.md) · **Full catalog:** [Catalog reference (`docs/CATALOG.md`)](docs/CATALOG.md) · **Configure model roles:** [`/setup-magic`](skills/setup-magic/SKILL.md) · **Ask what to run:** [`/magic-help`](skills/magic-help/SKILL.md)
+The diagram shortens [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md) to `/sdd` and [`/proof-driven-development`](skills/proof-driven-development/SKILL.md) to `/proof`. Use the full names in chat. `/shipping` means asking the agent to ship the PR.
+
+- **1. Start a task** · Use [`/magic-mode`](skills/magic-mode/SKILL.md) with your request, [`/using-magic`](skills/using-magic/SKILL.md) for this chat, or [enable automatic skill selection for every chat](#enable-automatic-skill-selection).
+- **2. Understand** · Ask [`/how`](skills/how/SKILL.md) to trace the code or [`/why`](skills/why/SKILL.md) to explain a past decision. [`/research`](skills/research/SKILL.md) saves detailed reports in `docs/research/`. [`/research-summary`](skills/research-summary/SKILL.md) gives you the key findings and sources.
+- **3. Design** · [`/architect`](skills/architect/SKILL.md) maps out which modules need to change and how they fit together. [`/writing-plans`](skills/writing-plans/SKILL.md) breaks the work into testable steps.
+- **4. Execute** · [`/magic-mode`](skills/magic-mode/SKILL.md) handles small edits directly. For larger changes it chooses a step-by-step plan called a **playbook**. [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md) assigns independent tasks to other agents, called **subagents**.
+- **5. Prove** · For the CSV bug, [`/tdd`](skills/tdd/SKILL.md) writes a test that fails before the fix and passes afterward. Use [`/proof-driven-development`](skills/proof-driven-development/SKILL.md) to prove a requirement holds for every case within a defined scope.
+- **6. Review** · [`/interrogate`](skills/interrogate/SKILL.md) looks for bugs it can reproduce. [`/clean-code`](skills/clean-code/SKILL.md) simplifies the changes, [`/no-comments`](skills/no-comments/SKILL.md) removes unnecessary comments, and [`/unslop`](skills/unslop/SKILL.md) edits awkward prose.
+- **7. Ship** · [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) prepares the PR. [`/autopilot`](skills/autopilot/SKILL.md) addresses review comments and failed checks, then stops before merging. When you ask to [ship](skills/magic-mode/playbooks/shipping.md), a separate agent verifies each PR before the merge.
+- **Reflect** · After a task, [`/reflect`](skills/reflect/SKILL.md) proposes edits to existing skills based on this chat. You decide which edits to apply to a personal or project copy.
 
 ## Installation
 
-**Plugin** — Choose your tool to install `magic` with its [rules](rules/).
+**Plugin** · Choose your tool to install the skills and six [rules](rules/) that guide your agent.
+
+This README uses `/name` for skills. Open your tool below to see how to run `/setup-magic` and other skills in chat.
 
 <details id="claude-code">
 <summary><strong>Claude Code</strong></summary>
 
-Register the marketplace and install the plugin:
+In Claude Code, run these commands one at a time.
 
-```bash
+```text
 /plugin marketplace add PhillipChaffee/magic
 /plugin install magic@magic-dev
 ```
 
-**Rules:** no setup step. The plugin's hooks add the rules to every session (at startup, and after a resume, a clear, or a compaction) and to every subagent. A cloud session gets them when the plugin is enabled for it, through your account or the repository's settings. Checked in a real session and a real subagent.
+**In a new chat**, type `/magic:setup-magic`.
+
+**Rules load automatically** for chats and subagents, including after you resume or clear a chat. For cloud sessions, enable the plugin in your account or repository settings.
+
+*Tested in a live chat and a subagent.*
 
 </details>
 
 <details id="cursor">
 <summary><strong>Cursor</strong></summary>
 
-- **From GitHub:** Import the repository in **Customize → Plugins → From GitHub Repository** (or in **Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo**), then install `magic`:
+Choose one installation method.
+
+- **From GitHub.** Open **Customize → Plugins → From GitHub Repository** or **Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo**. Import the following URL, then install `magic`.
 
   ```text
   https://github.com/PhillipChaffee/magic
   ```
 
-- **Local install:** Clone directly into `~/.cursor/plugins/local/magic` and reload Cursor:
+- **Local install.** Run this command in your terminal, then reload Cursor.
 
   ```bash
   git clone https://github.com/PhillipChaffee/magic.git ~/.cursor/plugins/local/magic
   ```
 
-**Rules:** no setup step. Cursor loads the kit's `rules/` folder as its own always-applied rules, in local agents and in cloud agents. Checked in one local and one cloud session. Not yet checked: whether a Cursor subagent gets the rules. If one does not follow a rule, name the rule in the task you give it.
+**In chat**, type `/` and select `setup-magic`.
+
+**Rules load automatically** for local and cloud agents. If a subagent misses a rule, include the rule in its task.
+
+*Tested in local and cloud chats. Subagents remain untested.*
 
 </details>
 
 <details id="codex">
 <summary><strong>Codex</strong></summary>
 
-1. Register the repository marketplace:
+1. In your terminal, register the marketplace.
 
    ```bash
    codex plugin marketplace add PhillipChaffee/magic
    ```
 
-2. Install `magic` from **Plugins** (`/plugins` in the Codex CLI or **Plugins Directory** in the Codex App).
-3. Run `/hooks` and trust the plugin's two hooks. Codex does not run a plugin's hooks until you review them, and it asks again when the hook script changes.
+2. Install `magic` from `/plugins` in the Codex CLI or from **Plugins Directory** in the app.
+3. Open `/hooks` in the CLI to review the two scripts that load rules for chats and subagents. Trust them if you approve. Codex asks again when either script changes.
 
-**Rules:** they load only after step 3. The two hooks then add the rules to every session and every subagent. If you skip step 3, the skills work and the rules do not load. Not yet run in a real Codex session. Two limits come from the Codex documentation:
+**In the Codex CLI**, type `$` and select `setup-magic`.
 
-- It names plugin hooks as supported "for plugins installed manually in Codex desktop", and does not say whether they run for a plugin the CLI installs from a marketplace. If `/hooks` does not list the two hooks, copy the text of the files in [`rules/`](rules/) into `~/.codex/AGENTS.md`.
-- Codex on the web does not deploy a plugin's hook scripts, so a cloud task does not get the rules. Copy the rule text into the repository's `AGENTS.md`.
+**Skills work without hooks.** If the scripts cannot run, copy the text from [`rules/`](rules/) into your instructions.
+
+- **Hooks missing?** Use `~/.codex/AGENTS.md`.
+- **Cloud tasks** skip plugin scripts. Use the repository's `AGENTS.md`.
+
+*This setup still needs a live test in Codex.*
 
 </details>
 
 <details id="opencode">
 <summary><strong>OpenCode</strong></summary>
 
-Add `magic` to your `opencode.json` (use `"plugins"` on OpenCode V2 or `"plugin"` on V1):
+Add `magic` to `opencode.json`. Use `"plugins"` on V2 as shown, or `"plugin"` on V1. Keep any existing entries.
 
 ```json
 {
@@ -96,77 +128,86 @@ Add `magic` to your `opencode.json` (use `"plugins"` on OpenCode V2 or `"plugin"
 }
 ```
 
-**Rules:** no setup step. The plugin adds the rules to the first message of every session and every child session. OpenCode has no hosted cloud agent. Covered by tests against a stand-in host; not yet run in a real OpenCode session.
+**In chat**, mention `@setup-magic` in OpenCode V2. In V1, ask the agent to load the `setup-magic` skill.
+
+**Rules load automatically** in the first message of each chat, including chats started by another agent.
+
+*Tested with a simulation of OpenCode only.*
 
 </details>
 
 <details id="pi">
 <summary><strong>Pi</strong></summary>
 
-Install `magic` as a Pi package (or run `pi -e /path/to/magic` for a local checkout):
+In your terminal, install the Pi package.
 
 ```bash
 pi install git:github.com/PhillipChaffee/magic
 ```
 
-**Rules:** no setup step. The extension adds the rules at session start and after a compaction. Pi has no built-in subagents and no hosted cloud agent. Covered by tests against a stand-in host; not yet run in a real Pi session.
+For a local checkout, run `pi -e /path/to/magic` instead.
+
+**In a new chat**, type `/skill:setup-magic`.
+
+**Rules load automatically** at startup and after Pi condenses the chat history. Without a subagent extension, Pi handles tasks in the current chat.
+
+*Tested with a simulation of Pi only.*
 
 </details>
 
-**Manual setup** — Use `~/.agents` for all projects or `.agents/` for one. Configure rules separately.
+**Manual installation** · Use `~/.agents/` for all projects or `.agents/` for one. Configure rules separately.
 
 <details id="agents-directory-agents-or-agents">
-<summary><strong><code>.agents</code> Directory</strong></summary>
+<summary><strong>Install in <code>.agents</code></strong></summary>
 
-Sync `magic` non-destructively into `~/.agents` (or clone directly to `~/.agents` / `.agents/`):
+**For all projects**, run the following in a terminal. The installer skips conflicting files it does not manage.
 
 ```bash
-git clone https://github.com/PhillipChaffee/magic.git && cd magic && ./scripts/install.sh --target agents
+git clone https://github.com/PhillipChaffee/magic.git &&
+  cd magic &&
+  ./scripts/install.sh --target agents
 ```
 
-**What works vs. what doesn't without a plugin:** `Cursor`, `Codex`, and `OpenCode` auto-discover `~/.agents/skills/` (and `.agents/skills/`), whereas `Claude Code` and `Pi` do not scan `~/.agents/` by default. Without native plugin installation or manual bridging, no harness runs `SessionStart` hooks, plugin injectors, or `~/.agents/rules/*.md`, so `MAGIC_ROUTING=always` does nothing there and the kit's rules do not load. Start each task with `/magic-mode`, and wire the rules by hand as the table below shows for your harness. The plugin install is the route that needs no wiring.
+**For one project**, clone the kit into an empty `.agents/` directory at the project root. If you already have `.agents/`, add the kit's skills to `.agents/skills/` without overwriting your own.
 
-<details>
-<summary><strong><code>.agents</code> directory CLI flags &amp; per-harness behavior</strong></summary>
-<br />
+### Set up your tool
 
-| `./scripts/install.sh` Flag | Behavior | Touches Unmanaged Files in `~/.agents`? |
-| --- | --- | --- |
-| *(default)* | Copies managed skills (both `SKILL.md` and `skill.md`), assets, scripts, agents, rules, `agents.md`, and notices into `~/.agents`; records `.kit-stamp` | No (skips differing unstamped files) |
-| `--dry-run` | Prints every `ADD`, `UPDATE`, `SKIP`, or `PRUNE` action without writing to disk | No |
-| `--force` | Overwrites pre-existing unstamped files that differ from the kit source | Only colliding kit paths |
-| `--prune` | Removes previously stamped files whose source was deleted from the kit | No |
-| `--pull` | Reverse-syncs local edits on existing mapped files from `~/.agents` back into the repo working tree | No |
-| `--uninstall` | Removes all paths listed in `.kit-stamp` and deletes `.kit-stamp` | No |
+A directory install runs no plugin hooks. You can still use individual skills or start a task with `/magic-mode`.
 
-**Security boundary:** Never commit API keys, tokens, or private MCP configs. `models.json` and `.kit-stamp` stay local to `~/.agents/`.
+- **Cursor** finds local skills. Put always-applied `.mdc` rules in `~/.cursor/rules/`. Cloud agents cannot read your local files.
+- **Codex** finds the skills. Copy the text from [`rules/`](rules/) into `~/.codex/AGENTS.md` or the project's `AGENTS.md`.
+- **OpenCode** finds the skills. For global rules, add `"instructions": ["~/.agents/agents.md", "~/.agents/rules/*.md"]` to `opencode.json`.
+- **Claude Code** looks in `~/.claude/` or `.claude/`. Link the kit's `skills`, `agents`, and `rules` directories there. For global installs, add `@~/.agents/agents.md` to `~/.claude/CLAUDE.md`. Use `/setup-magic` for this installation.
+- **Pi** [finds the skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) in both locations starting with version 0.54.0. Install the Pi package to load the rules automatically.
 
-| Harness | What Works from `~/.agents` Alone | What Does **Not** Work Without the Plugin (and How to Bridge Manually) |
-| --- | --- | --- |
-| **Cursor** | Auto-discovers `~/.agents/skills/` and `.agents/skills/` in local sessions | **No `sessionStart` hook**, **no `~/.agents/rules/*.md` or `agents.md`** (Cursor requires `.mdc` files in `~/.cursor/rules/`), **no named `agents/` registration**, and local `~/.agents/` is not mounted in Cloud Agents. |
-| **Codex CLI / App** | Auto-discovers `~/.agents/skills/` and `.agents/skills/` | **No `~/.agents/rules/*.md` or `agents.md`** (Codex reads `~/.codex/AGENTS.md` and uses `~/.codex/rules/*.rules` for Starlark command allowlists, not Markdown rules). |
-| **OpenCode (V1 & V2)** | Auto-discovers `~/.agents/skills/` and `.agents/skills/` | **No `.opencode/plugins/magic.js` bootstrap or V1/V2 tool-mapping injection**, and **no `~/.agents/rules/*.md` or `agents.md`** unless you add `"instructions": ["~/.agents/agents.md", "~/.agents/rules/*.md"]` to `opencode.json`. |
-| **Claude Code** | *None by default* (Claude Code only scans `~/.claude/` and `.claude/`) | **No `SessionStart` hook, skills, agents, or rules** unless you symlink `~/.claude/{skills,agents,rules}` to `~/.agents/` and `@`-import `~/.agents/agents.md` in `~/.claude/CLAUDE.md`. |
-| **Pi** | *None by default* (Pi does not scan `~/.agents/`) | **No `.pi/extensions/magic.ts` bootstrap, Pi tool mapping, or skills** unless installed as a Pi package (`pi install` or `pi -e`). |
+### Installer options
 
-</details>
+`./scripts/install.sh` tracks managed files in `~/.agents/.kit-stamp`.
+
+- `--dry-run` previews changes without applying them.
+- `--force` overwrites conflicting files, including ones you created.
+- `--prune` removes managed files that the kit no longer includes.
+- `--pull` copies edits from `~/.agents/` back to the repository. This overwrites the corresponding files in your checkout.
+- `--uninstall` deletes every file listed in `.kit-stamp` and the stamp itself.
+
+Keep `models.json` and `.kit-stamp` in `~/.agents/`. Never commit API keys, tokens, or private MCP configuration files.
 
 </details>
 
-**After installation** — Run [`/setup-magic`](docs/magic-guide/01-setup.md#pick-your-models) in chat to choose subagent models and a reasoning budget. Your choices apply to new chats.
+**After installation** · Run [`/setup-magic`](docs/magic-guide/01-setup.md#pick-your-models) in chat to choose the models and reasoning effort for delegated tasks. Start a new chat to use your choices. Skip this step to keep the defaults.
 
-<details id="opt-in-to-routing">
-<summary><strong>Opt In to Routing</strong></summary>
+**Try it** · Ask [`/magic-help`](skills/magic-help/SKILL.md) `Which skill can review my changes?` It suggests a prompt. You decide when to send it and start the review.
 
-Routing sends each task to its entry-point skill (`/magic-mode`, `/research`, `/proof-driven-development`, or the PR skills). It is off until you turn it on.
+<details id="enable-automatic-skill-selection">
+<summary><strong>Enable Automatic Skill Selection</strong></summary>
 
-| How you opt in | Lasts | Works on |
-| --- | --- | --- |
-| Start a task with `/magic-mode` | The session, until you tell it to stop | Every harness |
-| Set `MAGIC_ROUTING=always` in the environment your harness runs in | Every session. The plugin loads [`using-magic`](skills/using-magic/SKILL.md) at session start. | Plugin installs on Claude Code, OpenCode, and Pi, and on Codex after you trust its hooks |
-| Add a line such as "For every task, read `~/.agents/skills/using-magic/SKILL.md` and follow it" to your instruction file (`CLAUDE.md`, `AGENTS.md`). Use the path where the kit is installed. The skill is user-invoked, so the agent cannot load it by name. | Every session | Every harness, including Cursor, Codex, and bare `.agents` installs. On Cursor, put the line in an always-applied rule. |
+With automatic skill selection on, the agent can pick `/research` for an investigation or `/magic-mode` for a bug fix. You can still choose a specific skill.
 
-On Claude Code, set the variable in the `env` block of `settings.json`:
+- **For one task**, start your request with `/magic-mode`. Some tools attach the skill to a single message.
+- **For this chat**, use [`/using-magic`](skills/using-magic/SKILL.md). To turn it off, ask the agent to stop choosing skills for you.
+- **For every chat with the plugin**, set `MAGIC_ROUTING=always` in the environment that starts Claude Code, OpenCode, or Pi. In Codex, also trust the hooks. In Cursor, use the instruction file method below.
+
+In Claude Code, put the setting in the `env` block of `settings.json`.
 
 ```json
 {
@@ -174,108 +215,113 @@ On Claude Code, set the variable in the `env` block of `settings.json`:
 }
 ```
 
-Without any of these, the agent names the skills that fit at the end of its reply and does not run them. It stops to ask only when a suggestion would change its next step. Two kinds of skill still run on their own. The principles apply whenever their situation comes up. `/clean-code` and `/make-pr-easy-to-review` run on any task that opens or updates a PR.
+**Using Cursor or a manual install?** To let the agent choose skills in every chat, add the following line to your tool's startup instructions, such as `AGENTS.md` or `CLAUDE.md`. In Cursor, use an always-applied rule. Adjust the path to match your installation.
+
+> For every task, read `~/.agents/skills/using-magic/SKILL.md` and follow it.
+
+**With automatic selection off**, the agent still suggests skills when the rules are loaded. Engineering principles still apply. For new or updated PRs, `/make-pr-easy-to-review` prepares the PR and `/clean-code` checks any code changes.
 
 </details>
 
 ## Catalog
 
-Try a skill in chat, even with routing off. Ask [`/magic-help`](skills/magic-help/SKILL.md) for a prompt that fits your task.
+Pick a question that sounds like yours. You can use any of these skills directly, even with automatic selection off.
 
-- **What did I miss?** [`/ketchup`](skills/ketchup/SKILL.md) recaps this chat. [`/recall`](skills/recall/SKILL.md) follows a topic across chats and PRs.
-- **Can I review five decisions at once?** [`/help-me-decide`](skills/help-me-decide/SKILL.md) puts the options on one page.
-- **Can I audit an overnight run?** [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) logs decisions and links to evidence as the agent works.
-- **Can we try both designs?** [`/arena`](skills/arena/SKILL.md) compares alternatives and combines the best parts.
-- **What could this rename break?** [`/blast-radius`](skills/blast-radius/SKILL.md) tests how the change affects code outside the diff.
-- **Is checkout really 30% faster?** [`/benchmark-checklist`](skills/benchmark-checklist/SKILL.md) checks for noise, errors, and skipped work.
-- **Can a canceled order still ship?** [`/statechart`](skills/statechart/SKILL.md) diagrams the order flow and shows how that could happen.
-- **Can you animate this lesson?** [`/manim-teaching-video`](skills/manim-teaching-video/SKILL.md) renders a narrated video with Manim.
-- **Can I create my own skills?** [`/writing-skills`](skills/writing-skills/SKILL.md) writes or revises a skill and tests whether agents follow it.
-- **Do agents keep making the same mistake?** [`/correct`](skills/correct/SKILL.md) changes your code or adds a check to catch it.
-- **What can we learn from this session?** [`/reflect`](skills/reflect/SKILL.md) proposes changes to existing skills for your approval.
+- **What did I miss?** [`/ketchup`](skills/ketchup/SKILL.md) recaps changes since your last message. [`/recall`](skills/recall/SKILL.md) finds where you left off across chats and PRs.
+- **Can I review several decisions at once?** [`/help-me-decide`](skills/help-me-decide/SKILL.md) puts the options and evidence on one page.
+- **Can I see what the agent did overnight?** Start [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) before you step away. It records what the agent decided, why, and what happened.
+- **Can we try both designs?** [`/arena`](skills/arena/SKILL.md) builds alternatives, compares them, and combines the parts that work best.
+- **What could this rename break?** [`/blast-radius`](skills/blast-radius/SKILL.md) tests whether code that uses the old name still works.
+- **Is checkout really 30% faster?** [`/benchmark-checklist`](skills/benchmark-checklist/SKILL.md) checks that both versions did the same work and the speedup holds across runs.
+- **Can a canceled order still ship?** [`/statechart`](skills/statechart/SKILL.md) diagrams how orders move through your system. If it finds a way to ship after cancellation, it shows the exact steps.
+- **Can you animate this lesson?** [`/manim-teaching-video`](skills/manim-teaching-video/SKILL.md) turns an explanation into a narrated animation using Manim.
+- **Can I teach my agent a new skill?** [`/writing-skills`](skills/writing-skills/SKILL.md) creates or revises the instructions and tests whether agents follow them.
+- **Do agents keep making the same mistake?** [`/correct`](skills/correct/SKILL.md) changes your code to prevent it or adds a check that catches it.
+- **What can we learn from this chat?** [`/reflect`](skills/reflect/SKILL.md) proposes changes to existing skills. It needs your approval for edits and can file follow-up tasks in your team's tracker automatically.
 
 ### Browse the kit
 
 <details>
-<summary><strong>54 task skills</strong> · Find the right command</summary>
+<summary><strong>54 task skills</strong> · Choose a skill by task</summary>
 
-- **Setup and routing** [`/setup-magic`](skills/setup-magic/SKILL.md) · [`/magic-help`](skills/magic-help/SKILL.md) · [`/magic-suggest`](skills/magic-suggest/SKILL.md) · [`/using-magic`](skills/using-magic/SKILL.md) · [`/magic-mode`](skills/magic-mode/SKILL.md)
-- **Clarify a request** [`/in-your-own-words`](skills/in-your-own-words/SKILL.md) · [`/sharpen`](skills/sharpen/SKILL.md)
+- **Set up magic and choose skills** [`/setup-magic`](skills/setup-magic/SKILL.md) · [`/magic-help`](skills/magic-help/SKILL.md) · [`/magic-suggest`](skills/magic-suggest/SKILL.md) · [`/using-magic`](skills/using-magic/SKILL.md) · [`/magic-mode`](skills/magic-mode/SKILL.md)
+- **Clarify a request or improve a prompt** [`/in-your-own-words`](skills/in-your-own-words/SKILL.md) · [`/sharpen`](skills/sharpen/SKILL.md)
 - **Catch up** [`/ketchup`](skills/ketchup/SKILL.md) · [`/ketchup-video`](skills/ketchup-video/SKILL.md) · [`/recall`](skills/recall/SKILL.md)
-- **Review decisions** [`/help-me-decide`](skills/help-me-decide/SKILL.md)
+- **Compare options and decide** [`/help-me-decide`](skills/help-me-decide/SKILL.md)
 - **Understand code** [`/how`](skills/how/SKILL.md) · [`/why`](skills/why/SKILL.md) · [`/teach`](skills/teach/SKILL.md)
 - **Research a question** [`/research`](skills/research/SKILL.md) · [`/research-summary`](skills/research-summary/SKILL.md)
 - **Design and plan** [`/architect`](skills/architect/SKILL.md) · [`/writing-plans`](skills/writing-plans/SKILL.md)
-- **Delegate work** [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md) · [`/arena`](skills/arena/SKILL.md) · [`/swarm`](skills/swarm/SKILL.md)
-- **Run a custom workflow** [`/figure-it-out`](skills/figure-it-out/SKILL.md)
+- **Split work across agents** [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md) · [`/arena`](skills/arena/SKILL.md) · [`/swarm`](skills/swarm/SKILL.md)
+- **Design a custom playbook** [`/figure-it-out`](skills/figure-it-out/SKILL.md)
 - **Keep a decision log** [`/show-me-your-work`](skills/show-me-your-work/SKILL.md)
 - **Review a change** [`/interrogate`](skills/interrogate/SKILL.md) · [`/blast-radius`](skills/blast-radius/SKILL.md) · [`/thermo-nuclear-code-quality-review`](skills/thermo-nuclear-code-quality-review/SKILL.md)
-- **Fix a bug test-first** [`/tdd`](skills/tdd/SKILL.md)
+- **Write a failing test before fixing a bug** [`/tdd`](skills/tdd/SKILL.md)
 - **Verify a speedup** [`/benchmark-checklist`](skills/benchmark-checklist/SKILL.md)
-- **Test a running app** [`/create-verification-skill`](skills/create-verification-skill/SKILL.md) · [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)
+- **Create or update a skill that tests your app** [`/create-verification-skill`](skills/create-verification-skill/SKILL.md) · [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md)
 - **Choose a proof method** [`/proof-driven-development`](skills/proof-driven-development/SKILL.md)
-- **Check a model** [`/model-checking-protocols-and-code`](skills/model-checking-protocols-and-code/SKILL.md) · [`/statechart`](skills/statechart/SKILL.md)
-- **Prove a property** [`/proving-with-hoare-logic`](skills/proving-with-hoare-logic/SKILL.md) · [`/proving-with-dependent-types`](skills/proving-with-dependent-types/SKILL.md)
+- **Find sequences of events that break a rule** [`/model-checking-protocols-and-code`](skills/model-checking-protocols-and-code/SKILL.md) · [`/statechart`](skills/statechart/SKILL.md)
+- **Prove that code meets a requirement** [`/proving-with-hoare-logic`](skills/proving-with-hoare-logic/SKILL.md) · [`/proving-with-dependent-types`](skills/proving-with-dependent-types/SKILL.md)
 - **Check for runtime errors** [`/analyzing-with-abstract-interpretation`](skills/analyzing-with-abstract-interpretation/SKILL.md)
-- **Audit a proof** [`/auditing-proof-specifications`](skills/auditing-proof-specifications/SKILL.md)
-- **Save formal checks** [`/create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) · [`/maintain-formal-verification-skill`](skills/maintain-formal-verification-skill/SKILL.md)
+- **Check that a proof covers the intended claim** [`/auditing-proof-specifications`](skills/auditing-proof-specifications/SKILL.md)
+- **Create or update a formal verification skill** [`/create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) · [`/maintain-formal-verification-skill`](skills/maintain-formal-verification-skill/SKILL.md)
 - **Clean up code** [`/clean-code`](skills/clean-code/SKILL.md) · [`/no-comments`](skills/no-comments/SKILL.md)
 - **Prepare a PR** [`/make-pr-easy-to-review`](skills/make-pr-easy-to-review/SKILL.md) · [`/autopilot`](skills/autopilot/SKILL.md)
-- **Write and edit** [`/technical-writing`](skills/technical-writing/SKILL.md) · [`/simple-english`](skills/simple-english/SKILL.md) · [`/unslop`](skills/unslop/SKILL.md) · [`/bro`](skills/bro/SKILL.md)
+- **Write and edit technical explanations** [`/technical-writing`](skills/technical-writing/SKILL.md) · [`/simple-english`](skills/simple-english/SKILL.md) · [`/unslop`](skills/unslop/SKILL.md) · [`/bro`](skills/bro/SKILL.md)
 - **Animate a lesson** [`/manim-teaching-video`](skills/manim-teaching-video/SKILL.md)
-- **Create skills and rules** [`/writing-skills`](skills/writing-skills/SKILL.md) · [`/writing-rules`](skills/writing-rules/SKILL.md)
-- **Learn from past sessions** [`/automate-me`](skills/automate-me/SKILL.md) · [`/reflect`](skills/reflect/SKILL.md)
+- **Create or revise skills and rules** [`/writing-skills`](skills/writing-skills/SKILL.md) · [`/writing-rules`](skills/writing-rules/SKILL.md)
+- **Turn your working style into a skill** [`/automate-me`](skills/automate-me/SKILL.md)
+- **Improve skills after a task** [`/reflect`](skills/reflect/SKILL.md)
 - **Prevent recurring mistakes** [`/correct`](skills/correct/SKILL.md)
 - **Build a Grok Bot interface** [`/make-bot-ui`](skills/make-bot-ui/SKILL.md)
 
 </details>
 
 <details>
-<summary><strong>23 playbooks</strong> · What <code>/magic-mode</code> runs</summary>
+<summary><strong>23 playbooks</strong> · Step-by-step plans for common tasks</summary>
 
-Describe the goal to `/magic-mode`. It picks a playbook for the job.
+Give `/magic-mode` a goal and a way to check it. The agent picks a playbook and adds its steps to the task list.
 
 - **Investigate** [answer a question](skills/magic-mode/playbooks/investigation.md) · [diagnose a live issue](skills/magic-mode/playbooks/runtime-forensics.md) · [analyze a trace](skills/magic-mode/playbooks/trace-forensics.md)
 - **Build** [add a feature](skills/magic-mode/playbooks/feature.md) · [fix a bug](skills/magic-mode/playbooks/bug-fix.md) · [refactor](skills/magic-mode/playbooks/refactoring.md) · [prototype](skills/magic-mode/playbooks/prototype.md) · [match an existing UI](skills/magic-mode/playbooks/visual-parity.md)
 - **Optimize** [fix a slowdown](skills/magic-mode/playbooks/perf-issue.md) · [improve a metric over repeated runs](skills/magic-mode/playbooks/hillclimb.md)
-- **Manage PRs** [open a PR](skills/magic-mode/playbooks/opening-a-pr.md) · [resolve reviews and CI failures](skills/magic-mode/playbooks/babysit.md) · [verify and ship](skills/magic-mode/playbooks/shipping.md)
-- **Coordinate work** [plan several phases](skills/magic-mode/playbooks/multi-phase-plan.md) · [run to a clear goal](skills/magic-mode/playbooks/autonomous-run.md) · [coordinate a project](skills/magic-mode/playbooks/orchestrate.md)
-- **Handle a queue of PRs** [prepare a stack for review](skills/magic-mode/playbooks/autopilot-stack.md) · [take independent PRs through merge](skills/magic-mode/playbooks/autopilot-full.md)
+- **Manage PRs** [open a PR](skills/magic-mode/playbooks/opening-a-pr.md) · [address review comments and failing checks](skills/magic-mode/playbooks/babysit.md) · [verify and ship](skills/magic-mode/playbooks/shipping.md)
+- **Coordinate work** [plan several phases](skills/magic-mode/playbooks/multi-phase-plan.md) · [work until a specific check passes](skills/magic-mode/playbooks/autonomous-run.md) · [coordinate a project](skills/magic-mode/playbooks/orchestrate.md)
+- **Handle a queue of PRs** [prepare dependent PRs for review](skills/magic-mode/playbooks/autopilot-stack.md) · [verify and merge independent PRs](skills/magic-mode/playbooks/autopilot-full.md)
 - **Manage sessions** [pause safely](skills/magic-mode/playbooks/pause-safely.md) · [resume work](skills/magic-mode/playbooks/session-pickup.md) · [clean up worktrees](skills/magic-mode/playbooks/worktree-cleanup.md)
-- **Develop skills** [author a skill](skills/magic-mode/playbooks/authoring-a-skill.md) · [evaluate a change](skills/magic-mode/playbooks/eval.md)
+- **Develop skills** [write or update a skill](skills/magic-mode/playbooks/authoring-a-skill.md) · [test how a skill change affects an agent](skills/magic-mode/playbooks/eval.md)
 
 </details>
 
 <details>
-<summary><strong>25 engineering principles</strong> · How agents decide</summary>
+<summary><strong>25 engineering principles</strong> · How the agent makes decisions</summary>
 
-These [engineering principles](docs/magic-guide/08-principles.md) guide the agent when a task calls for them.
+The agent applies these principles when they fit the task. The [guide](docs/magic-guide/08-principles.md) shows how to request one by name.
 
-- **Core** [take a step back](skills/principle-take-a-step-back/SKILL.md) · [laziness protocol](skills/principle-laziness-protocol/SKILL.md) · [foundational thinking](skills/principle-foundational-thinking/SKILL.md) · [redesign from first principles](skills/principle-redesign-from-first-principles/SKILL.md) · [attack the premise](skills/principle-attack-the-premise/SKILL.md) · [subtract before you add](skills/principle-subtract-before-you-add/SKILL.md) · [minimize reader load](skills/principle-minimize-reader-load/SKILL.md) · [outcome oriented execution](skills/principle-outcome-oriented-execution/SKILL.md) · [experience first](skills/principle-experience-first/SKILL.md) · [exhaust the design space](skills/principle-exhaust-the-design-space/SKILL.md) · [build the lever](skills/principle-build-the-lever/SKILL.md)
-- **Architecture** [model the domain](skills/principle-model-the-domain/SKILL.md) · [boundary discipline](skills/principle-boundary-discipline/SKILL.md) · [type system discipline](skills/principle-type-system-discipline/SKILL.md) · [make operations idempotent](skills/principle-make-operations-idempotent/SKILL.md) · [migrate callers then delete legacy APIs](skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) · [separate before serializing shared state](skills/principle-separate-before-serializing-shared-state/SKILL.md)
-- **Verification** [prove it works](skills/principle-prove-it-works/SKILL.md) · [fix root causes](skills/principle-fix-root-causes/SKILL.md) · [sequence verifiable units](skills/principle-sequence-verifiable-units/SKILL.md) · [test behavior not implementation](skills/principle-test-behavior-not-implementation/SKILL.md) · [explain the number](skills/principle-explain-the-number/SKILL.md)
-- **Delegation** [guard the context window](skills/principle-guard-the-context-window/SKILL.md) · [never block on the human](skills/principle-never-block-on-the-human/SKILL.md)
-- **Learning from mistakes** [encode lessons in structure](skills/principle-encode-lessons-in-structure/SKILL.md)
-
-</details>
-
-<details>
-<summary><strong>7 specialist agents</strong> · Who does what</summary>
-
-- Run a playbook assignment with [`magic-agent`](agents/magic-agent/agent.md).
-- Review code comments with [`comment-sicko`](agents/comment-sicko/agent.md).
-- Plan an investigation with [`research-planner`](agents/research-planner/agent.md).
-- Split research by depth across [`researcher-lite`](agents/researcher-lite/agent.md), [`researcher-mid`](agents/researcher-mid/agent.md), and [`researcher-deep`](agents/researcher-deep/agent.md).
-- Combine evidence and resolve conflicting sources with [`research-synthesizer`](agents/research-synthesizer/agent.md).
+- **Choosing an approach** [recheck the goal](skills/principle-take-a-step-back/SKILL.md) · [make the smallest change that works](skills/principle-laziness-protocol/SKILL.md) · [choose the core data structures first](skills/principle-foundational-thinking/SKILL.md) · [rethink the design when requirements change](skills/principle-redesign-from-first-principles/SKILL.md) · [test the assumption behind failed fixes](skills/principle-attack-the-premise/SKILL.md) · [remove unused code first](skills/principle-subtract-before-you-add/SKILL.md) · [make code easy to follow](skills/principle-minimize-reader-load/SKILL.md) · [plan for the final design](skills/principle-outcome-oriented-execution/SKILL.md) · [consider the user first](skills/principle-experience-first/SKILL.md) · [compare several designs](skills/principle-exhaust-the-design-space/SKILL.md) · [automate repeatable work](skills/principle-build-the-lever/SKILL.md)
+- **Architecture** [represent the real states of the system](skills/principle-model-the-domain/SKILL.md) · [validate inputs where they enter the system](skills/principle-boundary-discipline/SKILL.md) · [use types to prevent invalid states](skills/principle-type-system-discipline/SKILL.md) · [make retries safe](skills/principle-make-operations-idempotent/SKILL.md) · [update callers before removing old APIs](skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) · [avoid sharing data that several tasks can change](skills/principle-separate-before-serializing-shared-state/SKILL.md)
+- **Verification** [check the result in the real system](skills/principle-prove-it-works/SKILL.md) · [fix the underlying cause](skills/principle-fix-root-causes/SKILL.md) · [verify each step before continuing](skills/principle-sequence-verifiable-units/SKILL.md) · [test what users can observe](skills/principle-test-behavior-not-implementation/SKILL.md) · [explain what a measurement shows](skills/principle-explain-the-number/SKILL.md)
+- **Working with other agents** [keep the main chat focused](skills/principle-guard-the-context-window/SKILL.md) · [continue work that needs no new decision](skills/principle-never-block-on-the-human/SKILL.md)
+- **Learning from mistakes** [turn repeated corrections into checks](skills/principle-encode-lessons-in-structure/SKILL.md)
 
 </details>
 
 <details>
-<summary><strong>6 rules</strong> · What the plugin adds to every session</summary>
+<summary><strong>7 specialist agents</strong> · Tasks the main agent can delegate</summary>
+
+- [`magic-agent`](agents/magic-agent/agent.md) handles a task from a playbook.
+- [`comment-sicko`](agents/comment-sicko/agent.md) flags unnecessary comments and suggests ways to make the code clearer.
+- [`research-planner`](agents/research-planner/agent.md) breaks a research question into smaller questions.
+- [`researcher-lite`](agents/researcher-lite/agent.md), [`researcher-mid`](agents/researcher-mid/agent.md), and [`researcher-deep`](agents/researcher-deep/agent.md) investigate those questions at different levels of detail.
+- [`research-synthesizer`](agents/research-synthesizer/agent.md) combines the findings and checks where sources disagree.
+
+</details>
+
+<details>
+<summary><strong>6 rules</strong> · Instructions the plugin gives your agent</summary>
 
 - [Check official sources for tool and API questions](rules/look-it-up.md)
 - [Set up new repositories](rules/new-repo-setup.md)
-- [Keep waits short during background work](rules/sleeps-and-polling.md)
+- [Check on background tasks at short intervals](rules/sleeps-and-polling.md)
 - [Write large files in smaller chunks](rules/large-file-creation.md)
 - [Follow search, test, and commit conventions](rules/conventions.md)
 - [Suggest skills that fit the task](rules/suggest-skills.md)
@@ -284,19 +330,9 @@ These [engineering principles](docs/magic-guide/08-principles.md) guide the agen
 
 [Full catalog](docs/CATALOG.md) · [More example prompts](docs/magic-guide/10-recipes-and-pitfalls.md)
 
-## Acknowledgments
+## Run the checks
 
-`magic` stands on the shoulders of several open-source agent frameworks whose ideas, skills, playbooks, and plugin infrastructure were borrowed, combined, and augmented here. Huge thanks to their creators and maintainers:
-
-- **[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (`@poteto`)** — The heart of the execution engine (adapted here as `/magic-mode`, `/magic-help`, `/setup-magic`, `magic-agent`, and `docs/magic-guide/`): all 23 execution playbooks, the 24 `principle-*` skills, the situational engineering and review skills (such as `/how`, `/why`, `/architect`, `/arena`, `/interrogate`, and `/statechart`), the `magic-agent` and `comment-sicko` sub-agents, and the walkthrough guide. Augmented here with vendor-neutral harness, model-role, and forge adapters so the entire stack runs outside Cursor too.
-- **[Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (`@obra`) and [Prime Radiant](https://primeradiant.com)** — The multi-harness plugin and zero-fork session-start bootstrap architecture (`hooks/run-hook.cmd`, `hooks/session-start`, `.opencode/plugins/magic.js`, `.pi/extensions/magic.ts`, and the Claude Code, Cursor, and Codex plugin manifests), plus the `/writing-skills`, `/writing-plans`, and `/subagent-driven-development` workflows.
-- **[cursor-team-kit](https://github.com/cursor/plugins) by Cursor** — The `/make-pr-easy-to-review` and `/thermo-nuclear-code-quality-review` PR review and maintainability audit skills.
-- **[SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) by Amin Boulouma (`@AminBlg`)** — The `/simple-english` plain-language writing, rewriting, and ASD-STE100 Issue 9 verification skill and reference tables.
-- **[mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock** — Inspiration for spec-first grilling and vertical-slice planning workflows.
-
-Full upstream commit hashes, provenance notes, and MIT license notices are preserved in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
-
-## Verification & CI Gates
+If you're changing the kit, run these commands from the repository root. They check the kit's structure, installer, command-line tools, and skills.
 
 ```sh
 ./scripts/validate.sh
@@ -304,21 +340,30 @@ python3 -m unittest discover -s tests
 node --test tests/*.test.mjs
 ```
 
-| Gate | Command / Tool | What It Verifies |
-| --- | --- | --- |
-| **Kit Structure & Contract** | `./scripts/validate.sh` | Frontmatter keys, cross-skill/agent/rule links, and zero vendor model slugs, Cursor fields, or forge CLIs |
-| **Installer Sandbox Suite** | `python3 -m unittest discover -s tests` | Byte-identical install, executable bit preservation, `SKILL.md`/`skill.md` parity, `--dry-run`, `--prune`, `--uninstall` |
-| **CLI & Skill Safety Suite** | `node --test tests/*.test.mjs` | Worktree dirty/untracked/ignored hold gates, statechart path confinement, proof cheat scanner, plugin manifests/hooks, and flowchart rendering |
-| **Repo Hygiene CI (`validate.yml`)** | `typos` · `markdownlint-cli2` · `lychee` · `gitleaks` · `jscpd` · `shellcheck` · `shfmt` · `yamllint` · `actionlint` | Zero typos, clean Markdown, live links, zero secrets, `< 5%` code duplication, and clean shell/workflow scripts |
+[Continuous integration (CI)](.github/workflows/validate.yml) also checks spelling, formatting, links, exposed secrets, duplicate code, and workflow files.
 
-### Run evals against the kit
+### Evaluate agent responses
 
-[`skill-evals`](https://github.com/PhillipChaffee/skill-evals) is installed as a dev dependency. It runs prompts in a real harness with the kit loaded and scores each run from 0 to 1. The kit has no eval cases yet; put them in `evals/cases/`, where `skill-evals` looks by default.
+[`skill-evals`](https://github.com/PhillipChaffee/skill-evals) runs prompts in a coding tool with magic loaded. Each run gets a score from 0 to 1.
+
+**Review every prompt first.** These tests run unattended with the coding tool's full permissions.
+
+Add your first test prompts to `evals/cases/` using the [case format](https://phillipchaffee.github.io/skill-evals/docs/). Run `check` to see which tools are available, then `score` to run the cases.
 
 ```sh
 npm install
-npm run evals -- check   # which harnesses work on this machine
-npm run evals -- score   # score this checkout, once cases exist
+npm run evals -- check
+npm run evals -- score
 ```
 
-Every run is unattended and has full permissions in its harness, so only run prompts you wrote or read. See the [`skill-evals` docs](https://phillipchaffee.github.io/skill-evals/docs/) for the case format and the flags.
+## Acknowledgments
+
+Thank you to the people and projects whose work shaped magic.
+
+- **[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (`@poteto`)** contributed the playbooks, engineering principles, review skills, specialist agents, and walkthrough guide.
+- **[Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (`@obra`) and [Prime Radiant](https://primeradiant.com)** provided the plugin startup scripts and workflows for planning, writing skills, and delegating tasks.
+- **[cursor-team-kit](https://github.com/cursor/plugins) by Cursor** provided the skills for preparing PRs and checking how easy the code is to maintain.
+- **[SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) by Amin Boulouma (`@AminBlg`)** provided the plain-language editing skill and checks against ASD-STE100 Issue 9.
+- **[mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock** inspired the questions we ask before planning a change and the way we divide work into testable steps.
+
+See the [third-party notices](THIRD-PARTY-NOTICES.md) for source commits and licenses.

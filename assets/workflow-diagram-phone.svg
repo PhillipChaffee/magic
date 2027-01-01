@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 646" width="374" height="710.6" role="img" aria-label="Magic workflow. Opt In, then Route Task to Research or Architect and Plan. Continue to Execute and Prove, Review and Clean, Ship, then Reflect with /reflect.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 646" width="374" height="710.6" role="img" aria-label="Magic workflow. Start a task. The agent chooses whether to research or plan the change. Continue to Execute and Prove, Review and Clean, Ship, then Reflect with /reflect.">
   <defs>
     <style>
       .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
@@ -33,15 +33,15 @@
 
   <rect x="3" y="3" width="334" height="640" rx="12" class="bg" />
 
-  <!-- 1. Opt In -->
+  <!-- Start a task -->
   <rect x="96" y="14" width="148" height="60" rx="30" class="node-pill" />
-  <text x="170" y="39" class="title">1. Opt In</text>
+  <text x="170" y="39" class="title">Start a task</text>
   <text x="170" y="60" class="sub">/magic-mode</text>
   <path d="M 170 74 V 90" class="edge" marker-end="url(#arrow)" />
 
-  <!-- 2. Route Task -->
+  <!-- Route Task -->
   <polygon points="170,94 252,136 170,178 88,136" class="node-diamond" />
-  <text x="170" y="141" class="title" textLength="98" lengthAdjust="spacingAndGlyphs">2. Route Task</text>
+  <text x="170" y="141" class="title">Route Task</text>
   <path d="M 129 157 L 89 177 V 212" class="edge" marker-end="url(#arrow)" />
   <path d="M 211 157 L 251 177 V 212" class="edge" marker-end="url(#arrow)" />
   <rect x="53" y="171.5" width="72" height="23" rx="5" class="badge-bg" />
@@ -49,37 +49,37 @@
   <rect x="200" y="171.5" width="102" height="23" rx="5" class="badge-bg" />
   <text x="251" y="187.5" class="edge-label">Design &amp; Plan</text>
 
-  <!-- 3. Research -->
+  <!-- Research -->
   <rect x="13" y="216" width="151" height="84" rx="8" class="node-box" />
-  <text x="88.5" y="241" class="title">3. Research</text>
+  <text x="88.5" y="241" class="title">Research</text>
   <text x="88.5" y="263" class="sub">/research</text>
   <text x="88.5" y="283" class="sub">/how · /why</text>
 
-  <!-- 4. Architect and Plan -->
+  <!-- Architect and Plan -->
   <rect x="176" y="216" width="151" height="84" rx="8" class="node-box" />
-  <text x="251.5" y="241" class="title" textLength="136" lengthAdjust="spacingAndGlyphs">4. Architect &amp; Plan</text>
+  <text x="251.5" y="241" class="title">Architect &amp; Plan</text>
   <text x="251.5" y="263" class="sub">/architect</text>
   <text x="251.5" y="283" class="sub">/writing-plans</text>
   <path d="M 88.5 300 V 313 Q 88.5 319 94.5 319 H 245.5 Q 251.5 319 251.5 313 V 300" class="edge" />
   <path d="M 170 319 V 334" class="edge" marker-end="url(#arrow)" />
 
-  <!-- 5. Execute and Prove -->
+  <!-- Execute and Prove -->
   <rect x="42" y="338" width="256" height="80" rx="8" class="node-box" />
-  <text x="170" y="362" class="title" textLength="139" lengthAdjust="spacingAndGlyphs">5. Execute &amp; Prove</text>
+  <text x="170" y="362" class="title">Execute &amp; Prove</text>
   <text x="170" y="383" class="sub">/magic-mode · /sdd</text>
   <text x="170" y="402" class="sub">/tdd · /proof</text>
   <path d="M 170 418 V 438" class="edge" marker-end="url(#arrow)" />
 
-  <!-- 6. Review and Clean -->
+  <!-- Review and Clean -->
   <rect x="42" y="442" width="256" height="80" rx="8" class="node-box" />
-  <text x="170" y="466" class="title" textLength="133" lengthAdjust="spacingAndGlyphs">6. Review &amp; Clean</text>
+  <text x="170" y="466" class="title">Review &amp; Clean</text>
   <text x="170" y="487" class="sub">/interrogate</text>
   <text x="170" y="506" class="sub">/clean-code · /no-comments</text>
   <path d="M 89 522 V 548" class="edge" marker-end="url(#arrow)" />
 
-  <!-- 7. Ship -->
+  <!-- Ship -->
   <rect x="18" y="552" width="142" height="80" rx="40" class="node-ship" />
-  <text x="89" y="576" class="title">7. Ship</text>
+  <text x="89" y="576" class="title">Ship</text>
   <text x="89" y="598" class="sub">/autopilot</text>
   <text x="89" y="617" class="sub">/shipping</text>
   <path d="M 160 592 H 192" class="edge" marker-end="url(#arrow)" />
