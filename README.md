@@ -28,6 +28,7 @@ Magic gives coding agents reusable instructions called **skills**. Use them to e
   </picture>
 </p>
 
+> [!NOTE]
 > **Diagram key** · What to type in chat\
 > `/sdd` → [`/subagent-driven-development`](skills/subagent-driven-development/SKILL.md)\
 > `/proof` → [`/proof-driven-development`](skills/proof-driven-development/SKILL.md)\
@@ -44,9 +45,9 @@ Magic gives coding agents reusable instructions called **skills**. Use them to e
 
 ## Installation
 
-**Plugin** · Choose your tool to install the skills and six [rules](rules/) that guide your agent.
+**Plugin** · Choose your tool to install the skills[^skill-names] and six [rules](rules/) that guide your agent.
 
-> This README uses `/name` for skills. Open your tool below to see how to run `/setup-magic` and other skills in chat.
+[^skill-names]: This README uses `/name` for skills. Each tool’s [installation instructions](#installation) show how to run `/setup-magic` and other skills in chat.
 
 <details id="claude-code">
 <summary><strong>Claude Code</strong></summary>
